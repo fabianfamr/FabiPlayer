@@ -552,8 +552,24 @@ fun LyricsSheet(
                 }
             }
         }
-        context.registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
-        onDispose { context.unregisterReceiver(receiver) }
+        
+        runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                context.registerReceiver(
+                    receiver, 
+                    IntentFilter(Intent.ACTION_SCREEN_OFF),
+                    android.content.Context.RECEIVER_NOT_EXPORTED
+                )
+            } else {
+                context.registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
+            }
+        }.onFailure { e ->
+            Timber.tag("LyricsSheet").w(e, "Failed to register SCREEN_OFF receiver")
+        }
+
+        onDispose { 
+            runCatching { context.unregisterReceiver(receiver) }
+        }
     }
 
     LaunchedEffect(immersiveLyricsEnabled, lastInteractionTime, showSyncedLyrics, isImmersiveTemporarilyDisabled) {

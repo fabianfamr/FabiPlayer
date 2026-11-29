@@ -86,6 +86,7 @@ class EqualizerViewModel @Inject constructor(
     private var persistBassBoostJob: Job? = null
     private var persistVirtualizerJob: Job? = null
     private var persistLoudnessJob: Job? = null
+    private var persistLatestStateJob: Job? = null
     @Volatile
     private var hasLoadedPreferences = false
     
@@ -409,14 +410,18 @@ class EqualizerViewModel @Inject constructor(
         }
     }
     
-    private fun persistLatestStateAsync() {
+    private fun persistLatestStateAsync(useAppScope: Boolean = false) {
         if (!hasLoadedPreferences) return
         val latest = _uiState.value
-        appScope.launch {
+        val bandLevels = equalizerManager.settings.value.bandLevelsDb
+        
+        persistLatestStateJob?.cancel()
+        val scope = if (useAppScope) appScope else viewModelScope
+        persistLatestStateJob = scope.launch(if (useAppScope) kotlinx.coroutines.NonCancellable else kotlinx.coroutines.EmptyCoroutineContext) {
             runCatching {
                 equalizerPreferencesRepository.setEqualizerEnabled(latest.isEnabled)
                 equalizerPreferencesRepository.setEqualizerPreset(latest.currentPreset.name)
-                equalizerPreferencesRepository.setEqualizerCustomBands(equalizerManager.settings.value.bandLevelsDb)
+                equalizerPreferencesRepository.setEqualizerCustomBands(bandLevels)
                 equalizerPreferencesRepository.setBassBoostEnabled(latest.bassBoostEnabled)
                 equalizerPreferencesRepository.setBassBoostStrength(latest.bassBoostStrength.toInt().coerceIn(0, 1000))
                 equalizerPreferencesRepository.setVirtualizerEnabled(latest.virtualizerEnabled)
@@ -424,7 +429,7 @@ class EqualizerViewModel @Inject constructor(
                 equalizerPreferencesRepository.setLoudnessEnhancerEnabled(latest.loudnessEnhancerEnabled)
                 equalizerPreferencesRepository.setLoudnessEnhancerStrength(latest.loudnessEnhancerStrength.toInt().coerceIn(0, 1000))
             }.onFailure { error ->
-                Timber.tag(TAG).w(error, "Failed to flush equalizer state during onCleared")
+                Timber.tag(TAG).w(error, "Failed to flush equalizer state")
             }
         }
     }
@@ -434,7 +439,7 @@ class EqualizerViewModel @Inject constructor(
         persistBassBoostJob?.cancel()
         persistVirtualizerJob?.cancel()
         persistLoudnessJob?.cancel()
-        persistLatestStateAsync()
+        persistLatestStateAsync(useAppScope = true)
         super.onCleared()
         Timber.tag(TAG).d("ViewModel cleared")
     }

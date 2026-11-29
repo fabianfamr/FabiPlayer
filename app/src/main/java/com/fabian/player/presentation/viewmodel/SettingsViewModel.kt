@@ -1108,7 +1108,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setGroupLocalAlbumsByTitle(enabled: Boolean) {
-        appScope.launch(Dispatchers.Main.immediate) {
+        viewModelScope.launch(Dispatchers.Main.immediate) {
             userPreferencesRepository.setGroupLocalAlbumsByTitle(enabled)
             syncManager.forceRefresh()
         }

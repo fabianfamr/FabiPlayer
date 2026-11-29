@@ -1062,8 +1062,9 @@ class SongMetadataEditor(
 
             ParcelFileDescriptor.open(audioFile, ParcelFileDescriptor.MODE_READ_WRITE).use { fd ->
                 Timber.tag(TAG).e("TAGLIB: Getting existing metadata...")
-                val metadataFd = fd.dup()
-                val existingMetadata = TagLib.getMetadata(metadataFd.detachFd())
+                val existingMetadata = fd.dup().use { dupFd ->
+                    TagLib.getMetadata(dupFd.fd)
+                }
                 Timber.tag(TAG)
                     .e("TAGLIB: Existing metadata: ${existingMetadata?.propertyMap?.keys}")
                 val propertyMap = HashMap(existingMetadata?.propertyMap ?: emptyMap())
@@ -1087,8 +1088,9 @@ class SongMetadataEditor(
                 propertyMap.applyReplayGainUpdate(REPLAYGAIN_ALBUM_GAIN_KEY, replayGainAlbumUpdate)
                 Timber.tag(TAG).e("TAGLIB: Updated property map, saving...")
 
-                val saveFd = fd.dup()
-                val metadataSaved = TagLib.savePropertyMap(saveFd.detachFd(), propertyMap)
+                val metadataSaved = fd.dup().use { dupFd ->
+                    TagLib.savePropertyMap(dupFd.fd, propertyMap)
+                }
                 Timber.tag(TAG).e("TAGLIB: savePropertyMap result: $metadataSaved")
                 if (!metadataSaved) {
                     Timber.tag(TAG).e("TAGLIB: Failed to save metadata for file: $filePath")
@@ -1112,8 +1114,9 @@ class SongMetadataEditor(
                     }
 
                     pictures?.let {
-                        val pictureFd = fd.dup()
-                        val coverSaved = TagLib.savePictures(pictureFd.detachFd(), it)
+                        val coverSaved = fd.dup().use { dupFd ->
+                            TagLib.savePictures(dupFd.fd, it)
+                        }
                         if (!coverSaved) {
                             Timber.tag(TAG)
                                 .w("TAGLIB: Failed to save cover art, but metadata was saved")

@@ -278,19 +278,9 @@ class AppDataBackupManager @Inject constructor(
                 detail = "Reading selected backup file."
             )
 
-            val rawBytes = context.contentResolver.openInputStream(uri)?.use { input ->
-                input.readBytes()
+            val payload = context.contentResolver.openInputStream(uri)?.use { input ->
+                decodePayload(input)
             } ?: error("Unable to open backup file")
-
-            reportProgress(
-                onProgress = onProgress,
-                operation = BackupOperationType.IMPORT,
-                step = ++step,
-                totalSteps = totalSteps,
-                title = "Decoding backup",
-                detail = "Extracting backup package."
-            )
-            val payload = decodePayload(rawBytes)
 
             reportProgress(
                 onProgress = onProgress,
@@ -450,28 +440,42 @@ class AppDataBackupManager @Inject constructor(
         return output.toByteArray()
     }
 
-    private fun decodePayload(rawBytes: ByteArray): AppDataBackupPayload {
-        val json = when {
-            isPxplFormat(rawBytes) -> {
-                val compressed = rawBytes.copyOfRange(pxplMagic.size, rawBytes.size)
-                GZIPInputStream(ByteArrayInputStream(compressed)).bufferedReader().use { it.readText() }
+    private fun decodePayload(inputStream: java.io.InputStream): AppDataBackupPayload {
+        val buffered = inputStream.buffered()
+        val headerSize = pxplMagic.size.coerceAtLeast(2)
+        buffered.mark(headerSize)
+        
+        val header = ByteArray(headerSize)
+        val read = buffered.read(header)
+        buffered.reset()
+
+        val reader = when {
+            read >= pxplMagic.size && isPxplFormat(header) -> {
+                buffered.skip(pxplMagic.size.toLong())
+                GZIPInputStream(buffered).bufferedReader()
             }
-            isGzipPayload(rawBytes) -> {
-                GZIPInputStream(ByteArrayInputStream(rawBytes)).bufferedReader().use { it.readText() }
+            read >= 2 && isGzipPayload(header) -> {
+                GZIPInputStream(buffered).bufferedReader()
             }
-            else -> rawBytes.toString(Charsets.UTF_8)
+            else -> buffered.bufferedReader()
         }
-        return gson.fromJson(json, AppDataBackupPayload::class.java) ?: error("Backup file is invalid")
+        
+        return reader.use { r ->
+            gson.fromJson(r, AppDataBackupPayload::class.java)
+        } ?: error("Backup file is invalid")
     }
 
-    private fun isPxplFormat(rawBytes: ByteArray): Boolean {
-        if (rawBytes.size <= pxplMagic.size) return false
-        return rawBytes.copyOfRange(0, pxplMagic.size).contentEquals(pxplMagic)
+    private fun isPxplFormat(header: ByteArray): Boolean {
+        if (header.size < pxplMagic.size) return false
+        for (i in pxplMagic.indices) {
+            if (header[i] != pxplMagic[i]) return false
+        }
+        return true
     }
 
-    private fun isGzipPayload(rawBytes: ByteArray): Boolean {
-        if (rawBytes.size < 2) return false
-        return rawBytes[0] == gzipMagic[0] && rawBytes[1] == gzipMagic[1]
+    private fun isGzipPayload(header: ByteArray): Boolean {
+        if (header.size < 2) return false
+        return header[0] == gzipMagic[0] && header[1] == gzipMagic[1]
     }
 
     private fun reportProgress(

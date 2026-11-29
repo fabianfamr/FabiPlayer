@@ -381,7 +381,7 @@ class MainActivity : ComponentActivity() {
                 when {
                     isBenchmarkMode -> false
                     isSetupComplete == null -> null
-                    else -> !isSetupComplete!! || !permissionsValid
+                    else -> isSetupComplete == false || !permissionsValid
                 }
             }
 
@@ -458,15 +458,17 @@ class MainActivity : ComponentActivity() {
                             }
                         }
 
-                        if (showCrashReportDialog && crashLogData != null) {
-                            CrashReportDialog(
-                                crashLog = crashLogData!!,
-                                onDismiss = {
-                                    CrashHandler.clearCrashLog()
-                                    crashLogData = null
-                                    showCrashReportDialog = false
-                                }
-                            )
+                        if (showCrashReportDialog) {
+                            crashLogData?.let { log ->
+                                CrashReportDialog(
+                                    crashLog = log,
+                                    onDismiss = {
+                                        CrashHandler.clearCrashLog()
+                                        crashLogData = null
+                                        showCrashReportDialog = false
+                                    }
+                                )
+                            }
                         }
                     }
 

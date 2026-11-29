@@ -1031,7 +1031,7 @@ class LyricsRepositoryImpl @Inject constructor(
 
             try {
                 ParcelFileDescriptor.open(tempFile, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                    val metadata = TagLib.getMetadata(fd.detachFd())
+                    val metadata = TagLib.getMetadata(fd.fd)
                     val propertyMap = metadata?.propertyMap
                     val parsedLyrics = parseBestEmbeddedLyricsField(propertyMap)
                     if (parsedLyrics != null) {

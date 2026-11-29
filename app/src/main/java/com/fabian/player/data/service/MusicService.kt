@@ -2423,10 +2423,19 @@ class MusicService : MediaSessionService() {
 
         val resolution = resolveMediaItemsWithTrustedArtworkGrants(requestedItems) { mediaId ->
             songMap[mediaId]?.let { song ->
-                if (exposeInternalArtwork) {
+                val item = if (exposeInternalArtwork) {
                     MediaItemBuilder.build(song)
                 } else {
                     MediaItemBuilder.buildForExternalController(this, song)
+                }
+                
+                // Pre-resolve cloud URIs to avoid runBlocking in ExoPlayer's loader thread
+                val uri = item.localConfiguration?.uri
+                if (uri != null && com.fabian.player.data.offline.CloudOfflineRepository.isCloudSong(song)) {
+                    val resolvedUri = engine.resolveCloudUri(uri)
+                    item.buildUpon().setUri(resolvedUri).build()
+                } else {
+                    item
                 }
             }
         }

@@ -3,9 +3,14 @@
     <!-- Android XML config cannot express private LAN IP ranges or mDNS (.local/.lan) hosts
          used by self-hosted Navidrome/Jellyfin servers. Runtime cleartext blocking for all
          non-local hosts (including redirect hops) is enforced in AppModule's OkHttpClient. -->
-    <base-config cleartextTrafficPermitted="true">
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
 </network-security-config>

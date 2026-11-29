@@ -254,9 +254,19 @@ fun EmbeddedLyricsPane(
                 }
             }
         }
-        context.registerReceiver(receiver, filter)
+        
+        runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                context.registerReceiver(receiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                context.registerReceiver(receiver, filter)
+            }
+        }.onFailure { e ->
+            Timber.tag("EmbeddedLyricsPane").w(e, "Failed to register SCREEN_OFF receiver")
+        }
+
         onDispose {
-            context.unregisterReceiver(receiver)
+            runCatching { context.unregisterReceiver(receiver) }
         }
     }
 

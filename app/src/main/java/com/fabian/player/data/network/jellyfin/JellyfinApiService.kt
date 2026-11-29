@@ -315,9 +315,10 @@ class JellyfinApiService @Inject constructor(
      */
     suspend fun getArtists(): Result<List<JSONObject>> {
         val cred = credentials ?: return Result.failure(Exception("No credentials"))
+        val userId = cred.userId ?: return Result.failure(Exception("No user ID"))
         val params = mapOf(
             "Fields" to "PrimaryImageAspectRatio",
-            "UserId" to cred.userId!!
+            "UserId" to userId
         )
 
         return requestJson("/Artists", params).map { response ->
@@ -355,9 +356,10 @@ class JellyfinApiService @Inject constructor(
      */
     suspend fun getPlaylistItems(playlistId: String): Result<List<JSONObject>> {
         val cred = credentials ?: return Result.failure(Exception("No credentials"))
+        val userId = cred.userId ?: return Result.failure(Exception("No user ID"))
         val params = mapOf(
             "Fields" to "MediaSources,Genres,Path",
-            "UserId" to cred.userId!!
+            "UserId" to userId
         )
 
         return requestJson("/Playlists/$playlistId/Items", params).map { response ->

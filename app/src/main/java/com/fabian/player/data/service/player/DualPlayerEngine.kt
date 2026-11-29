@@ -1028,7 +1028,7 @@ class DualPlayerEngine @Inject constructor(
             auxiliaryPlayerPresented = auxiliaryPlayerPresented,
             auxiliaryMediaItemCount = auxiliaryPlayer?.mediaItemCount ?: 0
         )
-        val sourcePlayer = if (useAuxiliaryPlayer) auxiliaryPlayer!! else playerA
+        val sourcePlayer = auxiliaryPlayer.takeIf { useAuxiliaryPlayer } ?: playerA
         val queueWindow = selectPlayerRebuildQueueWindow(
             useAuxiliaryPlayer = useAuxiliaryPlayer,
             activeWindowStartIndex = activeWindowStartIndex,

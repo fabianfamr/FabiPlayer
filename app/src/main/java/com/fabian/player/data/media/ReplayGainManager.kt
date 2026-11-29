@@ -74,7 +74,7 @@ class ReplayGainManager @Inject constructor() {
 
         return try {
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                val metadata = TagLib.getMetadata(fd.detachFd(), readPictures = false)
+                val metadata = TagLib.getMetadata(fd.fd, readPictures = false)
                 val propertyMap = metadata?.propertyMap ?: run {
                     synchronized(cache) { cache[filePath] = null }
                     return null

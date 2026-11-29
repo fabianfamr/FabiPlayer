@@ -102,7 +102,7 @@ object AudioMetadataReader {
     fun readSourceUrl(context: Context, uri: Uri): String? {
         return try {
             context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
-                TagLib.getMetadata(fd.detachFd(), readPictures = false)
+                TagLib.getMetadata(fd.fd, readPictures = false)
                     ?.propertyMap
                     ?.let(::findEmbeddedSourceUrl)
             }
@@ -136,12 +136,12 @@ object AudioMetadataReader {
         val startNanos = System.nanoTime()
         return try {
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                val audioProperties = TagLib.getAudioProperties(fd.dup().detachFd())
+                val audioProperties = TagLib.getAudioProperties(fd.fd)
                 val durationMs = audioProperties?.length?.takeIf { it > 0 }?.let { it * 1000L }
                 val bitrate = audioProperties?.bitrate?.takeIf { it > 0 }?.let { it * 1000 }
                 val sampleRate = audioProperties?.sampleRate?.takeIf { it > 0 }
 
-                val metadata = TagLib.getMetadata(fd.dup().detachFd(), readPictures = false)
+                val metadata = TagLib.getMetadata(fd.fd, readPictures = false)
                 val propertyMap = metadata?.propertyMap ?: emptyMap()
 
                 if (VERBOSE_LOGGING) {
@@ -200,7 +200,7 @@ object AudioMetadataReader {
                 }
 
                 val artwork = if (readArtwork) {
-                    val pictures = TagLib.getPictures(fd.detachFd())
+                    val pictures = TagLib.getPictures(fd.fd)
                     pictures.firstOrNull()?.let { picture ->
                         picture.data.takeIf { it.isNotEmpty() && isValidImageData(it) }?.let { data ->
                             AudioMetadataArtwork(

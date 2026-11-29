@@ -47,3 +47,5 @@ markdown.xml
 graphify-out/
 public/
 .aistudio/
+.kiro/
+.agent/

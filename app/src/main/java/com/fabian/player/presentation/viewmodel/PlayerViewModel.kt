@@ -907,12 +907,20 @@ class PlayerViewModel @Inject constructor(
     lateinit var imageCacheManager: com.fabian.player.data.media.ImageCacheManager
 
     init {
-        viewModelScope.launch { offerToRestoreInterruptedSaves() }
-        listeningStatsTracker.initialize(viewModelScope)
-        dailyMixStateHolder.initialize(viewModelScope)
-        lyricsStateHolder.initialize(viewModelScope, lyricsLoadCallback, playbackStateHolder.stablePlayerState)
-        playbackStateHolder.initialize(coroutineScope = viewModelScope)
-        themeStateHolder.initialize(viewModelScope)
+        viewModelScope.launch { 
+            runCatching { offerToRestoreInterruptedSaves() }
+                .onFailure { e -> Timber.tag(TAG).e(e, "Error in offerToRestoreInterruptedSaves") }
+        }
+        runCatching { listeningStatsTracker.initialize(viewModelScope) }
+            .onFailure { e -> Timber.tag(TAG).e(e, "Error initializing listeningStatsTracker") }
+        runCatching { dailyMixStateHolder.initialize(viewModelScope) }
+            .onFailure { e -> Timber.tag(TAG).e(e, "Error initializing dailyMixStateHolder") }
+        runCatching { lyricsStateHolder.initialize(viewModelScope, lyricsLoadCallback, playbackStateHolder.stablePlayerState) }
+            .onFailure { e -> Timber.tag(TAG).e(e, "Error initializing lyricsStateHolder") }
+        runCatching { playbackStateHolder.initialize(coroutineScope = viewModelScope) }
+            .onFailure { e -> Timber.tag(TAG).e(e, "Error initializing playbackStateHolder") }
+        runCatching { themeStateHolder.initialize(viewModelScope) }
+            .onFailure { e -> Timber.tag(TAG).e(e, "Error initializing themeStateHolder") }
 
         viewModelScope.launch {
             val snapshot = runCatching {
@@ -947,6 +955,7 @@ class PlayerViewModel @Inject constructor(
                     isPreload = false
                 )
             }
+            .catch { e -> Timber.tag(TAG).e(e, "Error extracting color scheme") }
             .launchIn(viewModelScope)
 
         // Preload the ±1 queue neighbours' palettes so a skip lands on a cached color scheme and
@@ -966,42 +975,48 @@ class PlayerViewModel @Inject constructor(
                 QueueUtils.neighborArtworkUris(queue, index)
                     .forEach(themeStateHolder::ensureAlbumColorScheme)
             }
+            .catch { e -> Timber.tag(TAG).e(e, "Error preloading neighbor palettes") }
             .launchIn(viewModelScope)
 
         viewModelScope.launch {
             lyricsStateHolder.songUpdates.collect { update: Pair<com.fabian.player.data.model.Song, com.fabian.player.data.model.Lyrics?> ->
-                val song = update.first
-                val lyrics = update.second
-                val isResetEvent = song.title.isEmpty() && lyrics == null
-                pendingLyricsResetSongIds.remove(song.id)
+                runCatching {
+                    val song = update.first
+                    val lyrics = update.second
+                    val isResetEvent = song.title.isEmpty() && lyrics == null
+                    pendingLyricsResetSongIds.remove(song.id)
 
-                if (playbackStateHolder.stablePlayerState.value.currentSong?.id == song.id) {
-                    val currentSong = playbackStateHolder.stablePlayerState.value.currentSong
-                    val safeSong = if (song.title.isEmpty() && currentSong != null) {
-                        currentSong.copy(lyrics = null)
-                    } else {
-                        song
+                    if (playbackStateHolder.stablePlayerState.value.currentSong?.id == song.id) {
+                        val currentSong = playbackStateHolder.stablePlayerState.value.currentSong
+                        val safeSong = if (song.title.isEmpty() && currentSong != null) {
+                            currentSong.copy(lyrics = null)
+                        } else {
+                            song
+                        }
+                        updateSongInStates(
+                            updatedSong = safeSong,
+                            newLyrics = lyrics,
+                            isLoadingLyrics = if (isResetEvent) false else null,
+                            clearLyrics = isResetEvent
+                        )
                     }
-                    updateSongInStates(
-                        updatedSong = safeSong,
-                        newLyrics = lyrics,
-                        isLoadingLyrics = if (isResetEvent) false else null,
-                        clearLyrics = isResetEvent
-                    )
-                }
-                if (_selectedSongForInfo.value?.id == song.id) {
-                    val currentSelected = _selectedSongForInfo.value
-                    if (song.title.isEmpty() && currentSelected != null) {
-                        _selectedSongForInfo.value = currentSelected.copy(lyrics = null)
-                    } else {
-                        _selectedSongForInfo.value = song
+                    if (_selectedSongForInfo.value?.id == song.id) {
+                        val currentSelected = _selectedSongForInfo.value
+                        if (song.title.isEmpty() && currentSelected != null) {
+                            _selectedSongForInfo.value = currentSelected.copy(lyrics = null)
+                        } else {
+                            _selectedSongForInfo.value = song
+                        }
                     }
+                }.onFailure { e ->
+                    Timber.tag(TAG).e(e, "Error in lyricsStateHolder.songUpdates collection")
                 }
             }
         }
 
         lyricsStateHolder.messageEvents
             .onEach { msg: String -> _toastEvents.emit(msg) }
+            .catch { e -> Timber.tag(TAG).e(e, "Error in lyricsStateHolder.messageEvents") }
             .launchIn(viewModelScope)
 
         viewModelScope.launch {
@@ -1013,55 +1028,59 @@ class PlayerViewModel @Inject constructor(
                     else musicRepository.getSong(songId)
                 }
                 .collect { repositorySong ->
-                    val currentState = playbackStateHolder.stablePlayerState.value
-                    val currentSong = currentState.currentSong ?: return@collect
-                    if (repositorySong == null || repositorySong.id != currentSong.id) {
-                        return@collect
-                    }
-
-                    val isResettingLyrics = currentSong.id in pendingLyricsResetSongIds
-                    val effectiveRepositorySong = if (isResettingLyrics) {
-                        if (repositorySong.lyrics == null) {
-                            pendingLyricsResetSongIds.remove(currentSong.id)
+                    runCatching {
+                        val currentState = playbackStateHolder.stablePlayerState.value
+                        val currentSong = currentState.currentSong ?: return@runCatching
+                        if (repositorySong == null || repositorySong.id != currentSong.id) {
+                            return@runCatching
                         }
-                        repositorySong.copy(lyrics = null)
-                    } else {
-                        repositorySong
-                    }
 
-                    val hydratedSong = currentSong.withRepositoryHydration(effectiveRepositorySong)
-                    val persistedLyrics = if (isResettingLyrics) null else parsePersistedLyrics(hydratedSong.lyrics)
-                    val shouldApplyPersistedLyrics =
-                        !isResettingLyrics && currentState.lyrics == null && persistedLyrics != null
-                    val shouldRefreshSong = hydratedSong != currentSong
-                    val shouldReloadLyrics =
-                        !isResettingLyrics &&
-                            !shouldApplyPersistedLyrics &&
-                            currentState.lyrics == null &&
-                            hydratedSong.improvesLyricsLookupComparedTo(currentSong)
-
-                    if (shouldReloadLyrics) {
-                        lyricsStateHolder.cancelLoading()
-                    }
-
-                    if (shouldRefreshSong || shouldApplyPersistedLyrics) {
-                        updateSongInStates(
-                            updatedSong = hydratedSong,
-                            newLyrics = if (shouldApplyPersistedLyrics) persistedLyrics else null,
-                            isLoadingLyrics = if (shouldApplyPersistedLyrics) false else null
-                        )
-
-                        if (_selectedSongForInfo.value?.id == hydratedSong.id) {
-                            _selectedSongForInfo.value = hydratedSong
+                        val isResettingLyrics = currentSong.id in pendingLyricsResetSongIds
+                        val effectiveRepositorySong = if (isResettingLyrics) {
+                            if (repositorySong.lyrics == null) {
+                                pendingLyricsResetSongIds.remove(currentSong.id)
+                            }
+                            repositorySong.copy(lyrics = null)
+                        } else {
+                            repositorySong
                         }
-                    }
 
-                    if (shouldApplyPersistedLyrics) {
-                        lyricsStateHolder.applyPersistedLyrics(hydratedSong, persistedLyrics)
-                    }
+                        val hydratedSong = currentSong.withRepositoryHydration(effectiveRepositorySong)
+                        val persistedLyrics = if (isResettingLyrics) null else parsePersistedLyrics(hydratedSong.lyrics)
+                        val shouldApplyPersistedLyrics =
+                            !isResettingLyrics && currentState.lyrics == null && persistedLyrics != null
+                        val shouldRefreshSong = hydratedSong != currentSong
+                        val shouldReloadLyrics =
+                            !isResettingLyrics &&
+                                !shouldApplyPersistedLyrics &&
+                                currentState.lyrics == null &&
+                                hydratedSong.improvesLyricsLookupComparedTo(currentSong)
 
-                    if (shouldReloadLyrics) {
-                        lyricsStateHolder.loadLyricsForSong(hydratedSong, lyricsSourcePreference.value)
+                        if (shouldReloadLyrics) {
+                            lyricsStateHolder.cancelLoading()
+                        }
+
+                        if (shouldRefreshSong || shouldApplyPersistedLyrics) {
+                            updateSongInStates(
+                                updatedSong = hydratedSong,
+                                newLyrics = if (shouldApplyPersistedLyrics) persistedLyrics else null,
+                                isLoadingLyrics = if (shouldApplyPersistedLyrics) false else null
+                            )
+
+                            if (_selectedSongForInfo.value?.id == hydratedSong.id) {
+                                _selectedSongForInfo.value = hydratedSong
+                            }
+                        }
+
+                        if (shouldApplyPersistedLyrics) {
+                            lyricsStateHolder.applyPersistedLyrics(hydratedSong, persistedLyrics)
+                        }
+
+                        if (shouldReloadLyrics) {
+                            lyricsStateHolder.loadLyricsForSong(hydratedSong, lyricsSourcePreference.value)
+                        }
+                    }.onFailure { e ->
+                        Timber.tag(TAG).e(e, "Error in stablePlayerState repository sync collection")
                     }
                 }
         }
@@ -1626,7 +1645,7 @@ class PlayerViewModel @Inject constructor(
             preferredSource
         }
 
-        val resolvedRootPath = if (effectiveSource == FolderSource.SD_CARD) sdPath!! else internalPath
+        val resolvedRootPath = sdPath.takeIf { effectiveSource == FolderSource.SD_CARD } ?: internalPath
         return FolderSourceState(
             source = effectiveSource,
             rootPath = resolvedRootPath,
