@@ -124,6 +124,7 @@ import kotlinx.coroutines.yield
 import kotlinx.serialization.json.Json
 import timber.log.Timber
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
@@ -612,6 +613,7 @@ class PlayerViewModel @Inject constructor(
     private var pendingMetadataEdit: PendingMetadataEdit? = null
     private var pendingBatchMetadataEdit: PendingBatchMetadataEdit? = null
     private var pendingLyricsSave: PendingLyricsSave? = null
+    private val pendingLyricsResetSongIds = ConcurrentHashMap.newKeySet<String>()
     /** A write request for songs left cut off by an interrupted save is waiting for its result. */
     private var pendingInterruptedSaveRestore = false
     /** Cut-off songs already asked about, so a denied request is not repeated while this ViewModel lives. */
@@ -970,19 +972,27 @@ class PlayerViewModel @Inject constructor(
             lyricsStateHolder.songUpdates.collect { update: Pair<com.fabian.player.data.model.Song, com.fabian.player.data.model.Lyrics?> ->
                 val song = update.first
                 val lyrics = update.second
+                val isResetEvent = song.title.isEmpty() && lyrics == null
+                pendingLyricsResetSongIds.remove(song.id)
+
                 if (playbackStateHolder.stablePlayerState.value.currentSong?.id == song.id) {
                     val currentSong = playbackStateHolder.stablePlayerState.value.currentSong
                     val safeSong = if (song.title.isEmpty() && currentSong != null) {
-                        currentSong.copy(lyrics = "")
+                        currentSong.copy(lyrics = null)
                     } else {
                         song
                     }
-                    updateSongInStates(safeSong, lyrics)
+                    updateSongInStates(
+                        updatedSong = safeSong,
+                        newLyrics = lyrics,
+                        isLoadingLyrics = if (isResetEvent) false else null,
+                        clearLyrics = isResetEvent
+                    )
                 }
                 if (_selectedSongForInfo.value?.id == song.id) {
                     val currentSelected = _selectedSongForInfo.value
                     if (song.title.isEmpty() && currentSelected != null) {
-                        _selectedSongForInfo.value = currentSelected.copy(lyrics = "")
+                        _selectedSongForInfo.value = currentSelected.copy(lyrics = null)
                     } else {
                         _selectedSongForInfo.value = song
                     }
@@ -1009,12 +1019,24 @@ class PlayerViewModel @Inject constructor(
                         return@collect
                     }
 
-                    val hydratedSong = currentSong.withRepositoryHydration(repositorySong)
-                    val persistedLyrics = parsePersistedLyrics(hydratedSong.lyrics)
-                    val shouldApplyPersistedLyrics = currentState.lyrics == null && persistedLyrics != null
+                    val isResettingLyrics = currentSong.id in pendingLyricsResetSongIds
+                    val effectiveRepositorySong = if (isResettingLyrics) {
+                        if (repositorySong.lyrics == null) {
+                            pendingLyricsResetSongIds.remove(currentSong.id)
+                        }
+                        repositorySong.copy(lyrics = null)
+                    } else {
+                        repositorySong
+                    }
+
+                    val hydratedSong = currentSong.withRepositoryHydration(effectiveRepositorySong)
+                    val persistedLyrics = if (isResettingLyrics) null else parsePersistedLyrics(hydratedSong.lyrics)
+                    val shouldApplyPersistedLyrics =
+                        !isResettingLyrics && currentState.lyrics == null && persistedLyrics != null
                     val shouldRefreshSong = hydratedSong != currentSong
                     val shouldReloadLyrics =
-                        !shouldApplyPersistedLyrics &&
+                        !isResettingLyrics &&
+                            !shouldApplyPersistedLyrics &&
                             currentState.lyrics == null &&
                             hydratedSong.improvesLyricsLookupComparedTo(currentSong)
 
@@ -5083,7 +5105,8 @@ class PlayerViewModel @Inject constructor(
     private fun updateSongInStates(
         updatedSong: Song,
         newLyrics: Lyrics? = null,
-        isLoadingLyrics: Boolean? = null
+        isLoadingLyrics: Boolean? = null,
+        clearLyrics: Boolean = false
     ) {
         val currentQueue = _playerUiState.value.currentPlaybackQueue
         val updatedQueue = currentQueue.replaceSong(updatedSong)
@@ -5093,11 +5116,17 @@ class PlayerViewModel @Inject constructor(
         }
 
         playbackStateHolder.updateStablePlayerState { state ->
-            val finalLyrics = newLyrics ?: state.lyrics
+            val isSameSong = state.currentSong?.id == updatedSong.id
+            val finalLyrics = when {
+                clearLyrics -> null
+                newLyrics != null -> newLyrics
+                else -> state.lyrics
+            }
             state.copy(
                 currentSong = updatedSong,
-                lyrics = if (state.currentSong?.id == updatedSong.id) finalLyrics else state.lyrics,
-                isLoadingLyrics = isLoadingLyrics ?: state.isLoadingLyrics
+                lyrics = if (isSameSong) finalLyrics else state.lyrics,
+                isLoadingLyrics = isLoadingLyrics ?: state.isLoadingLyrics,
+                isTranslatingLyrics = if (clearLyrics && isSameSong) false else state.isTranslatingLyrics
             )
         }
     }
@@ -5105,11 +5134,9 @@ class PlayerViewModel @Inject constructor(
     /**
      * Fetches the lyrics for the current song from the remote service.
      */
-    /**
-     * Fetches the lyrics for the current song from the remote service.
-     */
     fun fetchLyricsForCurrentSong(forcePickResults: Boolean = false) {
         val currentSong = stablePlayerState.value.currentSong ?: return
+        pendingLyricsResetSongIds.remove(currentSong.id)
         lyricsStateHolder.fetchLyricsForSong(currentSong, forcePickResults, lyricsSourcePreference.value) { resId ->
             context.getString(resId)
         }
@@ -5124,34 +5151,67 @@ class PlayerViewModel @Inject constructor(
 
     fun acceptLyricsSearchResultForCurrentSong(result: LyricsSearchResult) {
         val currentSong = stablePlayerState.value.currentSong ?: return
+        pendingLyricsResetSongIds.remove(currentSong.id)
         lyricsStateHolder.acceptLyricsSearchResult(result, currentSong)
     }
 
     fun resetLyricsForCurrentSong() {
         val currentSong = stablePlayerState.value.currentSong
         val songId = currentSong?.id?.toLongOrNull() ?: return
+        pendingLyricsResetSongIds.add(currentSong.id)
+        lyricsStateHolder.cancelLoading()
+
+        val clearedSong = currentSong.copy(lyrics = null)
+        updateSongInStates(
+            updatedSong = clearedSong,
+            newLyrics = null,
+            isLoadingLyrics = false,
+            clearLyrics = true
+        )
+        if (_selectedSongForInfo.value?.id == clearedSong.id) {
+            _selectedSongForInfo.value = clearedSong
+        }
+
         if (currentSong.path.isNotBlank() && !CloudOfflineRepository.isCloudSong(currentSong)) {
-            try {
-                val songFile = java.io.File(currentSong.path)
-                val parentDir = songFile.parentFile
-                if (parentDir != null) {
-                    val lrcFile = java.io.File(parentDir, "${songFile.nameWithoutExtension}.lrc")
-                    if (lrcFile.exists()) {
-                        lrcFile.delete()
-                        MediaScannerConnection.scanFile(context, arrayOf(lrcFile.absolutePath), null, null)
+            viewModelScope.launch(dispatchers.io) {
+                try {
+                    val songFile = java.io.File(currentSong.path)
+                    val parentDir = songFile.parentFile
+                    if (parentDir != null) {
+                        val lrcFile = java.io.File(parentDir, "${songFile.nameWithoutExtension}.lrc")
+                        if (lrcFile.exists()) {
+                            lrcFile.delete()
+                            MediaScannerConnection.scanFile(context, arrayOf(lrcFile.absolutePath), null, null)
+                        }
                     }
+                } catch (e: Exception) {
+                    Timber.w(e, "Could not delete external .lrc on reset")
                 }
-            } catch (e: Exception) {
-                Timber.w(e, "Could not delete external .lrc on reset")
             }
         }
         lyricsStateHolder.resetLyrics(songId)
-        playbackStateHolder.updateStablePlayerState { state -> state.copy(lyrics = null) }
     }
 
     fun resetAllLyrics() {
+        lyricsStateHolder.cancelLoading()
+        val currentSong = playbackStateHolder.stablePlayerState.value.currentSong
+        if (currentSong != null) {
+            pendingLyricsResetSongIds.add(currentSong.id)
+            updateSongInStates(
+                updatedSong = currentSong.copy(lyrics = null),
+                newLyrics = null,
+                isLoadingLyrics = false,
+                clearLyrics = true
+            )
+        } else {
+            playbackStateHolder.updateStablePlayerState { state ->
+                state.copy(lyrics = null, isLoadingLyrics = false, isTranslatingLyrics = false)
+            }
+        }
+        val clearedQueue = _playerUiState.value.currentPlaybackQueue.map { it.copy(lyrics = null) }.toImmutableList()
+        _playerUiState.update { it.copy(currentPlaybackQueue = clearedQueue) }
+        _selectedSongForInfo.value = _selectedSongForInfo.value?.copy(lyrics = null)
         lyricsStateHolder.resetAllLyrics()
-        playbackStateHolder.updateStablePlayerState { state -> state.copy(lyrics = null) }
     }
 
     /**
@@ -5161,6 +5221,7 @@ class PlayerViewModel @Inject constructor(
      */
     fun importLyricsFromFile(songId: Long, validatedImport: ValidatedLyricsImport) {
         val currentSong = stablePlayerState.value.currentSong
+        pendingLyricsResetSongIds.remove(songId.toString())
         lyricsStateHolder.importLyricsFromFile(songId, validatedImport, currentSong)
     }
 

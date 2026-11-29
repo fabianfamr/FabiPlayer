@@ -515,7 +515,9 @@ class LyricsStateHolder @Inject constructor(
     }
 
     fun resetLyrics(songId: Long) {
+        cancelLoading()
         resetSearchState()
+        baseLyricsBySongId.remove(songId.toString())
         lyricsTranslatorService?.clearCacheForSong(songId.toString())
         scope?.launch {
             musicRepository.resetLyrics(songId)
@@ -524,7 +526,9 @@ class LyricsStateHolder @Inject constructor(
     }
 
     fun resetAllLyrics() {
+        cancelLoading()
         resetSearchState()
+        baseLyricsBySongId.clear()
         lyricsTranslatorService?.clearAllCache()
         scope?.launch {
             musicRepository.resetAllLyrics()
