@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.backup.module
+package com.fabian.player.data.backup.module
 
 import android.content.Context
 import android.util.Base64
@@ -396,9 +396,18 @@ class PlaylistsModuleHandler @Inject constructor(
     private fun readFileAsBase64(path: String): String? {
         return try {
             val file = File(path)
-            if (!file.exists() || file.length() == 0L) return null
-            val bytes = file.readBytes()
+            val length = file.length()
+            if (!file.isFile || length <= 0L || length > MAX_COVER_IMAGE_BYTES) {
+                if (length > MAX_COVER_IMAGE_BYTES) {
+                    Timber.tag(TAG).w("Skipping oversized cover image (${length} bytes): $path")
+                }
+                return null
+            }
+            val bytes = file.inputStream().buffered().use { it.readBytes() }
             Base64.encodeToString(bytes, Base64.NO_WRAP)
+        } catch (e: OutOfMemoryError) {
+            Timber.tag(TAG).w(e, "Out of memory reading cover image: $path")
+            null
         } catch (e: Exception) {
             Timber.tag(TAG).w(e, "Failed to read cover image: $path")
             null
@@ -541,6 +550,7 @@ class PlaylistsModuleHandler @Inject constructor(
     companion object {
         private const val TAG = "PlaylistsModuleHandler"
         private const val PENDING_RESTORE_FILE_NAME = "pending_playlists_restore.json"
+        private const val MAX_COVER_IMAGE_BYTES = 10L * 1024L * 1024L
 
         /** Playlist sources that are backed up. Cloud-sourced playlists are excluded. */
         private fun isBackedUpPlaylistSource(source: String): Boolean =

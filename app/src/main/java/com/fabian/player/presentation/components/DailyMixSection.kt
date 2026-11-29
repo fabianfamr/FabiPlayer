@@ -58,6 +58,7 @@ import com.fabian.player.R
 import com.fabian.player.data.model.Song
 import com.fabian.player.presentation.components.resolveNavBarOccupiedHeight
 import com.fabian.player.presentation.components.subcomps.EnhancedSongListItem
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.PlaylistViewModel
 import com.fabian.player.utils.shapes.RoundedStarShape
@@ -85,8 +86,7 @@ fun DailyMixSection(
     val playlistUiState by playlistViewModel.uiState.collectAsStateWithLifecycle()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
     val systemNavBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val useNavigationRail = currentWindowAdaptiveInfoV2().windowSizeClass
-        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useNavigationRail = rememberUseNavigationRail()
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showSongInfoSheet by remember { mutableStateOf(false) }
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }

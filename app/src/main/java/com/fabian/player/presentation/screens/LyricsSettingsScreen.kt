@@ -1,5 +1,6 @@
 package com.fabian.player.presentation.screens
 
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -8,6 +9,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +34,7 @@ import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.rounded.Abc
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.material.icons.rounded.Groups
@@ -39,12 +42,16 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,6 +68,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -97,15 +105,25 @@ fun LyricsSettingsScreen(
     highlightKey: String? = null
 ) {
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+    val fetchProgress by settingsViewModel.batchFetchLyricsProgress.collectAsStateWithLifecycle()
+    val translateProgress by settingsViewModel.batchTranslateLyricsProgress.collectAsStateWithLifecycle()
     var fontSizeDraft by remember(uiState.lyricsFontSizeSp) { mutableFloatStateOf(uiState.lyricsFontSizeSp) }
     var blurStrengthDraft by remember(uiState.animatedLyricsBlurStrength) {
         mutableFloatStateOf(uiState.animatedLyricsBlurStrength)
     }
     var showClearLyricsDialog by remember { mutableStateOf(false) }
+    var showEnableExternalLyricsDialog by remember { mutableStateOf(false) }
 
+    val context = LocalContext.current
     val density = LocalDensity.current
     val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()
+
+    LaunchedEffect(settingsViewModel) {
+        settingsViewModel.batchLyricsEvents.collect { message ->
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val minTopBarHeight = 64.dp + statusBarHeight
@@ -166,8 +184,11 @@ fun LyricsSettingsScreen(
                 "item_lyrics_auto_translate",
                 "item_lyrics_show_romanization",
                 "item_lyrics_show_translation",
-                "item_lyrics_translation_lang" -> 1
-                "item_lyrics_source_priority", "item_lyrics_reset_imported" -> 2
+                "item_lyrics_translation_lang",
+                "item_lyrics_translate_all" -> 1
+                "item_lyrics_source_priority",
+                "item_lyrics_fetch_missing",
+                "item_lyrics_reset_imported" -> 2
                 else -> 0
             }
             lazyListState.animateScrollToItem(targetIndex)
@@ -354,6 +375,38 @@ fun LyricsSettingsScreen(
                         },
                         modifier = Modifier.settingHighlight("item_lyrics_show_translation", highlightKey)
                     )
+
+                    val selectedLangLabel = languageOptions[uiState.lyricsTranslationTargetLanguage]
+                        ?: uiState.lyricsTranslationTargetLanguage
+                    BatchLyricsActionCard(
+                        title = stringResource(R.string.lyrics_batch_translate_title),
+                        subtitle = stringResource(R.string.lyrics_batch_translate_subtitle, selectedLangLabel),
+                        icon = Icons.Rounded.Translate,
+                        isRunning = translateProgress.isRunning,
+                        current = translateProgress.current,
+                        total = translateProgress.total,
+                        progressLabel = if (translateProgress.total > 0) {
+                            stringResource(
+                                R.string.lyrics_batch_translate_progress,
+                                translateProgress.current,
+                                translateProgress.total,
+                                translateProgress.currentSongTitle
+                            )
+                        } else {
+                            stringResource(R.string.lyrics_batch_translate_preparing)
+                        },
+                        statsLabel = if (translateProgress.total > 0) {
+                            stringResource(
+                                R.string.lyrics_batch_translate_stats,
+                                translateProgress.translatedCount,
+                                translateProgress.alreadyCachedCount,
+                                translateProgress.failedCount
+                            )
+                        } else null,
+                        onStart = settingsViewModel::startTranslateAllLyrics,
+                        onCancel = settingsViewModel::cancelTranslateAllLyrics,
+                        modifier = Modifier.settingHighlight("item_lyrics_translate_all", highlightKey)
+                    )
                 }
             }
 
@@ -382,6 +435,40 @@ fun LyricsSettingsScreen(
                             )
                         },
                         modifier = Modifier.settingHighlight("item_lyrics_source_priority", highlightKey)
+                    )
+                    BatchLyricsActionCard(
+                        title = stringResource(R.string.lyrics_batch_fetch_title),
+                        subtitle = stringResource(R.string.lyrics_batch_fetch_subtitle),
+                        icon = Icons.Rounded.CloudDownload,
+                        isRunning = fetchProgress.isRunning,
+                        current = fetchProgress.current,
+                        total = fetchProgress.total,
+                        progressLabel = if (fetchProgress.total > 0) {
+                            stringResource(
+                                R.string.lyrics_batch_fetch_progress,
+                                fetchProgress.current,
+                                fetchProgress.total,
+                                fetchProgress.currentSongTitle
+                            )
+                        } else {
+                            stringResource(R.string.lyrics_batch_fetch_preparing)
+                        },
+                        statsLabel = if (fetchProgress.total > 0) {
+                            stringResource(
+                                R.string.lyrics_batch_fetch_stats,
+                                fetchProgress.foundCount,
+                                fetchProgress.notFoundCount
+                            )
+                        } else null,
+                        onStart = {
+                            if (uiState.externalLyricsEnabled) {
+                                settingsViewModel.startFetchMissingLyrics()
+                            } else {
+                                showEnableExternalLyricsDialog = true
+                            }
+                        },
+                        onCancel = settingsViewModel::cancelFetchMissingLyrics,
+                        modifier = Modifier.settingHighlight("item_lyrics_fetch_missing", highlightKey)
                     )
                     SettingsItem(
                         title = stringResource(R.string.setcat_reset_imported_lyrics_title),
@@ -426,6 +513,156 @@ fun LyricsSettingsScreen(
                 }
             }
         )
+    }
+
+    if (showEnableExternalLyricsDialog) {
+        AlertDialog(
+            icon = { Icon(Icons.Rounded.CloudDownload, null) },
+            title = { Text(stringResource(R.string.lyrics_batch_fetch_enable_dialog_title)) },
+            text = { Text(stringResource(R.string.lyrics_batch_fetch_enable_dialog_body)) },
+            onDismissRequest = { showEnableExternalLyricsDialog = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showEnableExternalLyricsDialog = false
+                        settingsViewModel.startFetchMissingLyrics(enableExternalLyricsIfNeeded = true)
+                    }
+                ) {
+                    Text(
+                        stringResource(R.string.lyrics_batch_fetch_enable_confirm),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEnableExternalLyricsDialog = false }) {
+                    Text(stringResource(R.string.cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun BatchLyricsActionCard(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    isRunning: Boolean,
+    current: Int,
+    total: Int,
+    progressLabel: String,
+    statsLabel: String?,
+    onStart: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .then(
+                if (!isRunning) {
+                    Modifier.clickable(onClick = onStart)
+                } else {
+                    Modifier
+                }
+            )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.secondary
+                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (isRunning) {
+                    TextButton(
+                        onClick = onCancel,
+                        modifier = Modifier.minimumInteractiveComponentSize()
+                    ) {
+                        Text(stringResource(R.string.cancel), maxLines = 1)
+                    }
+                } else {
+                    FilledTonalButton(
+                        onClick = onStart,
+                        modifier = Modifier.minimumInteractiveComponentSize()
+                    ) {
+                        Text(
+                            text = if (icon == Icons.Rounded.Translate) {
+                                stringResource(R.string.lyrics_action_translate_ai)
+                            } else {
+                                stringResource(R.string.search)
+                            },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+
+            AnimatedVisibility(
+                visible = isRunning,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (total > 0) {
+                        LinearWavyProgressIndicator(
+                            progress = { (current.toFloat() / total.toFloat()).coerceIn(0f, 1f) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    } else {
+                        LinearWavyProgressIndicator(
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    Text(
+                        text = progressLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (!statsLabel.isNullOrBlank()) {
+                        Text(
+                            text = statsLabel,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

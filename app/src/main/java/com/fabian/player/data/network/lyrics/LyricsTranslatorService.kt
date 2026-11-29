@@ -96,6 +96,7 @@ class LyricsTranslatorService @Inject constructor(
                 )
             )
         }
+        val hash = contentHash(lyrics)
         val cacheFile = cacheFileFor(
             songId = songId,
             targetLang = normalizedLang,
@@ -103,7 +104,8 @@ class LyricsTranslatorService @Inject constructor(
                 lyrics = lyrics,
                 useGemini = trimmedKey.isNotEmpty(),
                 geminiModel = resolvedModel
-            )
+            ),
+            contentHash = hash
         )
 
         val entireLyricsHasKana = linesToTranslate.any { (_, text) ->
@@ -154,7 +156,8 @@ class LyricsTranslatorService @Inject constructor(
                     val freeCache = cacheFileFor(
                         songId = songId,
                         targetLang = normalizedLang,
-                        fingerprint = fingerprintLyrics(lyrics, useGemini = false)
+                        fingerprint = fingerprintLyrics(lyrics, useGemini = false),
+                        contentHash = hash
                     )
                     writeCachedLyrics(freeCache, updatedLyrics)
                     LyricsTranslationOutcome(
@@ -319,39 +322,42 @@ class LyricsTranslatorService @Inject constructor(
         val resolvedModel = sanitizeModelId(geminiModel)
         val hash = contentHash(lyrics)
 
-        // 1. Direct match with current model / mode
-        val primaryFile = cacheFileFor(
-            songId = songId,
-            targetLang = normalizedLang,
-            fingerprint = fingerprintLyrics(
-                lyrics = lyrics,
-                useGemini = trimmedKey.isNotEmpty(),
-                geminiModel = resolvedModel
-            )
+        val primaryFingerprint = fingerprintLyrics(
+            lyrics = lyrics,
+            useGemini = trimmedKey.isNotEmpty(),
+            geminiModel = resolvedModel
         )
-        readCachedLyrics(primaryFile)?.let { return@withContext backfillPlainFromSynced(it) }
+        val altFingerprint = fingerprintLyrics(
+            lyrics = lyrics,
+            useGemini = trimmedKey.isEmpty(),
+            geminiModel = resolvedModel
+        )
+
+        // 1. Direct match with current model / mode (new hashed & legacy formats)
+        readCachedLyrics(cacheFileFor(songId, normalizedLang, primaryFingerprint, hash))
+            ?.let { return@withContext backfillPlainFromSynced(it) }
+        readCachedLyrics(legacyCacheFileFor(songId, normalizedLang, primaryFingerprint))
+            ?.let { return@withContext backfillPlainFromSynced(it) }
 
         // 2. Direct match with alternative mode (free vs gemini)
-        val altFile = cacheFileFor(
-            songId = songId,
-            targetLang = normalizedLang,
-            fingerprint = fingerprintLyrics(
-                lyrics = lyrics,
-                useGemini = trimmedKey.isEmpty(),
-                geminiModel = resolvedModel
-            )
-        )
-        readCachedLyrics(altFile)?.let { return@withContext backfillPlainFromSynced(it) }
+        readCachedLyrics(cacheFileFor(songId, normalizedLang, altFingerprint, hash))
+            ?.let { return@withContext backfillPlainFromSynced(it) }
+        readCachedLyrics(legacyCacheFileFor(songId, normalizedLang, altFingerprint))
+            ?.let { return@withContext backfillPlainFromSynced(it) }
 
-        // 3. Any cached file for this song and targetLang ending with content hash
+        // 3. Any cached file for this song and targetLang matching current lyrics contentHash
         val songPrefix = "${safeFilePart(songId)}_${safeFilePart(normalizedLang)}_"
+        val hashSuffix = "_${hash}.json"
         val candidate = cacheDir.listFiles { file ->
             file.name.startsWith(songPrefix) && file.name.endsWith(".json")
-        }?.firstNotNullOfOrNull { readCachedLyrics(it) }
+        }?.firstNotNullOfOrNull { file ->
+            readCachedLyrics(file)?.takeIf { parsed ->
+                file.name.endsWith(hashSuffix) || contentHash(stripTranslations(parsed)) == hash
+            }
+        }
         if (candidate != null) return@withContext backfillPlainFromSynced(candidate)
 
         // 4. Any cached file for the exact targetLang where contentHash matches (e.g. MediaStore songId change)
-        val hashSuffix = "_${hash}.json"
         val fallbackCandidate = cacheDir.listFiles { file ->
             file.name.contains("_${safeFilePart(normalizedLang)}_") && file.name.endsWith(hashSuffix)
         }?.firstNotNullOfOrNull { readCachedLyrics(it) }
@@ -360,7 +366,17 @@ class LyricsTranslatorService @Inject constructor(
         null
     }
 
-    private fun cacheFileFor(songId: String, targetLang: String, fingerprint: String): File =
+    private fun cacheFileFor(
+        songId: String,
+        targetLang: String,
+        fingerprint: String,
+        contentHash: String
+    ): File = File(
+        cacheDir,
+        "${safeFilePart(songId)}_${safeFilePart(targetLang)}_${fingerprint}_$contentHash.json"
+    )
+
+    private fun legacyCacheFileFor(songId: String, targetLang: String, fingerprint: String): File =
         File(cacheDir, "${safeFilePart(songId)}_${safeFilePart(targetLang)}_$fingerprint.json")
 
     private fun readCachedLyrics(file: File): Lyrics? {
@@ -376,7 +392,13 @@ class LyricsTranslatorService @Inject constructor(
 
     private fun writeCachedLyrics(file: File, lyrics: Lyrics) {
         runCatching {
-            file.writeText(json.encodeToString(lyrics))
+            val encoded = json.encodeToString(lyrics)
+            val tmpFile = File(file.parentFile, "${file.name}.tmp")
+            tmpFile.writeText(encoded)
+            if (!tmpFile.renameTo(file)) {
+                file.writeText(encoded)
+                tmpFile.delete()
+            }
         }.onFailure { Timber.tag(TAG).w(it, "Failed to persist translated lyrics cache") }
     }
 

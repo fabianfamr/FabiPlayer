@@ -362,6 +362,16 @@ object SettingsRegistry {
                 getValue = { it.showLyricsTranslation },
                 onToggle = { viewModel, checked -> viewModel.setShowLyricsTranslation(checked) }
             ),
+            SettingSpec(
+                id = "lyrics_translate_all",
+                itemKey = "item_lyrics_translate_all",
+                titleRes = R.string.lyrics_batch_translate_title,
+                subtitleRes = R.string.lyrics_batch_translate_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.NAVIGABLE_CARD,
+                keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras", "ia")
+            ),
 
             // --- AI CATEGORY ---
             SettingSpec(
@@ -393,6 +403,16 @@ object SettingsRegistry {
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("lyrics source", "embedded", "online", "priority", "lrc", "lrclib")
+            ),
+            SettingSpec(
+                id = "lyrics_fetch_missing",
+                itemKey = "item_lyrics_fetch_missing",
+                titleRes = R.string.lyrics_batch_fetch_title,
+                subtitleRes = R.string.lyrics_batch_fetch_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.NAVIGABLE_CARD,
+                keywordsStatic = listOf("fetch missing lyrics", "download lyrics", "buscar letras", "faltantes", "lrclib")
             ),
             SettingSpec(
                 id = "lyrics_reset_imported",

@@ -54,6 +54,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
@@ -152,6 +153,7 @@ import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import com.fabian.player.presentation.utils.AppHapticsConfig
 import com.fabian.player.presentation.utils.LocalAppHapticsConfig
 import com.fabian.player.presentation.utils.NoOpHapticFeedback
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.utils.CrashLogData
 import javax.annotation.concurrent.Immutable
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -662,6 +664,16 @@ class MainActivity : ComponentActivity() {
                         attempts++
                     }
                 }
+                if (!success) {
+                    Timber.w("Timed out navigating to playlist %s after %d attempts", playlistId, attempts)
+                    _pendingPlaylistNavigation.value = null
+                    processedPlaylistId = null
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.playlist_navigation_failed_toast),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             } else if (playlistId == null) {
                 processedPlaylistId = null
             }
@@ -671,12 +683,16 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(pendingUpdatesNav) {
             if (!pendingUpdatesNav) return@LaunchedEffect
             // The NavHost may not be attached yet when the activity is cold-started from the notification.
-            repeat(50) {
+            var navigated = false
+            for (attempt in 0 until 50) {
                 if (navController.navigateSafely(Screen.Updates.route)) {
-                    _pendingUpdatesNavigation.value = false
-                    return@LaunchedEffect
+                    navigated = true
+                    break
                 }
                 delay(100)
+            }
+            if (!navigated) {
+                Timber.w("Timed out navigating to Updates screen after 50 attempts")
             }
             _pendingUpdatesNavigation.value = false
         }
@@ -725,9 +741,7 @@ class MainActivity : ComponentActivity() {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = navBackStackEntry?.destination?.route
         var isSearchBarActive by rememberSaveable { mutableStateOf(false) }
-        val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-        val useNavigationRail =
-            windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+        val useNavigationRail = rememberUseNavigationRail()
 
         val routesWithHiddenNavigationBar = remember {
             setOf(
@@ -1068,6 +1082,10 @@ class MainActivity : ComponentActivity() {
                     val centeredPadding = maxOf(12.dp, (contentWidth - miniPlayerWidth) / 2)
                     miniPlayerPaddingStart = animatedRailOffset + centeredPadding
                     miniPlayerPaddingEnd = centeredPadding
+                } else if (containerWidth > 540.dp) {
+                    val centeredPadding = maxOf(horizontalPadding, (containerWidth - miniPlayerWidth) / 2)
+                    miniPlayerPaddingStart = centeredPadding
+                    miniPlayerPaddingEnd = centeredPadding
                 } else {
                     miniPlayerPaddingStart = horizontalPadding
                     miniPlayerPaddingEnd = horizontalPadding
@@ -1140,6 +1158,13 @@ class MainActivity : ComponentActivity() {
                             Surface(
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
+                                    .then(
+                                        if (navBarStyle != NavBarStyle.FULL_WIDTH && containerWidth > 540.dp) {
+                                            Modifier.widthIn(max = 520.dp)
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
                                     .fillMaxWidth()
                                     .padding(bottom = bottomBarPadding)
                                     .onSizeChanged { componentHeightPx = it.height }

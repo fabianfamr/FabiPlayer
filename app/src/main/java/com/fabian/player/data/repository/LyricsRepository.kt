@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import com.fabian.player.data.model.Lyrics
 import com.fabian.player.data.model.LyricsSourcePreference
@@ -9,6 +9,14 @@ interface LyricsRepository {
      * Returns already-persisted lyrics without performing any network request.
      */
     suspend fun getStoredLyrics(song: Song): Pair<Lyrics, String>?
+
+    /**
+     * Checks stored lyrics (DB/cache) and local tags/.lrc files without network calls.
+     */
+    suspend fun getLocalOrStoredLyrics(
+        song: Song,
+        sourcePreference: LyricsSourcePreference = LyricsSourcePreference.EMBEDDED_FIRST
+    ): Pair<Lyrics, String>?
 
     /**
      * Get lyrics for a song with source preference support.

@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import android.content.Context
 import android.net.Uri
@@ -435,6 +435,28 @@ class LyricsRepositoryImpl @Inject constructor(
         loadStoredLyrics(song, cacheKey, includeMemoryCache = true)?.also { stored ->
             lyricsCache.put(cacheKey, stored.first)
         }
+    }
+
+    override suspend fun getLocalOrStoredLyrics(
+        song: Song,
+        sourcePreference: LyricsSourcePreference
+    ): Pair<Lyrics, String>? = withContext(Dispatchers.IO) {
+        val cacheKey = generateCacheKey(song.id)
+        loadStoredLyrics(song, cacheKey, includeMemoryCache = true)?.let { (storedLyrics, rawLyrics) ->
+            val resolved = if (rawLyrics.contains(REPLACEMENT_CHARACTER)) {
+                findCleanLocalLyrics(song, sourcePreference) ?: storedLyrics
+            } else {
+                storedLyrics
+            }
+            val resolvedRaw = lyricsToRawContent(resolved) ?: rawLyrics
+            lyricsCache.put(cacheKey, resolved)
+            return@withContext resolved to resolvedRaw
+        }
+
+        val localLyrics = findCleanLocalLyrics(song, sourcePreference) ?: return@withContext null
+        val rawContent = lyricsToRawContent(localLyrics) ?: return@withContext null
+        lyricsCache.put(cacheKey, localLyrics)
+        localLyrics to rawContent
     }
 
     /**

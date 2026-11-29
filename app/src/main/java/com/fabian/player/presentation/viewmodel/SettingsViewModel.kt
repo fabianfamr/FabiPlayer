@@ -37,6 +37,9 @@ import com.fabian.player.data.preferences.AlbumArtPaletteStyle
 import com.fabian.player.data.preferences.CollagePattern
 import com.fabian.player.data.preferences.FullPlayerLoadingTweaks
 import com.fabian.player.data.preferences.ThemePreferencesRepository
+import com.fabian.player.data.repository.BatchFetchLyricsProgress
+import com.fabian.player.data.repository.BatchLyricsManager
+import com.fabian.player.data.repository.BatchTranslateLyricsProgress
 import com.fabian.player.data.repository.LyricsRepository
 import com.fabian.player.data.repository.MusicRepository
 import com.fabian.player.data.model.LyricsSourcePreference
@@ -227,6 +230,7 @@ class SettingsViewModel @Inject constructor(
     private val musicRepository: MusicRepository,
     private val backupManager: BackupManager,
     private val folderArtworkSettingsCoordinator: FolderArtworkSettingsCoordinator,
+    private val batchLyricsManager: BatchLyricsManager,
     @ApplicationContext private val context: Context,
     @AppScope private val appScope: CoroutineScope
 ) : ViewModel() {
@@ -259,6 +263,10 @@ class SettingsViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = false
         )
+
+    val batchFetchLyricsProgress: StateFlow<BatchFetchLyricsProgress> = batchLyricsManager.fetchProgress
+    val batchTranslateLyricsProgress: StateFlow<BatchTranslateLyricsProgress> = batchLyricsManager.translateProgress
+    val batchLyricsEvents: SharedFlow<String> = batchLyricsManager.events
 
     val syncProgress: StateFlow<SyncProgress> = syncManager.syncProgress
         .stateIn(
@@ -1415,6 +1423,22 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             backupManager.removeBackupHistoryEntry(entry.uri)
         }
+    }
+
+    fun startFetchMissingLyrics(enableExternalLyricsIfNeeded: Boolean = false) {
+        batchLyricsManager.startFetchMissingLyrics(enableExternalLyricsIfNeeded)
+    }
+
+    fun cancelFetchMissingLyrics() {
+        batchLyricsManager.cancelFetchMissingLyrics()
+    }
+
+    fun startTranslateAllLyrics() {
+        batchLyricsManager.startTranslateAllLyrics()
+    }
+
+    fun cancelTranslateAllLyrics() {
+        batchLyricsManager.cancelTranslateAllLyrics()
     }
 
 }

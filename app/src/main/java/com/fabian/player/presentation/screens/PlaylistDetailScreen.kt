@@ -151,6 +151,7 @@ import com.fabian.player.presentation.viewmodel.PlaylistViewModel.Companion.FOLD
 import com.fabian.player.presentation.utils.LocalAppHapticsConfig
 import com.fabian.player.presentation.utils.getSegmentedItemShape
 import com.fabian.player.presentation.utils.performAppCompatHapticFeedback
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.ui.theme.RoundedSans
 import com.fabian.player.presentation.viewmodel.PlaylistSongsOrderMode
 import com.fabian.player.utils.formatSongCount
@@ -268,8 +269,7 @@ fun PlaylistDetailScreen(
     val listBottomPadding = MiniPlayerHeight + systemNavBarInset + 16.dp
     val selectionBottomPadding = if (hasCurrentSong) listBottomPadding else systemNavBarInset + 16.dp
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val useNavigationRail = currentWindowAdaptiveInfoV2().windowSizeClass
-        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useNavigationRail = rememberUseNavigationRail()
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
     // The initial position identifies an occurrence, even when the same song appears twice.

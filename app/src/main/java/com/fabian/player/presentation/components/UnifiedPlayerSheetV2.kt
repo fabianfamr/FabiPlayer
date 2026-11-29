@@ -102,6 +102,7 @@ import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.StablePlayerState
 import com.fabian.player.ui.theme.LocalPixelPlayerAmoledTheme
 import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -417,13 +418,14 @@ fun UnifiedPlayerSheetV2(
     val currentHorizontalPaddingEndPxProvider = sheetVisualState.currentHorizontalPaddingEndPxProvider
 
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
+    val isHorizontalLayout = rememberIsLandscapeOrWideLayout()
     val isMediumOrExpandedWidth =
         windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val isCompactHeight =
         !windowSizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
     val screenWidthDp = LocalConfiguration.current.screenWidthDp.dp
     val canFitTwoPanes = screenWidthDp >= 660.dp
-    val isFoldableTwoPane = isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
+    val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
 
 
     val queueSheetState = rememberQueueSheetState(

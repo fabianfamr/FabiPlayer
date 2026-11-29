@@ -133,6 +133,7 @@ import com.fabian.player.data.model.Song
 import com.fabian.player.data.preferences.AlbumArtQuality
 import com.fabian.player.data.preferences.CarouselStyle
 import com.fabian.player.data.preferences.FullPlayerLoadingTweaks
+import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import com.fabian.player.presentation.components.AlbumCarouselSection
 import com.fabian.player.presentation.components.AutoScrollingTextOnDemand
 import com.fabian.player.presentation.components.LocalMaterialTheme
@@ -336,6 +337,7 @@ fun FullPlayerContent(
 
     val isLandscape =
         LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val isHorizontalLayout = rememberIsLandscapeOrWideLayout()
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isMediumOrExpandedWidth =
         windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
@@ -344,7 +346,7 @@ fun FullPlayerContent(
     val screenWidthDp = LocalConfiguration.current.screenWidthDp.dp
     val canFitTwoPanes = screenWidthDp >= 660.dp
 
-    val isFoldableTwoPane = isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
+    val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
     val isCompactLandscape = isLandscape && isCompactHeight
     val useTwoPaneLayout = isFoldableTwoPane || isCompactLandscape
 
@@ -564,7 +566,7 @@ fun FullPlayerContent(
             placeholderColor = placeholderColor,
             placeholderOnColor = placeholderOnColor,
             albumArtQuality = albumArtQuality,
-            fitCarouselToHeight = isCompactLandscape,
+            fitCarouselToHeight = isCompactLandscape || isFoldableTwoPane,
             requestedScrollIndex = pendingCarouselIndex,
             onSongSelected = onAlbumSongSelected,
             onAlbumClick = { albumSong ->
@@ -1089,7 +1091,7 @@ private fun FullPlayerAlbumCoverSection(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
         val pageWidthFraction = when {
@@ -1099,7 +1101,7 @@ private fun FullPlayerAlbumCoverSection(
         }
         val baseCarouselHeight = maxWidth * pageWidthFraction
         val carouselHeight = if (maxHeight != Dp.Infinity && maxHeight > 0.dp) {
-            minOf(baseCarouselHeight, maxHeight * 0.85f)
+            minOf(baseCarouselHeight, maxHeight * 0.96f)
         } else {
             baseCarouselHeight
         }
@@ -1446,30 +1448,45 @@ private fun FullPlayerPortraitContent(
     playerProgressSection: @Composable () -> Unit,
     controlsSection: @Composable () -> Unit
 ) {
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(paddingValues)
-            .padding(
-                horizontal = 24.dp,
-                vertical = 0.dp
-            ),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceAround
+            .padding(paddingValues),
+        contentAlignment = Alignment.Center
     ) {
-        albumCoverSection(Modifier)
-
         Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            modifier = Modifier
+                .widthIn(max = 560.dp)
+                .heightIn(max = 880.dp)
+                .fillMaxSize()
+                .padding(
+                    horizontal = 24.dp,
+                    vertical = 12.dp
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Box(Modifier.align(Alignment.Start)) {
-                songMetadataSection()
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center
+            ) {
+                albumCoverSection(Modifier.fillMaxWidth())
             }
-            playerProgressSection()
-        }
 
-        controlsSection()
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Box(Modifier.align(Alignment.Start)) {
+                    songMetadataSection()
+                }
+                playerProgressSection()
+            }
+
+            controlsSection()
+        }
     }
 }
 
@@ -1507,7 +1524,7 @@ private fun FullPlayerTwoPaneFoldableContent(
         val horizontalSpacing = 20.dp
         val maxHalfWidth = (maxWidth - horizontalSpacing) / 2
         val openWidth = maxHalfWidth.coerceAtLeast(0.dp)
-        val closedWidth = minOf(520.dp, maxWidth)
+        val closedWidth = minOf(maxWidth, maxOf(520.dp, maxWidth * 0.72f)).coerceAtMost(720.dp)
 
         val closedWidthPx = with(density) { closedWidth.toPx() }
         val openWidthPx = with(density) { openWidth.toPx() }

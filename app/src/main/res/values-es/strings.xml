@@ -212,6 +212,7 @@
     <string name="sleep_timer_ui_title">Temporizador de apagado</string>
     <string name="sync_complete">Sincronización completada</string>
     <string name="sync_failed_toast">Error al sincronizar la biblioteca. Desliza hacia abajo para actualizar e inténtalo de nuevo.</string>
+    <string name="playlist_navigation_failed_toast">No se pudo abrir esta lista en este momento.</string>
     <string name="sync_files_progress">%1$d de %2$d archivos</string>
     <string name="sync_in_progress">Sincronizando biblioteca…</string>
     <string name="sync_pending">Esperando…</string>

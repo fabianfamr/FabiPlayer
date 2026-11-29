@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -60,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -113,6 +115,7 @@ import com.fabian.player.presentation.viewmodel.SettingsViewModel
 import com.fabian.player.presentation.viewmodel.StatsViewModel
 import com.fabian.player.presentation.viewmodel.StreamingProviderLoginViewModel
 import com.fabian.player.presentation.viewmodel.sharedPlayerViewModel
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.ui.theme.ExpTitleTypography
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -267,8 +270,7 @@ fun HomeScreen(
 
     val bottomPadding = if (currentSong != null) MiniPlayerHeight else 0.dp
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-    val useNavigationRail = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useNavigationRail = rememberUseNavigationRail()
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
 
     var showChangelogBottomSheet by remember { mutableStateOf(false) }
@@ -489,25 +491,39 @@ fun HomeScreen(
                             basePattern
                         }
 
-                        AlbumArtCollage(
+                        val isWidePortraitScreen = LocalConfiguration.current.screenWidthDp >= 600
+                        Box(
                             modifier = Modifier.fillMaxWidth(),
-                            songs = yourMixSongs,
-                            padding = 14.dp,
-                            height = 400.dp,
-                            pattern = activePattern,
-                            onSongLongClick = { song ->
-                                songForOptions = HomeSongOptions(
-                                    song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
-                                )
-                            },
-                            onSongClick = { song ->
-                                if (usesFallbackHomeMix) {
-                                    playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
-                                } else {
-                                    playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AlbumArtCollage(
+                                modifier = Modifier
+                                    .then(
+                                        if (isWidePortraitScreen) {
+                                            Modifier.widthIn(max = 520.dp)
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
+                                    .fillMaxWidth(),
+                                songs = yourMixSongs,
+                                padding = 14.dp,
+                                height = if (isWidePortraitScreen) 380.dp else 400.dp,
+                                pattern = activePattern,
+                                onSongLongClick = { song ->
+                                    songForOptions = HomeSongOptions(
+                                        song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
+                                    )
+                                },
+                                onSongClick = { song ->
+                                    if (usesFallbackHomeMix) {
+                                        playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
+                                    } else {
+                                        playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
 

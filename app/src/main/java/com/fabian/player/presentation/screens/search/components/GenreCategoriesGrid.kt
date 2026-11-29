@@ -58,6 +58,7 @@ import com.fabian.player.presentation.components.MiniPlayerHeight
 import com.fabian.player.presentation.components.SmartImage
 import com.fabian.player.presentation.components.getNavigationBarHeight
 import com.fabian.player.presentation.components.resolveNavBarOccupiedHeight
+import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import com.fabian.player.presentation.utils.GenreIconProvider
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
@@ -111,8 +112,9 @@ fun GenreCategoriesGrid(
     val isGridView by playerViewModel.isGenreGridView.collectAsStateWithLifecycle()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-    val isMediumWidth = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
-    val isExpandedWidth = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
+    val isHorizontalLayout = rememberIsLandscapeOrWideLayout()
+    val isMediumWidth = isHorizontalLayout && windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val isExpandedWidth = isHorizontalLayout && windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
     val genreColumns = when {
         isGridView && isExpandedWidth -> 4
         isGridView && isMediumWidth -> 3

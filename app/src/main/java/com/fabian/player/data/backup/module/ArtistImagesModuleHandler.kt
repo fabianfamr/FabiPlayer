@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.backup.module
+package com.fabian.player.data.backup.module
 
 import android.content.Context
 import android.util.Base64
@@ -108,9 +108,18 @@ class ArtistImagesModuleHandler @Inject constructor(
     private fun readFileAsBase64(path: String): String? {
         return try {
             val file = File(path)
-            if (!file.exists() || file.length() == 0L) return null
-            val bytes = file.readBytes()
+            val length = file.length()
+            if (!file.isFile || length <= 0L || length > MAX_ARTIST_IMAGE_BYTES) {
+                if (length > MAX_ARTIST_IMAGE_BYTES) {
+                    Timber.tag(TAG).w("Skipping oversized artist image (${length} bytes): $path")
+                }
+                return null
+            }
+            val bytes = file.inputStream().buffered().use { it.readBytes() }
             Base64.encodeToString(bytes, Base64.NO_WRAP)
+        } catch (e: OutOfMemoryError) {
+            Timber.tag(TAG).w(e, "Out of memory reading artist image: $path")
+            null
         } catch (e: Exception) {
             Timber.tag(TAG).w(e, "Failed to read artist image: $path")
             null
@@ -119,5 +128,6 @@ class ArtistImagesModuleHandler @Inject constructor(
 
     companion object {
         private const val TAG = "ArtistImagesHandler"
+        private const val MAX_ARTIST_IMAGE_BYTES = 10L * 1024L * 1024L
     }
 }

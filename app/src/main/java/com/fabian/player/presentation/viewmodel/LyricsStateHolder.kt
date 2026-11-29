@@ -11,6 +11,7 @@ import com.fabian.player.data.model.Song
 import com.fabian.player.data.network.lyrics.LyricsTranslatorService
 import com.fabian.player.data.preferences.LyricsAiPreferencesRepository
 import com.fabian.player.data.preferences.UserPreferencesRepository
+import com.fabian.player.data.repository.BatchLyricsManager
 import com.fabian.player.data.repository.LyricsSearchResult
 import com.fabian.player.data.repository.MusicRepository
 import com.fabian.player.data.repository.NoLyricsFoundException
@@ -61,13 +62,14 @@ class LyricsStateHolder @Inject constructor(
     private val songMetadataEditor: SongMetadataEditor,
     private val lyricsTranslatorService: LyricsTranslatorService?,
     private val lyricsAiPreferencesRepository: LyricsAiPreferencesRepository?,
-    @ApplicationContext private val context: Context?
+    @ApplicationContext private val context: Context?,
+    private val batchLyricsManager: BatchLyricsManager?
 ) {
     constructor(
         musicRepository: MusicRepository,
         userPreferencesRepository: UserPreferencesRepository,
         songMetadataEditor: SongMetadataEditor
-    ) : this(musicRepository, userPreferencesRepository, songMetadataEditor, null, null, null)
+    ) : this(musicRepository, userPreferencesRepository, songMetadataEditor, null, null, null, null)
 
     private var scope: CoroutineScope? = null
     private var loadingJob: Job? = null
@@ -144,6 +146,20 @@ class LyricsStateHolder @Inject constructor(
                             }
                         }
                     }
+            }
+        }
+
+        val batchManager = batchLyricsManager
+        if (batchManager != null) {
+            coroutineScope.launch {
+                batchManager.songLyricsUpdates.collect { (updatedSongId, updatedLyrics) ->
+                    val activeSong = stablePlayerState.value.currentSong ?: return@collect
+                    if (activeSong.id == updatedSongId && hasValidLyrics(updatedLyrics)) {
+                        baseLyricsBySongId[updatedSongId] =
+                            LyricsTranslatorService.stripTranslations(updatedLyrics)
+                        loadCallback?.onLyricsLoaded(updatedSongId, updatedLyrics)
+                    }
+                }
             }
         }
     }

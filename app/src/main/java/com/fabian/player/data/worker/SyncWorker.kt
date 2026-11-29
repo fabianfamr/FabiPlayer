@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.worker
+package com.fabian.player.data.worker
 
 import android.content.ContentResolver
 import android.content.ContentUris
@@ -1011,8 +1011,8 @@ constructor(
                     } else -1
 
                     while (cursor.moveToNext()) {
+                        val data = cursor.getString(dataCol) ?: continue
                         try {
-                            val data = cursor.getString(dataCol) ?: continue
                             val lastSlash = data.lastIndexOf('/')
                             if (lastSlash > 0) {
                                 val normalizedParent = data.substring(0, lastSlash)
@@ -1021,6 +1021,7 @@ constructor(
                                 }
                             }
                         } catch (e: Exception) {
+                            Timber.w(e, "Error checking directory filter for path: $data")
                         }
 
                         rawDataList.add(
@@ -1028,7 +1029,7 @@ constructor(
                                         id = cursor.getLong(idCol),
                                         albumId = cursor.getLong(albumIdCol),
                                         artistId = cursor.getLong(artistIdCol),
-                                        filePath = cursor.getString(dataCol) ?: "",
+                                        filePath = data,
                                         mimeType = if (mimeTypeCol >= 0) cursor.getString(mimeTypeCol) else null,
                                         title =
                                                 cursor.getString(titleCol)

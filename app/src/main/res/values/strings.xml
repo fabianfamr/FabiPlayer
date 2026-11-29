@@ -254,6 +254,7 @@
     <string name="player_unsupported_format">Can\'t play %1$s: this device has no decoder for %2$s</string>
     <string name="player_unsupported_format_unknown">this format</string>
     <string name="sync_failed_toast">Library sync failed. Pull down to refresh and try again.</string>
+    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
 
     <string name="a11y_toggle_on">On</string>
     <string name="a11y_toggle_off">Off</string>

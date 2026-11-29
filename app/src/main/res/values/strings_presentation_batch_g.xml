@@ -518,4 +518,23 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Completed string localization across screens, dialogs, and error messages.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v081_improvements">
+        <item>Updated the Home changelog sheet with the latest releases, tablet improvements, and batch lyrics tools.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_whats_new">
+        <item>Added "Fetch missing lyrics" in Lyrics settings to scan local tags or .lrc files and download missing lyrics from LRCLIB in batch with live progress and cancellation.</item>
+        <item>Added "Translate all lyrics" in Lyrics settings to translate and permanently save all song lyrics so the app remembers them across restarts.</item>
+        <item>Portrait tablets now use a clean phone-style vertical layout instead of stretched wide panes, with larger album cover art in the full player.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_under_the_hood">
+        <item>Wrapped lyrics updates and resets in atomic Room database transactions to keep cached and stored lyrics in sync.</item>
+        <item>Added timeout handling for pending notification navigation and size guards when reading cover images during backup export.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_improvements">
+        <item>Fixed resetting lyrics so custom or saved lyrics clear cleanly on the first attempt without having to reset twice.</item>
+        <item>Synchronized all supported app languages and cleaned up localized string formatting.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_under_the_hood">
+        <item>Consolidated Room schema exports and resolved Kotlin compilation issues across playback, equalizer, and embedded lyrics components.</item>
+    </string-array>
 </resources>

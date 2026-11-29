@@ -104,6 +104,7 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import com.fabian.player.presentation.navigation.Screen
 import com.fabian.player.presentation.selection.DetailSongSelection
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.presentation.viewmodel.ArtistDetailViewModel
 import com.fabian.player.presentation.viewmodel.ArtistAlbumSection
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
@@ -180,8 +181,7 @@ fun ArtistDetailScreen(
     } else {
         systemNavBarInset + 8.dp
     }
-    val useNavigationRail = currentWindowAdaptiveInfoV2().windowSizeClass
-        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useNavigationRail = rememberUseNavigationRail()
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
     var showArtistPlaylistSheet by remember { mutableStateOf(false) }

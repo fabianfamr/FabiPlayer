@@ -122,6 +122,7 @@ import com.fabian.player.presentation.components.resolveNavBarOccupiedHeight
 import com.fabian.player.presentation.navigation.Screen
 import com.fabian.player.presentation.screens.search.components.GenreCategoriesGrid
 import com.fabian.player.presentation.selection.dragToSelect
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.presentation.selection.rememberDragToSelectState
 import com.fabian.player.presentation.viewmodel.PlaylistViewModel
 import com.fabian.player.utils.formatSongCount
@@ -185,8 +186,7 @@ fun SearchScreen(
     val statusBarTopInset = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
     val systemNavBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-    val useNavigationRail = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useNavigationRail = rememberUseNavigationRail()
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }

@@ -514,5 +514,24 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v081_improvements">
+        <item>Se actualizó el registro de cambios de Inicio con las últimas versiones, mejoras en tablet y herramientas masivas de letras.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_whats_new">
+        <item>Nuevo botón "Buscar letras faltantes" en ajustes de letras para revisar archivos .lrc o etiquetas locales y descargar en lote desde LRCLIB con progreso en tiempo real y cancelación.</item>
+        <item>Nuevo botón "Traducir todas las letras" en ajustes de letras para traducir y guardar de forma permanente todas las letras y recordarlas entre reinicios.</item>
+        <item>Las tablets en vertical ahora usan un diseño vertical estilo teléfono en lugar de paneles estirados, y una carátula más grande en el reproductor.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_under_the_hood">
+        <item>Las actualizaciones y restablecimientos de letras ahora se ejecutan dentro de transacciones de Room para mantener la base de datos coherente.</item>
+        <item>Se añadió recuperación ante expiración de espera al abrir notificaciones pendientes y límites de seguridad para imágenes en copias de seguridad.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_improvements">
+        <item>Se corrigió el restablecimiento de letras para que se borren limpiamente al primer intento sin tener que hacerlo dos veces.</item>
+        <item>Se sincronizaron todos los idiomas compatibles de la app y se corrigió el formato de cadenas localizadas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_under_the_hood">
+        <item>Se consolidaron los esquemas exportados de Room y se corrigieron errores de compilación en reproducción, ecualizador y letras embebidas.</item>
+    </string-array>
     <string name="selection_select_between">Seleccionar todo entre pistas seleccionadas</string>
 </resources>
