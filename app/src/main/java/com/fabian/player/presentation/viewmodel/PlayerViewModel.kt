@@ -104,6 +104,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -131,6 +132,7 @@ import androidx.paging.cachedIn
 import coil.memory.MemoryCache
 import com.fabian.player.data.diagnostics.AdvancedPerformanceDiagnostics
 
+private const val TAG = "PlayerViewModel"
 private const val ENABLE_FOLDERS_SOURCE_SWITCHING = true
 private const val MAX_ALBUM_BATCH_SELECTION = 6
 private const val SONG_ID_QUERY_CHUNK_SIZE = 900
@@ -955,7 +957,7 @@ class PlayerViewModel @Inject constructor(
                     isPreload = false
                 )
             }
-            .catch { e -> Timber.tag(TAG).e(e, "Error extracting color scheme") }
+            .catch { e: Throwable -> Timber.tag(TAG).e(e, "Error extracting color scheme") }
             .launchIn(viewModelScope)
 
         // Preload the ±1 queue neighbours' palettes so a skip lands on a cached color scheme and
@@ -975,7 +977,7 @@ class PlayerViewModel @Inject constructor(
                 QueueUtils.neighborArtworkUris(queue, index)
                     .forEach(themeStateHolder::ensureAlbumColorScheme)
             }
-            .catch { e -> Timber.tag(TAG).e(e, "Error preloading neighbor palettes") }
+            .catch { e: Throwable -> Timber.tag(TAG).e(e, "Error preloading neighbor palettes") }
             .launchIn(viewModelScope)
 
         viewModelScope.launch {
@@ -1016,7 +1018,7 @@ class PlayerViewModel @Inject constructor(
 
         lyricsStateHolder.messageEvents
             .onEach { msg: String -> _toastEvents.emit(msg) }
-            .catch { e -> Timber.tag(TAG).e(e, "Error in lyricsStateHolder.messageEvents") }
+            .catch { e: Throwable -> Timber.tag(TAG).e(e, "Error in lyricsStateHolder.messageEvents") }
             .launchIn(viewModelScope)
 
         viewModelScope.launch {

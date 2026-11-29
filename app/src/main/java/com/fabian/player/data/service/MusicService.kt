@@ -2421,7 +2421,7 @@ class MusicService : MediaSessionService() {
         val songs = musicRepository.getSongsByIds(songIds).first()
         val songMap = songs.associateBy { it.id }
 
-        val resolution = resolveMediaItemsWithTrustedArtworkGrants(requestedItems) { mediaId ->
+        val resolution = resolveMediaItemsWithTrustedArtworkGrantsSuspend(requestedItems) { mediaId ->
             songMap[mediaId]?.let { song ->
                 val item = if (exposeInternalArtwork) {
                     MediaItemBuilder.build(song)

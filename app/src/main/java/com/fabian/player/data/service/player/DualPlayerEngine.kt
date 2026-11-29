@@ -785,9 +785,15 @@ class DualPlayerEngine @Inject constructor(
         if (::playerA.isInitialized) {
             removeMasterPlayerListeners(playerA)
             onPlayerAboutToBeReleasedListener?.invoke(playerA)
-            try { playerA.release() } catch (e: Exception) { }
+            try { playerA.release() } catch (e: Exception) {
+                Timber.tag("DualPlayerEngine").w(e, "Error releasing playerA")
+            }
         }
-        playerB?.let { try { it.release() } catch (e: Exception) { } }
+        playerB?.let {
+            try { it.release() } catch (e: Exception) {
+                Timber.tag("DualPlayerEngine").w(e, "Error releasing playerB")
+            }
+        }
         playerB = null
 
         playerA = buildPlayer()
@@ -1649,7 +1655,9 @@ class DualPlayerEngine @Inject constructor(
             try {
                 auxiliaryPlayer.stop()
                 auxiliaryPlayer.clearMediaItems()
-            } catch (e: Exception) { }
+            } catch (e: Exception) {
+                Timber.tag("DualPlayerEngine").w(e, "Error stopping or clearing auxiliary player")
+            }
         }
         if (::playerA.isInitialized) {
             restoreVolumeBeforeTransition()

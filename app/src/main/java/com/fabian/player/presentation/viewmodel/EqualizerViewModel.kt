@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.viewmodel
+package com.fabian.player.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -417,7 +417,7 @@ class EqualizerViewModel @Inject constructor(
         
         persistLatestStateJob?.cancel()
         val scope = if (useAppScope) appScope else viewModelScope
-        persistLatestStateJob = scope.launch(if (useAppScope) kotlinx.coroutines.NonCancellable else kotlinx.coroutines.EmptyCoroutineContext) {
+        persistLatestStateJob = scope.launch(if (useAppScope) kotlinx.coroutines.NonCancellable else kotlin.coroutines.EmptyCoroutineContext) {
             runCatching {
                 equalizerPreferencesRepository.setEqualizerEnabled(latest.isEnabled)
                 equalizerPreferencesRepository.setEqualizerPreset(latest.currentPreset.name)

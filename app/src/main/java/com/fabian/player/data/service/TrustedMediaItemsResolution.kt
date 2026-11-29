@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.service
+package com.fabian.player.data.service
 
 import androidx.media3.common.MediaItem
 
@@ -15,6 +15,29 @@ internal fun resolveMediaItemsWithTrustedArtworkGrants(
     val trustedArtworkGrantItems = ArrayList<MediaItem>()
 
     requestedItems.forEach { requestedItem ->
+        val trustedItem = trustedItemResolver(requestedItem.mediaId)
+        if (trustedItem != null) {
+            resolvedItems += trustedItem
+            trustedArtworkGrantItems += trustedItem
+        } else {
+            resolvedItems += requestedItem
+        }
+    }
+
+    return TrustedMediaItemsResolution(
+        mediaItems = resolvedItems,
+        trustedArtworkGrantItems = trustedArtworkGrantItems
+    )
+}
+
+internal suspend fun resolveMediaItemsWithTrustedArtworkGrantsSuspend(
+    requestedItems: List<MediaItem>,
+    trustedItemResolver: suspend (String) -> MediaItem?
+): TrustedMediaItemsResolution {
+    val resolvedItems = ArrayList<MediaItem>(requestedItems.size)
+    val trustedArtworkGrantItems = ArrayList<MediaItem>()
+
+    for (requestedItem in requestedItems) {
         val trustedItem = trustedItemResolver(requestedItem.mediaId)
         if (trustedItem != null) {
             resolvedItems += trustedItem

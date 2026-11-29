@@ -1,5 +1,6 @@
-﻿package com.fabian.player.presentation.components.player
+package com.fabian.player.presentation.components.player
 
+import timber.log.Timber
 import android.content.ClipData
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
