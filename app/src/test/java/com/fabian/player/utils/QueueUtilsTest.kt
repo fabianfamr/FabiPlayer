@@ -1,4 +1,4 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
 import com.fabian.player.data.model.Song
 import kotlinx.coroutines.CompletableDeferred
@@ -171,7 +171,7 @@ class QueueUtilsTest {
             album = "Album",
             albumId = 1L,
             path = "/tmp/song-$index.mp3",
-            contentUriString = "content://pixelplayer/song/$index",
+            contentUriString = "content://fabiplayer/song/$index",
             albumArtUriString = null,
             duration = 180_000L,
             mimeType = "audio/mpeg",

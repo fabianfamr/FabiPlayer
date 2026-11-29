@@ -132,8 +132,8 @@ import com.fabian.player.presentation.navigation.Screen
 import com.fabian.player.presentation.screens.SetupScreen
 import com.fabian.player.presentation.viewmodel.MainViewModel
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
-import com.fabian.player.presentation.splash.PixelPlayerSplash
-import com.fabian.player.ui.theme.PixelPlayerTheme
+import com.fabian.player.presentation.splash.FabiPlayerSplash
+import com.fabian.player.ui.theme.FabiPlayerTheme
 import com.fabian.player.ui.theme.resolveAppWideNowPlayingColorSchemePair
 import com.fabian.player.ui.theme.LocalShowScrollbar
 import com.fabian.player.utils.AppLocaleManager
@@ -200,7 +200,7 @@ class MainActivity : ComponentActivity() {
     private val _pendingShuffleAll = kotlinx.coroutines.flow.MutableStateFlow(false)
     private val _pendingUpdatesNavigation = kotlinx.coroutines.flow.MutableStateFlow(false)
 
-    /** Flips when the system splash view is removed; PixelPlayerSplash starts animating then. */
+    /** Flips when the system splash view is removed; FabiPlayerSplash starts animating then. */
     private val systemSplashGone = mutableStateOf(false)
 
     private val requestAllFilesAccessLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
@@ -271,7 +271,7 @@ class MainActivity : ComponentActivity() {
                 // No system splash screen runs during Activity.recreate(), so hand off immediately.
                 systemSplashGone.value = true
             } else {
-                // PixelPlayerSplash's first frame is the system splash's last one, so the system view
+                // FabiPlayerSplash's first frame is the system splash's last one, so the system view
                 // only needs a short fade to cover device-specific icon rendering differences.
                 splashScreen.setOnExitAnimationListener { provider ->
                     provider.view.animate()
@@ -289,13 +289,13 @@ class MainActivity : ComponentActivity() {
         }
         val shouldBenchmarkRebuildDatabase =
             isBenchmarkMode && intent.getBooleanExtra("benchmark_rebuild_database", false)
-        Timber.tag("PixelPlayerBenchmark").i(
+        Timber.tag("FabiPlayerBenchmark").i(
             "onCreate benchmark=$isBenchmarkMode rebuildDatabase=$shouldBenchmarkRebuildDatabase"
         )
         if (shouldBenchmarkRebuildDatabase) {
             lifecycleScope.launch {
                 userPreferencesRepository.setInitialSetupDone(true)
-                Timber.tag("PixelPlayerBenchmark").i("Enqueueing benchmark database rebuild")
+                Timber.tag("FabiPlayerBenchmark").i("Enqueueing benchmark database rebuild")
                 syncManager.rebuildDatabase()
                 delay(1_500L)
                 playerViewModel.prepareBenchmarkPlayerFromLibrary()
@@ -401,7 +401,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            PixelPlayerTheme(
+            FabiPlayerTheme(
                 darkTheme = useDarkTheme,
                 colorSchemePairOverride = appWideNowPlayingScheme,
                 themePreset = themePreset,
@@ -475,7 +475,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     if (showAnimatedSplash) {
-                        PixelPlayerSplash(
+                        FabiPlayerSplash(
                             systemSplashGone = systemSplashGone.value,
                             onFinished = {
                                 showAnimatedSplash = false

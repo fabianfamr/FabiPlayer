@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.service
+package com.fabian.player.data.service
 
 import android.content.ComponentName
 import android.content.Context
@@ -25,7 +25,7 @@ import com.fabian.player.data.database.MIGRATION_3_4
 import com.fabian.player.data.database.MIGRATION_4_5
 import com.fabian.player.data.database.MIGRATION_5_6
 import com.fabian.player.data.database.MusicDao
-import com.fabian.player.data.database.PixelPlayerDatabase
+import com.fabian.player.data.database.FabiPlayerDatabase
 import com.fabian.player.data.database.SongEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -51,7 +51,7 @@ import java.util.concurrent.TimeUnit
 class MusicServiceWorkflowTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: FabiPlayerDatabase
     private lateinit var musicDao: MusicDao
     private lateinit var controller: MediaController
     private lateinit var wavFile: File
@@ -71,10 +71,10 @@ class MusicServiceWorkflowTest {
         // MusicService will still exercise its real production Hilt graph and DAO.
         database = Room.databaseBuilder(
             context.applicationContext,
-            PixelPlayerDatabase::class.java,
+            FabiPlayerDatabase::class.java,
             DATABASE_NAME,
         )
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .addMigrations(
                 MIGRATION_1_2,
                 MIGRATION_2_3,
@@ -360,7 +360,7 @@ class MusicServiceWorkflowTest {
     }
 
     private companion object {
-        const val DATABASE_NAME = "pixelplayer_database"
+        const val DATABASE_NAME = "fabiplayer_database"
         const val CONNECT_TIMEOUT_SECONDS = 15L
         const val COMMAND_TIMEOUT_SECONDS = 10L
         const val TEST_ARTIST_ID = -9_000_000_000_000_001L

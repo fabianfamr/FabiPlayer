@@ -179,7 +179,7 @@ jobs:
       - name: Build Release APK
         run: >
           ./gradlew :app:assembleRelease
-          -Ppixelplayer.enableAbiSplits=false
+          -Pfabiplayer.enableAbiSplits=false
           -PAPP_VERSION_NAME=${{ steps.get_version.outputs.VERSION_NAME }}
           -PAPP_VERSION_CODE=${{ steps.get_version.outputs.VERSION_CODE }}
 

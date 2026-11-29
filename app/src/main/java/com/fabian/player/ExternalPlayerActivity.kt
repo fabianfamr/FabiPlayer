@@ -1,4 +1,4 @@
-﻿package com.fabian.player
+package com.fabian.player
 
 import android.content.Intent
 import android.net.Uri
@@ -15,7 +15,7 @@ import androidx.compose.runtime.getValue
 import dagger.hilt.android.AndroidEntryPoint
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.components.external.ExternalPlayerOverlay
-import com.fabian.player.ui.theme.PixelPlayerTheme
+import com.fabian.player.ui.theme.FabiPlayerTheme
 import android.content.Intent.EXTRA_STREAM
 import androidx.media3.common.util.UnstableApi
 import com.fabian.player.data.preferences.AppThemeMode
@@ -59,7 +59,7 @@ class ExternalPlayerActivity : ComponentActivity() {
                 AppThemeMode.LIGHT -> false
                 else -> systemDarkTheme
             }
-            PixelPlayerTheme(
+            FabiPlayerTheme(
                 darkTheme = useDarkTheme,
                 themePreset = themePreset,
                 interfaceAppearance = interfaceAppearance

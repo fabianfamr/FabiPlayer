@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.backup
+package com.fabian.player.data.backup
 
 import android.content.Context
 import android.net.Uri
@@ -162,7 +162,7 @@ class BackupManagerTest {
                 deviceInfo = DeviceInfo(),
                 modules = modules
             ),
-            backupUri = "content://pixelplayer/test-backup",
+            backupUri = "content://fabiplayer/test-backup",
             availableModules = selectedModules,
             selectedModules = selectedModules,
             moduleDetails = selectedModules.associateWith {

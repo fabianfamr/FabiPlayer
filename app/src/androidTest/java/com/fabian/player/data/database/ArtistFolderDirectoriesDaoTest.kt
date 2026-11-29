@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import android.content.Context
 import androidx.room.Room
@@ -13,16 +13,16 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ArtistFolderDirectoriesDaoTest {
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: FabiPlayerDatabase
     private lateinit var musicDao: MusicDao
 
     @Before
     fun createDatabase() {
         database = Room.inMemoryDatabaseBuilder(
             ApplicationProvider.getApplicationContext<Context>(),
-            PixelPlayerDatabase::class.java
+            FabiPlayerDatabase::class.java
         )
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         musicDao = database.musicDao()

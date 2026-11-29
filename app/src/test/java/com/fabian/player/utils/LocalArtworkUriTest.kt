@@ -1,4 +1,4 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
 import com.google.common.truth.Truth.assertThat
 import com.fabian.player.data.database.AlbumEntity
@@ -70,7 +70,7 @@ class LocalArtworkUriTest {
     @Test
     fun extractCacheBustToken_readsTimestampQuery() {
         val cacheBustToken = LocalArtworkUri.extractCacheBustToken(
-            "pixelplayer_local_art://song/99?t=456"
+            "fabiplayer_local_art://song/99?t=456"
         )
 
         assertThat(cacheBustToken).isEqualTo("456")

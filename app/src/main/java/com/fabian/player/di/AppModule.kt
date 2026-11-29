@@ -31,7 +31,7 @@ import com.fabian.player.data.database.MIGRATION_4_5
 import com.fabian.player.data.database.MIGRATION_5_6
 import com.fabian.player.data.database.MusicDao
 import com.fabian.player.data.database.OfflineTrackDao
-import com.fabian.player.data.database.PixelPlayerDatabase
+import com.fabian.player.data.database.FabiPlayerDatabase
 import com.fabian.player.data.database.SearchHistoryDao
 import com.fabian.player.data.database.TransitionDao
 import com.fabian.player.data.preferences.UserPreferencesRepository
@@ -124,15 +124,31 @@ object AppModule {
         return WorkManager.getInstance(context)
     }
 
+    private fun migrateLegacyDatabaseIfNeeded(appContext: Context) {
+        val legacyDb = appContext.getDatabasePath("pixelplayer_database")
+        val targetDb = appContext.getDatabasePath("fabiplayer_database")
+        if (!targetDb.exists() && legacyDb.exists()) {
+            listOf("", "-wal", "-shm").forEach { suffix ->
+                val src = java.io.File(legacyDb.path + suffix)
+                val dst = java.io.File(targetDb.path + suffix)
+                if (src.exists() && !dst.exists()) {
+                    runCatching { src.renameTo(dst) }
+                }
+            }
+        }
+    }
+
     @Singleton
     @Provides
-    fun providePixelPlayerDatabase(@ApplicationContext context: Context): PixelPlayerDatabase {
+    fun provideFabiPlayerDatabase(@ApplicationContext context: Context): FabiPlayerDatabase {
+        val appContext = context.applicationContext
+        migrateLegacyDatabaseIfNeeded(appContext)
         val builder = Room.databaseBuilder(
-            context.applicationContext,
-            PixelPlayerDatabase::class.java,
-            "pixelplayer_database"
+            appContext,
+            FabiPlayerDatabase::class.java,
+            "fabiplayer_database"
         )
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .addMigrations(
                 MIGRATION_1_2,
                 MIGRATION_2_3,
@@ -151,79 +167,79 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun provideAlbumArtThemeDao(database: PixelPlayerDatabase): AlbumArtThemeDao {
+    fun provideAlbumArtThemeDao(database: FabiPlayerDatabase): AlbumArtThemeDao {
         return database.albumArtThemeDao()
     }
 
     @Singleton
     @Provides
-    fun provideSearchHistoryDao(database: PixelPlayerDatabase): SearchHistoryDao {
+    fun provideSearchHistoryDao(database: FabiPlayerDatabase): SearchHistoryDao {
         return database.searchHistoryDao()
     }
 
     @Singleton
     @Provides
-    fun provideMusicDao(database: PixelPlayerDatabase): MusicDao {
+    fun provideMusicDao(database: FabiPlayerDatabase): MusicDao {
         return database.musicDao()
     }
 
     @Singleton
     @Provides
-    fun provideTransitionDao(database: PixelPlayerDatabase): TransitionDao {
+    fun provideTransitionDao(database: FabiPlayerDatabase): TransitionDao {
         return database.transitionDao()
     }
 
     @Singleton
     @Provides
-    fun provideEngagementDao(database: PixelPlayerDatabase): EngagementDao {
+    fun provideEngagementDao(database: FabiPlayerDatabase): EngagementDao {
         return database.engagementDao()
     }
 
     @Singleton
     @Provides
-    fun provideFavoritesDao(database: PixelPlayerDatabase): FavoritesDao {
+    fun provideFavoritesDao(database: FabiPlayerDatabase): FavoritesDao {
         return database.favoritesDao()
     }
 
     @Singleton
     @Provides
-    fun provideLyricsDao(database: PixelPlayerDatabase): LyricsDao {
+    fun provideLyricsDao(database: FabiPlayerDatabase): LyricsDao {
         return database.lyricsDao()
     }
 
     @Singleton
     @Provides
-    fun provideLocalPlaylistDao(database: PixelPlayerDatabase): LocalPlaylistDao {
+    fun provideLocalPlaylistDao(database: FabiPlayerDatabase): LocalPlaylistDao {
         return database.localPlaylistDao()
     }
 
     @Singleton
     @Provides
-    fun provideNavidromeDao(database: PixelPlayerDatabase): com.fabian.player.data.database.NavidromeDao {
+    fun provideNavidromeDao(database: FabiPlayerDatabase): com.fabian.player.data.database.NavidromeDao {
         return database.navidromeDao()
     }
     
     @Singleton
     @Provides
-    fun provideJellyfinDao(database: PixelPlayerDatabase): com.fabian.player.data.database.JellyfinDao {
+    fun provideJellyfinDao(database: FabiPlayerDatabase): com.fabian.player.data.database.JellyfinDao {
         return database.jellyfinDao()
     }
 
     @Singleton
     @Provides
-    fun provideListenBrainzDao(database: PixelPlayerDatabase): ListenBrainzDao {
+    fun provideListenBrainzDao(database: FabiPlayerDatabase): ListenBrainzDao {
         return database.listenBrainzDao()
     }
 
     @Singleton
     @Provides
-    fun provideAudioBookmarkDao(database: PixelPlayerDatabase): AudioBookmarkDao {
+    fun provideAudioBookmarkDao(database: FabiPlayerDatabase): AudioBookmarkDao {
         return database.audioBookmarkDao()
     }
 
     @Singleton
     @Provides
-    fun provideOfflineTrackDao(database: PixelPlayerDatabase): OfflineTrackDao {
+    fun provideOfflineTrackDao(database: FabiPlayerDatabase): OfflineTrackDao {
         return database.offlineTrackDao()
     }
 
@@ -302,7 +318,7 @@ object AppModule {
         playlistPreferencesRepository: PlaylistPreferencesRepository,
         searchHistoryDao: SearchHistoryDao,
         musicDao: MusicDao,
-        database: PixelPlayerDatabase,
+        database: FabiPlayerDatabase,
         lyricsRepository: LyricsRepository,
         songRepository: SongRepository,
         favoritesDao: FavoritesDao,

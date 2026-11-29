@@ -77,7 +77,7 @@ jobs:
       - name: Build PR release APKs
         run: >
           ./gradlew :app:assembleRelease
-          -Ppixelplayer.enableAbiSplits=true
+          -Pfabiplayer.enableAbiSplits=true
           -PAPP_VERSION_NAME=${{ steps.version.outputs.name }}
 
       - name: Verify and rename split APKs

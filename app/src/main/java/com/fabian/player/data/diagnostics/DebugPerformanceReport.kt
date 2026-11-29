@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.diagnostics
+package com.fabian.player.data.diagnostics
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -38,7 +38,7 @@ data class DebugPerformanceReport(
 
     /** Human-readable rendering for users who prefer text over JSON. */
     fun toPlainText(): String = buildString {
-        appendLine("PixelPlayer performance report (schema v$schemaVersion)")
+        appendLine("FabiPlayer performance report (schema v$schemaVersion)")
         appendLine("Generated: $generatedAtIso")
         appendLine()
 

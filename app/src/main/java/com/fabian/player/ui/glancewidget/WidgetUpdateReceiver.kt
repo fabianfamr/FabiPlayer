@@ -1,4 +1,4 @@
-﻿package com.fabian.player.ui.glancewidget
+package com.fabian.player.ui.glancewidget
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -22,9 +22,9 @@ class WidgetUpdateReceiver : BroadcastReceiver() {
             try {
                 val glanceAppWidgetManager = GlanceAppWidgetManager(context)
 
-                val glanceIds = glanceAppWidgetManager.getGlanceIds(PixelPlayerGlanceWidget::class.java)
+                val glanceIds = glanceAppWidgetManager.getGlanceIds(FabiPlayerGlanceWidget::class.java)
                 glanceIds.forEach { glanceId ->
-                    PixelPlayerGlanceWidget().update(context, glanceId)
+                    FabiPlayerGlanceWidget().update(context, glanceId)
                 }
 
                 val barGlanceIds = glanceAppWidgetManager.getGlanceIds(BarWidget4x1::class.java)

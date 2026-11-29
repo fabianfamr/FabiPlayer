@@ -26,13 +26,13 @@ Run these before tagging:
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:compileDebugKotlin
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:lintDebug
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=false -Ppixelplayer.disableReleaseSigning=true
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Pfabiplayer.enableAbiSplits=false -Pfabiplayer.disableReleaseSigning=true
 ```
 
 For split APK artifacts, use:
 
 ```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=true
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Pfabiplayer.enableAbiSplits=true
 ```
 
 ## Signing
@@ -48,9 +48,9 @@ keyAlias=...
 keyPassword=...
 ```
 
-`storeFile` is optional when the release keystore is available as `vz-pixelplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. CI workflows create temporary CI signing keys for artifacts; those are not official release keys.
+`storeFile` is optional when the release keystore is available as `vz-fabiplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. CI workflows create temporary CI signing keys for artifacts; those are not official release keys.
 
-For unsigned verification builds, pass `-Ppixelplayer.disableReleaseSigning=true` even when local signing files exist.
+For unsigned verification builds, pass `-Pfabiplayer.disableReleaseSigning=true` even when local signing files exist.
 
 ## Device Smoke Test
 

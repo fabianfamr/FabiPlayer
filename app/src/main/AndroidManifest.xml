@@ -163,14 +163,14 @@
             tools:node="merge" />
 
         <receiver
-            android:name=".ui.glancewidget.PixelPlayerGlanceWidgetReceiver"
+            android:name=".ui.glancewidget.FabiPlayerGlanceWidgetReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/pixelplayer_glance_widget_info" />
+                android:resource="@xml/fabiplayer_glance_widget_info" />
         </receiver>
 
         <receiver
@@ -209,7 +209,7 @@
         <receiver android:name=".data.service.SleepTimerReceiver" android:exported="false" />
 
         <receiver
-            android:name=".data.service.PixelPlayerMediaButtonReceiver"
+            android:name=".data.service.FabiPlayerMediaButtonReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />

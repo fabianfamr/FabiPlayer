@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.worker
+package com.fabian.player.data.worker
 
 import android.Manifest
 import android.content.Context
@@ -20,7 +20,7 @@ import com.google.common.truth.Truth.assertThat
 import com.fabian.player.data.database.AlbumEntity
 import com.fabian.player.data.database.ArtistEntity
 import com.fabian.player.data.database.MusicDao
-import com.fabian.player.data.database.PixelPlayerDatabase
+import com.fabian.player.data.database.FabiPlayerDatabase
 import com.fabian.player.data.database.SourceType
 import com.fabian.player.data.preferences.LocalAlbumGroupingSettings
 import com.fabian.player.data.preferences.UserPreferencesRepository
@@ -52,7 +52,7 @@ class SyncWorkerTest {
     )
 
     private lateinit var context: Context
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: FabiPlayerDatabase
     private lateinit var musicDao: MusicDao
     private lateinit var mockContentResolver: android.content.ContentResolver
 
@@ -88,8 +88,8 @@ class SyncWorkerTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        database = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        database = Room.inMemoryDatabaseBuilder(context, FabiPlayerDatabase::class.java)
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         musicDao = database.musicDao()

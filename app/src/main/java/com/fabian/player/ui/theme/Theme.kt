@@ -45,8 +45,8 @@ import com.fabian.player.presentation.viewmodel.ColorSchemePair
 import androidx.core.graphics.ColorUtils
 import kotlinx.coroutines.delay
 
-val LocalPixelPlayerDarkTheme = staticCompositionLocalOf { false }
-val LocalPixelPlayerAmoledTheme = staticCompositionLocalOf { false }
+val LocalFabiPlayerDarkTheme = staticCompositionLocalOf { false }
+val LocalFabiPlayerAmoledTheme = staticCompositionLocalOf { false }
 val LocalShowScrollbar = staticCompositionLocalOf { true }
 internal val LocalUseSystemFont = staticCompositionLocalOf { false }
 
@@ -58,7 +58,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 @Suppress("DEPRECATION")
 @Composable
-fun PixelPlayerStatusBarStyle(
+fun FabiPlayerStatusBarStyle(
     color: Color,
     useDarkIcons: Boolean = ColorUtils.calculateLuminance(color.toArgb()) > 0.55,
     navigationColor: Color? = null,
@@ -95,31 +95,31 @@ fun PixelPlayerStatusBarStyle(
 }
 
 val DarkColorScheme = darkColorScheme(
-    primary = PixelPlayerPurplePrimary,
-    secondary = PixelPlayerPink,
-    tertiary = PixelPlayerOrange,
-    background = PixelPlayerPurpleDark,
-    surface = PixelPlayerSurface,
-    onPrimary = PixelPlayerWhite,
-    onSecondary = PixelPlayerWhite,
-    onTertiary = PixelPlayerWhite,
-    onBackground = PixelPlayerWhite,
-    onSurface = PixelPlayerLightPurple,
+    primary = FabiPlayerPurplePrimary,
+    secondary = FabiPlayerPink,
+    tertiary = FabiPlayerOrange,
+    background = FabiPlayerPurpleDark,
+    surface = FabiPlayerSurface,
+    onPrimary = FabiPlayerWhite,
+    onSecondary = FabiPlayerWhite,
+    onTertiary = FabiPlayerWhite,
+    onBackground = FabiPlayerWhite,
+    onSurface = FabiPlayerLightPurple,
     error = Color(0xFFFF5252),
-    onError = PixelPlayerWhite
+    onError = FabiPlayerWhite
 )
 
 val LightColorScheme = lightColorScheme(
     primary = LightPrimary,
-    onPrimary = PixelPlayerWhite,
+    onPrimary = FabiPlayerWhite,
     primaryContainer = LightPrimaryContainer,
     onPrimaryContainer = LightOnPrimaryContainer,
-    secondary = PixelPlayerPink,
-    onSecondary = PixelPlayerWhite,
-    secondaryContainer = PixelPlayerPink.copy(alpha = 0.15f),
-    onSecondaryContainer = PixelPlayerPink.copy(alpha = 0.85f),
-    tertiary = PixelPlayerOrange,
-    onTertiary = PixelPlayerBlack,
+    secondary = FabiPlayerPink,
+    onSecondary = FabiPlayerWhite,
+    secondaryContainer = FabiPlayerPink.copy(alpha = 0.15f),
+    onSecondaryContainer = FabiPlayerPink.copy(alpha = 0.85f),
+    tertiary = FabiPlayerOrange,
+    onTertiary = FabiPlayerBlack,
     background = LightBackground,
     onBackground = LightOnSurface,
     surface = LightSurface,
@@ -130,7 +130,7 @@ val LightColorScheme = lightColorScheme(
     outlineVariant = LightOutline.copy(alpha = 0.6f),
     surfaceTint = LightPrimary,
     error = Color(0xFFD32F2F),
-    onError = PixelPlayerWhite
+    onError = FabiPlayerWhite
 )
 
 fun isAmoledThemePreset(preset: String): Boolean = preset == ThemePreset.AMOLED
@@ -176,7 +176,7 @@ fun getAmoledColorScheme(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun PixelPlayerTheme(
+fun FabiPlayerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     colorSchemePairOverride: ColorSchemePair? = null,
     themePreset: String = ThemePreset.DEFAULT,
@@ -211,7 +211,7 @@ fun PixelPlayerTheme(
         transitionMode = themeTransitionMode
     )
 
-    PixelPlayerStatusBarStyle(
+    FabiPlayerStatusBarStyle(
         color = targetColorScheme.background,
         navigationColor = targetColorScheme.background
     )
@@ -234,8 +234,8 @@ fun PixelPlayerTheme(
     CompositionLocalProvider(
         LocalDensity provides interfaceDensity,
         LocalUseSystemFont provides interfaceAppearance.useSystemFont,
-        LocalPixelPlayerDarkTheme provides (darkTheme || isAmoled),
-        LocalPixelPlayerAmoledTheme provides isAmoled
+        LocalFabiPlayerDarkTheme provides (darkTheme || isAmoled),
+        LocalFabiPlayerAmoledTheme provides isAmoled
     ) {
         MaterialTheme(
             colorScheme = finalColorScheme,

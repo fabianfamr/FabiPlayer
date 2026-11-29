@@ -238,8 +238,8 @@
     <string name="setcat_trigger_crash_title">Spustiť skúšobný pád</string>
     <string name="setcat_trigger_crash_subtitle">Simulovať pád a overiť systém hlásenia pádov.</string>
     <string name="setcat_application">Aplikácia</string>
-    <string name="setcat_about_pixelplayer_title">O aplikácii FabiPlayer</string>
-    <string name="setcat_about_pixelplayer_subtitle">Verzia aplikácie, autori a ďalšie informácie.</string>
+    <string name="setcat_about_fabiplayer_title">O aplikácii FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_subtitle">Verzia aplikácie, autori a ďalšie informácie.</string>
     <string name="backup_summary_none">Nie sú vybrané žiadne sekcie.</string>
     <string name="backup_summary_all">Sú vybrané všetky sekcie.</string>
     <string name="backup_summary_partial">Vybrané sekcie: %1$d z %2$d.</string>

@@ -86,7 +86,7 @@ import com.fabian.player.presentation.components.SongInfoBottomSheet
 import com.fabian.player.presentation.components.albumTitleMarquee
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.sharedPlayerViewModel
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.History
@@ -313,7 +313,7 @@ fun SearchScreen(
 
     val searchbarCornerRadius = 28.dp
 
-    val dm = LocalPixelPlayerDarkTheme.current
+    val dm = LocalFabiPlayerDarkTheme.current
 
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer

@@ -66,7 +66,7 @@
     <string name="rebuild">Reconstruire</string>
     <string name="search_no_songs_match">Aucune chanson ne correspond à votre recherche.</string>
     <string name="search_songs_by_title_artist_album">Rechercher par titre, artiste ou album</string>
-    <string name="setcat_about_pixelplayer_subtitle">Version de l\'application, crédits, etc.</string>
+    <string name="setcat_about_fabiplayer_subtitle">Version de l\'application, crédits, etc.</string>
     <string name="setcat_album_art_cache_limit">Limite du cache des pochettes</string>
     <string name="setcat_album_art_palette_subtitle">Actuel : %1$s. Ouvrir l\'aperçu en direct et choisir le style.</string>
     <string name="setcat_album_art_palette_title">Style de palette de pochette</string>
@@ -285,7 +285,7 @@
     <string name="toast_regenerated_palettes_partial">%1$d sur %2$d palettes de pochettes régénérées</string>
     <string name="toast_stats_regeneration_started">Régénération des statistiques démarrée</string>
     <string name="working_ellipsis">Travail en cours…</string>
-    <string name="setcat_about_pixelplayer_title">À propos de FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_title">À propos de FabiPlayer</string>
     <string name="updates_title">Mises à jour</string>
     <string name="updates_settings_subtitle">Vérification des versions et canal de publication</string>
     <string name="updates_check_row_title">Rechercher des mises à jour</string>

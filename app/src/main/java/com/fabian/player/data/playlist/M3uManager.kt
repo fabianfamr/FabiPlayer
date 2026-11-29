@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.playlist
+package com.fabian.player.data.playlist
 
 import android.content.Context
 import android.net.Uri
@@ -68,7 +68,8 @@ class M3uManager @Inject constructor(
     }
 
     companion object {
-        private const val PLAYLIST_ID_MARKER = "#PIXELPLAYER-PLAYLIST-ID:"
+        private const val PLAYLIST_ID_MARKER = "#FABIPLAYER-PLAYLIST-ID:"
+        private const val LEGACY_PLAYLIST_ID_MARKER = "#PIXELPLAYER-PLAYLIST-ID:"
 
         fun parseContent(content: String, songs: List<Song>): M3uParseResult {
             val exactMatches = songs
@@ -96,8 +97,13 @@ class M3uManager @Inject constructor(
             content.lineSequence().forEach { rawLine ->
                 val line = rawLine.removePrefix("\uFEFF").trim()
                 if (line.isBlank()) return@forEach
-                if (line.startsWith(PLAYLIST_ID_MARKER)) {
-                    playlistId = line.removePrefix(PLAYLIST_ID_MARKER)
+                val matchedMarker = when {
+                    line.startsWith(PLAYLIST_ID_MARKER) -> PLAYLIST_ID_MARKER
+                    line.startsWith(LEGACY_PLAYLIST_ID_MARKER) -> LEGACY_PLAYLIST_ID_MARKER
+                    else -> null
+                }
+                if (matchedMarker != null) {
+                    playlistId = line.removePrefix(matchedMarker)
                         .trim()
                         .takeIf { it.isNotBlank() && it.length <= 200 }
                     return@forEach

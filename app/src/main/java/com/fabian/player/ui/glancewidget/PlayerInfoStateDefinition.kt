@@ -1,4 +1,4 @@
-﻿package com.fabian.player.ui.glancewidget
+package com.fabian.player.ui.glancewidget
 
 import android.content.Context
 import androidx.datastore.core.CorruptionException
@@ -16,7 +16,7 @@ import okio.IOException
 import java.io.File
 
 object PlayerInfoStateDefinition : GlanceStateDefinition<PlayerInfo> {
-    private const val DATASTORE_FILE_NAME = "pixelPlayPlayerInfo_v1_json"
+    private const val DATASTORE_FILE_NAME = "fabiPlayerInfo_v1_json"
 
     private val json = Json {
         ignoreUnknownKeys = true

@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import com.fabian.player.presentation.components.rememberSwipeToQueue
 import com.fabian.player.presentation.navigation.navigateSafely
@@ -87,7 +87,7 @@ import com.fabian.player.presentation.viewmodel.AlbumData
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.StablePlayerState
 import com.fabian.player.presentation.viewmodel.UNKNOWN_GENRE_ID
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.ui.theme.LocalShowScrollbar
 import com.fabian.player.utils.GenreParser
 import com.fabian.player.utils.formatDuration
@@ -181,7 +181,7 @@ fun GenreDetailScreen(
     }
 
     val density = LocalDensity.current
-    val darkMode = LocalPixelPlayerDarkTheme.current
+    val darkMode = LocalFabiPlayerDarkTheme.current
 
     val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()

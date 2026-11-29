@@ -1,4 +1,4 @@
-﻿@file:Suppress("DEPRECATION")
+@file:Suppress("DEPRECATION")
 package com.fabian.player.data.service
 
 import android.content.Context
@@ -9,7 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import timber.log.Timber
 
 @Suppress("DEPRECATION")
-class PixelPlayerMediaButtonReceiver : MediaButtonReceiver() {
+class FabiPlayerMediaButtonReceiver : MediaButtonReceiver() {
 
     @OptIn(UnstableApi::class)
     override fun onReceive(context: Context, intent: Intent) {

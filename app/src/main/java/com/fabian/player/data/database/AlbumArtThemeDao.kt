@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -20,7 +20,8 @@ interface AlbumArtThemeDao {
 
     @Query("""
         DELETE FROM album_art_themes
-        WHERE albumArtUriString GLOB 'pixelplayer_local_art://*'
+        WHERE albumArtUriString GLOB 'fabiplayer_local_art://*'
+           OR albumArtUriString GLOB 'pixelplayer_local_art://*'
            OR albumArtUriString GLOB 'pixelplay_local_art://*'
     """)
     suspend fun deleteLocalArtworkThemes()

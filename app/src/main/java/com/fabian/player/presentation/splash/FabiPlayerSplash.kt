@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.splash
+package com.fabian.player.presentation.splash
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -91,7 +91,7 @@ private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun PixelPlayerSplash(
+fun FabiPlayerSplash(
     systemSplashGone: Boolean,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,

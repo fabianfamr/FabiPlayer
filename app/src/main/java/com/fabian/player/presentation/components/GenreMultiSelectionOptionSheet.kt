@@ -53,7 +53,7 @@ import com.fabian.player.data.model.Genre
 import com.fabian.player.presentation.components.subcomps.AutoSizingTextToFill
 import com.fabian.player.presentation.components.subcomps.TightWrapText
 import com.fabian.player.ui.theme.GenreThemeUtils
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.ui.theme.RoundedSans
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -265,7 +265,7 @@ private fun StackedGenrePreviews(
     val overlap = 30.dp
     val borderWidth = 3.dp
     val borderColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val isDark = LocalPixelPlayerDarkTheme.current
+    val isDark = LocalFabiPlayerDarkTheme.current
 
     val numGenres = genres.size
     val totalWidth = if (numGenres == 0) 0.dp else imageSize + (imageSize - overlap) * (numGenres - 1)

@@ -88,10 +88,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.ui.theme.RoundedSans
 import com.fabian.player.ui.theme.LocalShowScrollbar
-import com.fabian.player.ui.theme.PixelPlayerStatusBarStyle
+import com.fabian.player.ui.theme.FabiPlayerStatusBarStyle
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
@@ -157,7 +157,7 @@ fun AlbumDetailScreen(
     val useNavigationRail = rememberUseNavigationRail()
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalFabiPlayerDarkTheme.current
     val baseColorScheme = MaterialTheme.colorScheme
     val albumArtUri = uiState.album?.albumArtUriString?.takeIf { it.isNotBlank() }
     val albumColorSchemeFlow = remember(albumArtUri) {
@@ -328,7 +328,7 @@ fun AlbumDetailScreen(
                 val heroMetaLine = listOfNotNull(
                     albumGenre,
                     album.year.takeIf { it > 0 }?.toString()
-                ).joinToString(" · ").ifBlank { null }
+                ).joinToString(" Â· ").ifBlank { null }
                 // Drawn by the floating layer, with a same-sized placeholder in the list.
                 val heroChip: @Composable () -> Unit = {
                     val artistName = album.albumArtist?.takeIf { it.isNotBlank() } ?: album.artist
@@ -786,7 +786,7 @@ private fun SharedAlbumTopBarProbe(
 ) {
     val surfaceColor = MaterialTheme.colorScheme.surface
     val statusBarColor =
-        if (LocalPixelPlayerDarkTheme.current) Color.Black.copy(alpha = 0.6f)
+        if (LocalFabiPlayerDarkTheme.current) Color.Black.copy(alpha = 0.6f)
         else Color.White.copy(alpha = 0.4f)
     val solidAlpha = (collapseFraction * 2f).coerceIn(0f, 1f)
     val statusBarBrush = remember(statusBarColor) {
@@ -798,7 +798,7 @@ private fun SharedAlbumTopBarProbe(
     val fallbackStatusBarColor = remember(expandedStatusBarFallback, surfaceColor, solidAlpha) {
         lerpColor(expandedStatusBarFallback, surfaceColor, solidAlpha)
     }
-    PixelPlayerStatusBarStyle(color = fallbackStatusBarColor)
+    FabiPlayerStatusBarStyle(color = fallbackStatusBarColor)
 
     Box(
         modifier = Modifier
@@ -816,7 +816,7 @@ private fun SharedAlbumTopBarProbe(
         val titleEndPadding = if (showDownloadAction) 88.dp else 24.dp
         CollapsibleCommonTopBar(
             title = album.title,
-            subtitle = "${album.artist} • ${formatSongCount(songsCount)}",
+            subtitle = "${album.artist} â€¢ ${formatSongCount(songsCount)}",
             collapseFraction = collapseFraction,
             headerHeight = headerHeight,
             onBackClick = onBackPressed,
@@ -886,7 +886,7 @@ private fun CollapsingAlbumTopBar(
 ) {
     val surfaceColor = MaterialTheme.colorScheme.surface
     val statusBarColor =
-        if (LocalPixelPlayerDarkTheme.current) Color.Black.copy(alpha = 0.6f) else Color.White.copy(
+        if (LocalFabiPlayerDarkTheme.current) Color.Black.copy(alpha = 0.6f) else Color.White.copy(
             alpha = 0.4f
         )
 
@@ -935,7 +935,7 @@ private fun CollapsingAlbumTopBar(
             .height(headerHeight)
             .clipToBounds()
     ) {
-        PixelPlayerStatusBarStyle(color = fallbackStatusBarColor)
+        FabiPlayerStatusBarStyle(color = fallbackStatusBarColor)
 
         Box(
             modifier = Modifier

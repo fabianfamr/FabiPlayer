@@ -61,7 +61,7 @@ import com.fabian.player.presentation.components.resolveNavBarOccupiedHeight
 import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import com.fabian.player.presentation.utils.GenreIconProvider
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.utils.formatSongCount
 import androidx.compose.ui.res.stringResource
 import com.fabian.player.R
@@ -209,7 +209,7 @@ private fun GenreCard(
     onSelectionToggle: () -> Unit,
     showSongCount: Boolean
 ) {
-    val isDark = LocalPixelPlayerDarkTheme.current
+    val isDark = LocalFabiPlayerDarkTheme.current
     val themeColor = remember(genre, isDark) {
         com.fabian.player.ui.theme.GenreThemeUtils.getGenreThemeColor(
             genre = genre,

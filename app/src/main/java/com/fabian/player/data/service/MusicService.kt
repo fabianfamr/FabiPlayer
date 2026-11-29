@@ -61,7 +61,7 @@ import com.fabian.player.data.service.player.PreviousButtonPlayer
 import com.fabian.player.data.service.player.TransitionController
 import com.fabian.player.data.service.player.selectCanonicalCloudPlaybackUri
 import com.fabian.player.ui.glancewidget.ControlWidget4x2
-import com.fabian.player.ui.glancewidget.PixelPlayerGlanceWidget
+import com.fabian.player.ui.glancewidget.FabiPlayerGlanceWidget
 import com.fabian.player.ui.glancewidget.PlayerActions
 import com.fabian.player.ui.glancewidget.PlayerInfoStateDefinition
 import com.fabian.player.utils.AlbumArtUtils
@@ -171,7 +171,7 @@ suspend fun loadArtworkBytesViaCoil(context: Context, uri: Uri): ByteArray? {
             config = ArtworkTransportSanitizer.WIDGET_CONFIG,
         )
     }.getOrElse { error ->
-        Timber.tag("MusicService_PixelPlayer").w(error, "Artwork read failed via Coil for uri=%s", uri)
+        Timber.tag("MusicService_FabiPlayer").w(error, "Artwork read failed via Coil for uri=%s", uri)
         null
     }
 }
@@ -257,7 +257,7 @@ class MusicService : MediaSessionService() {
     private var temporaryForegroundNotificationVisible = false
 
     companion object {
-        private const val TAG = "MusicService_PixelPlayer"
+        private const val TAG = "MusicService_FabiPlayer"
         const val NOTIFICATION_ID = 101
         const val ACTION_SLEEP_TIMER_EXPIRED = "com.fabian.player.ACTION_SLEEP_TIMER_EXPIRED"
         const val EXTRA_FORCE_FOREGROUND_ON_START =
@@ -2135,10 +2135,10 @@ class MusicService : MediaSessionService() {
             val glanceManager = GlanceAppWidgetManager(applicationContext)
             val widgetPlayerInfo = playerInfo.toWidgetTransportState()
 
-            val glanceIds = glanceManager.getGlanceIds(PixelPlayerGlanceWidget::class.java)
+            val glanceIds = glanceManager.getGlanceIds(FabiPlayerGlanceWidget::class.java)
             glanceIds.forEach { id ->
                 updateAppWidgetState(applicationContext, PlayerInfoStateDefinition, id) { widgetPlayerInfo }
-                PixelPlayerGlanceWidget().update(applicationContext, id)
+                FabiPlayerGlanceWidget().update(applicationContext, id)
             }
 
             val barGlanceIds = glanceManager.getGlanceIds(BarWidget4x1::class.java)

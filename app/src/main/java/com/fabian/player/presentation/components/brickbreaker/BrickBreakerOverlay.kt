@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components.brickbreaker
+package com.fabian.player.presentation.components.brickbreaker
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
@@ -107,7 +107,7 @@ private data class Particle(
     val life: Float = 1.0f
 )
 
-private const val EasterEggPrefsName = "pixelplayer_easter_egg"
+private const val EasterEggPrefsName = "fabiplayer_easter_egg"
 private const val EasterEggHighScoreKey = "brick_breaker_high_score"
 private const val FixedPhysicsStepSeconds = 1f / 180f
 private const val MaxPhysicsStepsPerFrame = 8

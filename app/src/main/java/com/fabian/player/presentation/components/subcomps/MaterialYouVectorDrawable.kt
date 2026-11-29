@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components.subcomps
+package com.fabian.player.presentation.components.subcomps
 
 import android.content.Context
 import android.content.res.Configuration
@@ -13,7 +13,7 @@ import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.fabian.player.R
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 
 /**
  * Inflates an XML vector that depends on Android theme attrs using the app's
@@ -26,7 +26,7 @@ fun MaterialYouVectorDrawable(
     contentScale: ContentScale = ContentScale.Fit
 ) {
     val context = LocalContext.current
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalFabiPlayerDarkTheme.current
     val themedContext = remember(context, isDarkTheme) {
         context.createVectorThemedContext(isDarkTheme = isDarkTheme)
     }

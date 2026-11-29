@@ -82,7 +82,7 @@ import com.fabian.player.data.jellyfin.model.JellyfinCredentials
 import com.fabian.player.presentation.components.CloudLibraryPickerItem
 import com.fabian.player.presentation.components.CloudLibraryPickerSheet
 import com.fabian.player.ui.theme.RoundedSans
-import com.fabian.player.ui.theme.PixelPlayerTheme
+import com.fabian.player.ui.theme.FabiPlayerTheme
 import com.fabian.player.data.preferences.InterfaceAppearance
 import com.fabian.player.data.preferences.ThemePreferencesRepository
 import dagger.hilt.android.AndroidEntryPoint
@@ -104,7 +104,7 @@ class JellyfinLoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val appearance by themePreferencesRepository.interfaceAppearanceFlow.collectAsStateWithLifecycle(initialValue = InterfaceAppearance())
-            PixelPlayerTheme(interfaceAppearance = appearance) {
+            FabiPlayerTheme(interfaceAppearance = appearance) {
                 JellyfinLoginScreen(onClose = { finish() })
             }
         }

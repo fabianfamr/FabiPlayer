@@ -134,7 +134,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
@@ -801,7 +801,7 @@ fun LibraryScreen(
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
 
-    val dm = LocalPixelPlayerDarkTheme.current
+    val dm = LocalFabiPlayerDarkTheme.current
 
     val iconRotation by transition.animateFloat(
         label = "Action Button Icon Rotation",
@@ -2353,8 +2353,8 @@ private fun LibraryInlineSyncIndicator(
  *
  * By collecting [SyncManager.syncProgress] HERE instead of in the parent [LibraryScreen],
  * only this small subtree recomposes on every progress tick (e.g., file count updates
- * during a library scan). The rest of [LibraryScreen] — including the Scaffold, pager,
- * and all tab content — remains unaffected during sync.
+ * during a library scan). The rest of [LibraryScreen] â€” including the Scaffold, pager,
+ * and all tab content â€” remains unaffected during sync.
  */
 @Composable
 private fun LibrarySyncOverlay(syncManager: com.fabian.player.data.worker.SyncManager) {
@@ -3464,7 +3464,7 @@ fun AlbumGridItemRedesigned(
     animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
-    val systemIsDark = LocalPixelPlayerDarkTheme.current
+    val systemIsDark = LocalFabiPlayerDarkTheme.current
 
     val currentMaterialColorScheme = MaterialTheme.colorScheme
 
@@ -3813,7 +3813,7 @@ fun AlbumListItem(
     animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
-    val systemIsDark = LocalPixelPlayerDarkTheme.current
+    val systemIsDark = LocalFabiPlayerDarkTheme.current
     val currentMaterialColorScheme = MaterialTheme.colorScheme
 
     val itemDesignColorScheme = remember(albumColorSchemePair, systemIsDark, currentMaterialColorScheme) {

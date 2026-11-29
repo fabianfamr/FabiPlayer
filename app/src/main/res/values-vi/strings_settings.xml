@@ -237,8 +237,8 @@
     <string name="setcat_trigger_crash_title">Thử nghiệm báo cáo sự cố</string>
     <string name="setcat_trigger_crash_subtitle">Cố tình kích hoạt lỗi để kiểm tra màn hình báo cáo sự cố</string>
     <string name="setcat_application">Ứng dụng</string>
-    <string name="setcat_about_pixelplayer_title">Về FabiPlayer</string>
-    <string name="setcat_about_pixelplayer_subtitle">Phiên bản, mã nguồn mở và đóng góp</string>
+    <string name="setcat_about_fabiplayer_title">Về FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_subtitle">Phiên bản, mã nguồn mở và đóng góp</string>
     <string name="backup_summary_none">Chưa chọn mục nào</string>
     <string name="backup_summary_all">Tất cả các mục</string>
     <string name="backup_summary_partial">Đã chọn %1$d trên %2$d mục.</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="device_capabilities_advanced_diagnostics_description">معطلة افتراضياً. تسجل مخططاً زمنياً قصيراً لحالات التقطيع لاستكشاف مشكلات النسخة التجريبية.</string>
     <string name="device_capabilities_advanced_diagnostics_expires">نشطة حتى %1$s</string>
@@ -50,7 +50,7 @@
     <string name="device_capabilities_report_generate">إنشاء التقرير</string>
     <string name="device_capabilities_report_regenerate">إعادة إنشاء</string>
     <string name="device_capabilities_report_share">مشاركة</string>
-    <string name="device_capabilities_report_share_title">تقرير أداء PixelPlay</string>
+    <string name="device_capabilities_report_share_title">تقرير أداء FabiPlayer</string>
     <string name="device_capabilities_report_title">تقرير الأداء</string>
     <string name="device_capabilities_review_title">التشغيل يتطلب مراجعة</string>
     <string name="device_capabilities_storage_available">المتاح</string>

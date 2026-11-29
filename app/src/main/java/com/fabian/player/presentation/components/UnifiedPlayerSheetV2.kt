@@ -100,8 +100,8 @@ import com.fabian.player.presentation.viewmodel.PendingDeleteConfirmation
 import com.fabian.player.presentation.viewmodel.PlayerSheetState
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.StablePlayerState
-import com.fabian.player.ui.theme.LocalPixelPlayerAmoledTheme
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerAmoledTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -572,7 +572,7 @@ fun UnifiedPlayerSheetV2(
 
     val activePlayerSchemePair by playerViewModel.activePlayerColorSchemePair.collectAsStateWithLifecycle()
     val themedAlbumArtUri by playerViewModel.currentThemedAlbumArtUri.collectAsStateWithLifecycle()
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalFabiPlayerDarkTheme.current
     val currentSong = infrequentPlayerState.currentSong
     val sheetThemeState = rememberSheetThemeState(
         activePlayerSchemePair = activePlayerSchemePair,
@@ -582,7 +582,7 @@ fun UnifiedPlayerSheetV2(
         themedAlbumArtUri = themedAlbumArtUri,
         preparingSongId = preparingSongId,
         systemColorScheme = MaterialTheme.colorScheme,
-        isAmoledTheme = LocalPixelPlayerAmoledTheme.current
+        isAmoledTheme = LocalFabiPlayerAmoledTheme.current
     )
     val albumColorScheme = sheetThemeState.albumColorScheme
     val miniPlayerScheme = sheetThemeState.miniPlayerScheme

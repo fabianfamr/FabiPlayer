@@ -18,9 +18,11 @@ val keystoreProperties = Properties().apply {
 }
 
 val releaseSigningStoreFile = rootProject.file(
-    keystoreProperties.getProperty("storeFile") ?: "vz-pixelplay.jks"
+    keystoreProperties.getProperty("storeFile")
+        ?: if (rootProject.file("vz-fabiplay.jks").isFile) "vz-fabiplay.jks" else "vz-pixelplay.jks"
 )
-val disableReleaseSigning = providers.gradleProperty("pixelplayer.disableReleaseSigning")
+val disableReleaseSigning = providers.gradleProperty("fabiplayer.disableReleaseSigning")
+    .orElse(providers.gradleProperty("pixelplayer.disableReleaseSigning"))
     .getOrElse("false")
     .toBoolean()
 val hasReleaseSigningConfig = !disableReleaseSigning &&
@@ -29,11 +31,13 @@ val hasReleaseSigningConfig = !disableReleaseSigning &&
     keystoreProperties.getProperty("keyAlias") != null &&
     keystoreProperties.getProperty("keyPassword") != null
 
-val enableAbiSplits = providers.gradleProperty("pixelplayer.enableAbiSplits")
+val enableAbiSplits = providers.gradleProperty("fabiplayer.enableAbiSplits")
+    .orElse(providers.gradleProperty("pixelplayer.enableAbiSplits"))
     .getOrElse("true")
     .toBoolean()
 
-val enableComposeCompilerReports = providers.gradleProperty("pixelplayer.enableComposeCompilerReports")
+val enableComposeCompilerReports = providers.gradleProperty("fabiplayer.enableComposeCompilerReports")
+    .orElse(providers.gradleProperty("pixelplayer.enableComposeCompilerReports"))
     .getOrElse("false")
     .toBoolean()
 
@@ -81,8 +85,8 @@ android {
         applicationId = "com.fabian.player"
         minSdk = 30
         targetSdk = 37
-        versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 25
-        versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "0.8.1"
+        versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 26
+        versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "0.8.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

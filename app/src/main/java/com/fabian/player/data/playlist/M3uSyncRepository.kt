@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.playlist
+package com.fabian.player.data.playlist
 
 import android.content.ContentResolver
 import android.content.Context
@@ -112,8 +112,8 @@ internal fun m3uReplacementNames(
         .take(48)
         .ifBlank { "write" }
     return M3uReplacementNames(
-        temporary = "$stem.pixelplayer-$safeTransactionId.tmp",
-        backup = "$stem.pixelplayer-backup-$safeTransactionId.$extension",
+        temporary = "$stem.fabiplayer-$safeTransactionId.tmp",
+        backup = "$stem.fabiplayer-backup-$safeTransactionId.$extension",
     )
 }
 
@@ -759,6 +759,7 @@ class M3uSyncRepository @Inject constructor(
 
         fun playlistNameFromFile(fileName: String): String = fileName
             .substringBeforeLast('.', fileName)
+            .substringBefore(".fabiplayer-backup-")
             .substringBefore(".pixelplayer-backup-")
             .trim()
             .ifBlank { "Imported Playlist" }
@@ -766,7 +767,8 @@ class M3uSyncRepository @Inject constructor(
         fun String.isM3uFileName(): Boolean =
             endsWith(".m3u", ignoreCase = true) || endsWith(".m3u8", ignoreCase = true)
 
-        fun String.isM3uBackupFileName(): Boolean = contains(".pixelplayer-backup-")
+        fun String.isM3uBackupFileName(): Boolean =
+            contains(".fabiplayer-backup-") || contains(".pixelplayer-backup-")
     }
 }
 

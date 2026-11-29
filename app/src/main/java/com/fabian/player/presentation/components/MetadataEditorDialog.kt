@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -23,7 +23,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import com.fabian.player.ui.theme.LocalPixelPlayerDarkTheme
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 
 @Composable
 internal fun MetadataEditorDialog(
@@ -35,7 +35,7 @@ internal fun MetadataEditorDialog(
     transitionState.targetState = visible
     if (!transitionState.currentState && !transitionState.targetState) return
 
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalFabiPlayerDarkTheme.current
 
     Dialog(
         onDismissRequest = onDismiss,

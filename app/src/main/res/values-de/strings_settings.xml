@@ -66,7 +66,7 @@
     <string name="rebuild">Neu aufbauen</string>
     <string name="search_no_songs_match">Keine passenden Songs gefunden.</string>
     <string name="search_songs_by_title_artist_album">Nach Titel, Künstler oder Album suchen</string>
-    <string name="setcat_about_pixelplayer_subtitle">Version, Credits und mehr.</string>
+    <string name="setcat_about_fabiplayer_subtitle">Version, Credits und mehr.</string>
     <string name="setcat_album_art_cache_limit">Cover-Cache-Limit</string>
     <string name="setcat_album_art_palette_subtitle">Aktuell: %1$s – antippen für Vorschau und Stilwahl.</string>
     <string name="setcat_album_art_palette_title">Cover-Palette</string>
@@ -285,7 +285,7 @@
     <string name="toast_regenerated_palettes_partial">%1$d von %2$d Cover-Paletten neu generiert</string>
     <string name="toast_stats_regeneration_started">Statistik-Regeneration gestartet</string>
     <string name="working_ellipsis">Wird bearbeitet…</string>
-    <string name="setcat_about_pixelplayer_title">Über FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_title">Über FabiPlayer</string>
     <string name="updates_title">Updates</string>
     <string name="updates_settings_subtitle">Versionsprüfung und Release-Kanal</string>
     <string name="updates_check_row_title">Nach Updates suchen</string>

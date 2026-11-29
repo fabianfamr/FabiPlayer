@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.service
+package com.fabian.player.data.service
 
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -35,7 +35,7 @@ class ReplayGainProcessor(
     private val currentSessionMediaItem: () -> MediaItem?,
 ) {
     private companion object {
-        private const val TAG = "MusicService_PixelPlayer"
+        private const val TAG = "MusicService_FabiPlayer"
     }
 
     private var enabled = false

@@ -121,7 +121,7 @@ jobs:
           } > keystore.properties
 
       - name: Build Phone nightly release APKs
-        run: ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=true
+        run: ./gradlew :app:assembleRelease -Pfabiplayer.enableAbiSplits=true
 
       - name: Verify Phone nightly split APKs
         run: |

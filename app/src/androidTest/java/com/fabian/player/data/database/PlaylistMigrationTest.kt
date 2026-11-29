@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -16,7 +16,7 @@ class PlaylistMigrationTest {
     @get:Rule
     val migrationHelper = MigrationTestHelper(
         instrumentation = InstrumentationRegistry.getInstrumentation(),
-        databaseClass = PixelPlayerDatabase::class.java,
+        databaseClass = FabiPlayerDatabase::class.java,
     )
 
     @Test

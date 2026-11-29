@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import android.content.Context
 import androidx.room.Room
@@ -14,14 +14,14 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class JellyfinDaoTest {
 
-    private lateinit var db: PixelPlayerDatabase
+    private lateinit var db: FabiPlayerDatabase
     private lateinit var dao: JellyfinDao
 
     @Before
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        db = Room.inMemoryDatabaseBuilder(context, FabiPlayerDatabase::class.java)
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         dao = db.jellyfinDao()

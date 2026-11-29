@@ -1,4 +1,4 @@
-﻿# Contributing to FabiPlayer
+# Contributing to FabiPlayer
 
 Thanks for your interest in improving FabiPlayer! This guide covers the
 conventions that aren't obvious from the code alone.
@@ -10,7 +10,7 @@ git clone https://github.com/fabianfamr/FabiPlayer.git
 cd FabiPlayer
 
 # Universal debug APK for local installation
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Ppixelplayer.enableAbiSplits=false
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Pfabiplayer.enableAbiSplits=false
 ```
 
 Requirements: **JDK 21**, Android **compile/target SDK 37**, min SDK 30 (Android 11+).

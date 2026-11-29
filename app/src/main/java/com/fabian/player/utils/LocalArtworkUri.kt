@@ -1,13 +1,17 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
 import android.net.Uri
 
 object LocalArtworkUri {
-    const val SCHEME = "pixelplayer_local_art"
-    private val LEGACY_SCHEME = charArrayOf(
-        'p', 'i', 'x', 'e', 'l', 'p', 'l', 'a', 'y', '_',
-        'l', 'o', 'c', 'a', 'l', '_', 'a', 'r', 't'
-    ).concatToString()
+    const val SCHEME = "fabiplayer_local_art"
+    private const val LEGACY_PIXELPLAYER_SCHEME = "pixelplayer_local_art"
+    private val LEGACY_SCHEMES = listOf(
+        LEGACY_PIXELPLAYER_SCHEME,
+        charArrayOf(
+            'p', 'i', 'x', 'e', 'l', 'p', 'l', 'a', 'y', '_',
+            'l', 'o', 'c', 'a', 'l', '_', 'a', 'r', 't'
+        ).concatToString()
+    )
     private const val HOST_SONG = "song"
     private const val CACHE_BUST_QUERY = "t"
 
@@ -15,7 +19,9 @@ object LocalArtworkUri {
     fun buildSongUriWithTimestamp(songId: Long): String = buildSongUri(songId) + "?t=${System.currentTimeMillis()}"
 
     fun isLocalArtworkUri(uriString: String?): Boolean {
-        return uriString?.let { it.startsWith("$SCHEME://") || it.startsWith("$LEGACY_SCHEME://") } == true
+        return uriString?.let {
+            it.startsWith("$SCHEME://") || LEGACY_SCHEMES.any { legacy -> it.startsWith("$legacy://") }
+        } == true
     }
 
     fun isLocalArtworkUri(uri: Uri?): Boolean {
@@ -24,7 +30,11 @@ object LocalArtworkUri {
 
     fun parseSongId(uriString: String): Long? {
         if (!isLocalArtworkUri(uriString)) return null
-        val scheme = if (uriString.startsWith("$SCHEME://")) SCHEME else LEGACY_SCHEME
+        val scheme = if (uriString.startsWith("$SCHEME://")) {
+            SCHEME
+        } else {
+            LEGACY_SCHEMES.firstOrNull { uriString.startsWith("$it://") } ?: return null
+        }
         val prefix = "$scheme://$HOST_SONG/"
         return uriString.removePrefix(prefix)
             .substringBefore('?')

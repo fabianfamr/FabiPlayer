@@ -238,8 +238,8 @@
     <string name="setcat_trigger_crash_title">Vyvolat zkušební pád</string>
     <string name="setcat_trigger_crash_subtitle">Simuluje pád aplikace a umožní otestovat systém hlášení chyb.</string>
     <string name="setcat_application">Aplikace</string>
-    <string name="setcat_about_pixelplayer_title">O aplikaci FabiPlayer</string>
-    <string name="setcat_about_pixelplayer_subtitle">Verze aplikace, poděkování a další informace.</string>
+    <string name="setcat_about_fabiplayer_title">O aplikaci FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_subtitle">Verze aplikace, poděkování a další informace.</string>
     <string name="backup_summary_none">Nejsou vybrány žádné sekce.</string>
     <string name="backup_summary_all">Jsou vybrány všechny sekce.</string>
     <string name="backup_summary_partial">Vybráno sekcí: %1$d z %2$d.</string>

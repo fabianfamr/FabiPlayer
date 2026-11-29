@@ -1,15 +1,15 @@
-﻿package com.fabian.player.ui.theme
+package com.fabian.player.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val PixelPlayerPurpleDark = Color(0xFF1E1234)
-val PixelPlayerPurplePrimary = Color(0xFFAB47BC)
-val PixelPlayerPink = Color(0xFFF06292)
-val PixelPlayerOrange = Color(0xFFFF8A65)
-val PixelPlayerLightPurple = Color(0xFFE1BEE7)
-val PixelPlayerWhite = Color(0xFFFFFFFF)
-val PixelPlayerBlack = Color(0xFF000000)
-val PixelPlayerSurface = Color(0xFF2A1F40)
+val FabiPlayerPurpleDark = Color(0xFF1E1234)
+val FabiPlayerPurplePrimary = Color(0xFFAB47BC)
+val FabiPlayerPink = Color(0xFFF06292)
+val FabiPlayerOrange = Color(0xFFFF8A65)
+val FabiPlayerLightPurple = Color(0xFFE1BEE7)
+val FabiPlayerWhite = Color(0xFFFFFFFF)
+val FabiPlayerBlack = Color(0xFF000000)
+val FabiPlayerSurface = Color(0xFF2A1F40)
 
 val LightBackground = Color(0xFFF7F2FF)
 val LightSurface = Color(0xFFFBF8FF)

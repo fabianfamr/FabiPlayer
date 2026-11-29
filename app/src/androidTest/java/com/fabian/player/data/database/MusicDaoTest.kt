@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import android.content.Context
 import androidx.paging.PagingSource
@@ -35,13 +35,13 @@ import java.io.IOException
 class MusicDaoTest {
 
     private lateinit var musicDao: MusicDao
-    private lateinit var db: PixelPlayerDatabase
+    private lateinit var db: FabiPlayerDatabase
 
     @Before
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        db = Room.inMemoryDatabaseBuilder(context, FabiPlayerDatabase::class.java)
+            .addCallback(FabiPlayerDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         musicDao = db.musicDao()

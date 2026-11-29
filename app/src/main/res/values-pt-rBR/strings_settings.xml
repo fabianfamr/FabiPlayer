@@ -250,8 +250,8 @@
     <string name="setcat_trigger_crash_title">Acionar falha de teste</string>
     <string name="setcat_trigger_crash_subtitle">Simular uma falha para testar o sistema de relatórios de erro.</string>
     <string name="setcat_application">Aplicativo</string>
-    <string name="setcat_about_pixelplayer_title">Sobre o FabiPlayer</string>
-    <string name="setcat_about_pixelplayer_subtitle">Versão do app, créditos e mais.</string>
+    <string name="setcat_about_fabiplayer_title">Sobre o FabiPlayer</string>
+    <string name="setcat_about_fabiplayer_subtitle">Versão do app, créditos e mais.</string>
     <string name="backup_summary_none">Nenhuma seção selecionada.</string>
     <string name="backup_summary_all">Todas as seções selecionadas.</string>
     <string name="backup_summary_partial">%1$d de %2$d seções selecionadas.</string>

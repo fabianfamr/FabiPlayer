@@ -1,10 +1,10 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import android.content.Context
 import androidx.room.InvalidationTracker
 import com.fabian.player.data.database.GenreSongCountRow
 import com.fabian.player.data.database.MusicDao
-import com.fabian.player.data.database.PixelPlayerDatabase
+import com.fabian.player.data.database.FabiPlayerDatabase
 import com.fabian.player.data.database.SearchHistoryDao
 import com.fabian.player.data.database.SongEntity
 import com.fabian.player.data.database.SongLyricSearchRow
@@ -40,7 +40,7 @@ class MusicRepositoryImplTest {
 
     private lateinit var musicRepository: MusicRepositoryImpl
     private val mockMusicDao: MusicDao = mockk()
-    private val mockDatabase: PixelPlayerDatabase = mockk()
+    private val mockDatabase: FabiPlayerDatabase = mockk()
     private val mockSearchHistoryDao: SearchHistoryDao = mockk(relaxed = true)
     private val mockContext: Context = mockk(relaxed = true)
     private val mockUserPreferencesRepository: UserPreferencesRepository = mockk()

@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.fabian.player.ui.theme.PixelPlayerStatusBarStyle
+import com.fabian.player.ui.theme.FabiPlayerStatusBarStyle
 import androidx.compose.ui.res.stringResource
 import com.fabian.player.R
 
@@ -66,7 +66,7 @@ fun CollapsibleCommonTopBar(
     val statusBarFallbackColor = backgroundColor.compositeOver(MaterialTheme.colorScheme.surface)
 
     if (syncStatusBarWithContainer) {
-        PixelPlayerStatusBarStyle(color = statusBarFallbackColor)
+        FabiPlayerStatusBarStyle(color = statusBarFallbackColor)
     }
     
     Box(

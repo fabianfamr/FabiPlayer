@@ -1,4 +1,4 @@
-﻿package com.fabian.player
+package com.fabian.player
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -86,7 +86,8 @@ class FabiPlayerApplication : Application(), ImageLoaderFactory, Configuration.P
     private val startupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
-        const val NOTIFICATION_CHANNEL_ID = "pixelplayer_music_channel"
+        const val NOTIFICATION_CHANNEL_ID = "fabiplayer_music_channel"
+        private const val LEGACY_NOTIFICATION_CHANNEL_ID = "pixelplayer_music_channel"
     }
 
     private val appLifecycleObserver = object : DefaultLifecycleObserver {
@@ -134,6 +135,7 @@ class FabiPlayerApplication : Application(), ImageLoaderFactory, Configuration.P
                 NotificationManager.IMPORTANCE_LOW
             )
             val notificationManager = getSystemService(NotificationManager::class.java)
+            notificationManager.deleteNotificationChannel(LEGACY_NOTIFICATION_CHANNEL_ID)
             notificationManager.createNotificationChannel(channel)
         }
 

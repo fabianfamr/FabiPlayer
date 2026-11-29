@@ -22,7 +22,7 @@ import androidx.room.withTransaction
 import com.fabian.player.data.database.FavoritesDao
 import com.fabian.player.data.database.GenreSongCountRow
 import com.fabian.player.data.database.MusicDao
-import com.fabian.player.data.database.PixelPlayerDatabase
+import com.fabian.player.data.database.FabiPlayerDatabase
 import com.fabian.player.data.database.SearchHistoryDao
 import com.fabian.player.data.database.SearchHistoryEntity
 import com.fabian.player.data.database.toAlbum
@@ -95,7 +95,7 @@ class MusicRepositoryImpl @Inject constructor(
     private val playlistPreferencesRepository: PlaylistPreferencesRepository,
     private val searchHistoryDao: SearchHistoryDao,
     private val musicDao: MusicDao,
-    private val database: PixelPlayerDatabase,
+    private val database: FabiPlayerDatabase,
     private val lyricsRepository: LyricsRepository,
     private val songRepository: SongRepository,
     private val favoritesDao: FavoritesDao,

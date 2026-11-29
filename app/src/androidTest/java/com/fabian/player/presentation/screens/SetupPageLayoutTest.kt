@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -81,7 +81,7 @@ class SetupPageLayoutTest {
             SmallScreenLargeFont {
                 PermissionPageLayout(
                     title = "Allow access to your music library",
-                    description = "PixelPlayer needs to read the audio files on this device to " +
+                    description = "FabiPlayer needs to read the audio files on this device to " +
                         "build your library, show album art and play your songs.",
                     buttonText = GRANT_BUTTON,
                     icons = persistentListOf(

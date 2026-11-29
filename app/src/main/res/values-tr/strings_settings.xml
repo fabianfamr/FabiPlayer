@@ -74,7 +74,7 @@
     <string name="rebuild">Yeniden Oluştur</string>
     <string name="search_no_songs_match">Aramanızla eşleşen şarkı bulunamadı.</string>
     <string name="search_songs_by_title_artist_album">Başlık, sanatçı veya albüme göre ara</string>
-    <string name="setcat_about_pixelplayer_subtitle">Uygulama sürümü, katkıda bulunanlar ve daha fazlası.</string>
+    <string name="setcat_about_fabiplayer_subtitle">Uygulama sürümü, katkıda bulunanlar ve daha fazlası.</string>
     <string name="setcat_album_art_cache_limit">Albüm Kapağı Önbellek Sınırı</string>
     <string name="setcat_album_art_palette_subtitle">Mevcut: %1$s. Canlı önizlemeyi açın ve stil seçin.</string>
     <string name="setcat_album_art_palette_title">Albüm Kapağı Palet Stili</string>
@@ -349,7 +349,7 @@
     <string name="updates_notification_text">FabiPlayer %1$s yüklenmeye hazır.</string>
     <string name="updates_notification_confirm_title">FabiPlayer güncellemesini tamamla</string>
     <string name="updates_notification_confirm_text">Kurulumu onaylamak için dokun.</string>
-    <string name="setcat_about_pixelplayer_title">FabiPlayer Hakkında</string>
+    <string name="setcat_about_fabiplayer_title">FabiPlayer Hakkında</string>
     <string name="setcat_playback_behavior">Oynatma</string>
     <string name="setcat_autoplay_on_skip_title">Atlarken otomatik oynat</string>
     <string name="setcat_autoplay_on_skip_subtitle">Duraklatılmışken başka bir şarkıya geçtiğinizde oynatmayı otomatik olarak başlatır.</string>

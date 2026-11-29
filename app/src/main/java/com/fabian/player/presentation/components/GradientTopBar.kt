@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.fabian.player.BuildConfig
 import com.fabian.player.R
 import com.fabian.player.ui.theme.RoundedSans
-import com.fabian.player.ui.theme.PixelPlayerStatusBarStyle
+import com.fabian.player.ui.theme.FabiPlayerStatusBarStyle
 import androidx.compose.ui.res.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +54,7 @@ fun GenreGradientTopBar(
         Brush.verticalGradient(colors = listOf(startColor, endColor))
     }
 
-    PixelPlayerStatusBarStyle(color = startColor)
+    FabiPlayerStatusBarStyle(color = startColor)
 
     LargeTopAppBar(
         scrollBehavior = scrollBehavior,
@@ -104,7 +104,7 @@ fun HomeGradientTopBar(
 ) {
     val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHighest
 
-    PixelPlayerStatusBarStyle(color = surfaceContainerHigh)
+    FabiPlayerStatusBarStyle(color = surfaceContainerHigh)
 
     val animatedAlpha by animateFloatAsState(
         targetValue = if (isScrolled) 1f else 0f,

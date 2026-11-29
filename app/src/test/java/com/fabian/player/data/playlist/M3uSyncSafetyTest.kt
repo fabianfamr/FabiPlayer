@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.playlist
+package com.fabian.player.data.playlist
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.Test
@@ -18,11 +18,11 @@ class M3uSyncSafetyTest {
     @Test
     fun `external marker can preserve an unclaimed playlist id`() {
         val selectedId = M3uSyncSafety.safeRequestedPlaylistId(
-            markerId = "pixel-player-playlist-id",
+            markerId = "fabiplayer-playlist-id",
             occupiedPlaylistIds = setOf("another-playlist"),
         )
 
-        assertThat(selectedId).isEqualTo("pixel-player-playlist-id")
+        assertThat(selectedId).isEqualTo("fabiplayer-playlist-id")
     }
 
     @Test
