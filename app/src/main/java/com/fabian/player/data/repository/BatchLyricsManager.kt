@@ -104,7 +104,8 @@ class BatchLyricsManager @Inject constructor(
                 val allSongs = musicRepository.getAllSongsOnce()
                 val sourcePref = userPreferencesRepository.lyricsSourcePreferenceFlow.first()
                 val missingSongs = allSongs.filter { song ->
-                    lyricsRepository.getStoredLyrics(song) == null
+                    val stored = lyricsRepository.getStoredLyrics(song)
+                    stored == null || stored.first.synced.isNullOrEmpty()
                 }
 
                 if (missingSongs.isEmpty()) {
@@ -125,10 +126,14 @@ class BatchLyricsManager @Inject constructor(
                     )
 
                     val localFound = runCatching {
-                        lyricsRepository.getLocalOrStoredLyrics(song, sourcePref)
+                        lyricsRepository.getLocalOrStoredLyrics(
+                            song = song,
+                            sourcePreference = sourcePref,
+                            requireSynced = true
+                        )
                     }.getOrNull()
 
-                    if (localFound != null) {
+                    if (localFound != null && !localFound.first.synced.isNullOrEmpty()) {
                         val (lyrics, raw) = localFound
                         song.id.toLongOrNull()?.let { numericId ->
                             runCatching { musicRepository.updateLyrics(numericId, raw) }
@@ -138,11 +143,11 @@ class BatchLyricsManager @Inject constructor(
                         _songLyricsUpdates.tryEmit(song.id to lyrics)
                     } else {
                         val remoteResult = runCatching {
-                            musicRepository.getLyricsFromRemote(song)
+                            musicRepository.getSyncedLyricsFromRemote(song)
                         }.getOrElse { Result.failure(it) }
 
                         val fetchedPair = remoteResult.getOrNull()
-                        if (fetchedPair != null) {
+                        if (fetchedPair != null && !fetchedPair.first.synced.isNullOrEmpty()) {
                             val (lyrics, raw) = fetchedPair
                             song.id.toLongOrNull()?.let { numericId ->
                                 runCatching { musicRepository.updateLyrics(numericId, raw) }

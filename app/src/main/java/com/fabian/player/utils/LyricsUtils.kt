@@ -1,4 +1,4 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
 import android.os.Build
 import androidx.compose.animation.core.LinearEasing
@@ -659,7 +659,7 @@ private fun String.capitalizeFirstLetter(): String {
 
 object LyricsUtils {
 
-    private val LRC_LINE_REGEX = Pattern.compile("^\\[(\\d{2}):(\\d{2})[.:](\\d{2,3})](.*)$")
+    private val LRC_LINE_REGEX = Pattern.compile("^\\[(\\d{1,3}):(\\d{2})(?:[.:](\\d{1,3}))?](.*)$")
     private val LRC_WORD_REGEX = Pattern.compile("<(\\d{2}):(\\d{2})[.:](\\d{2,3})>([^<]*)")
     private val LRC_WORD_TAG_REGEX = Regex("<\\d{2}:\\d{2}[.:]\\d{2,3}>")
     private val LRC_WORD_SPLIT_REGEX = Regex("(?=<\\d{2}:\\d{2}[.:]\\d{2,3}>)")
@@ -764,13 +764,18 @@ object LyricsUtils {
             val lineMatcher = LRC_LINE_REGEX.matcher(line)
             if (lineMatcher.matches()) {
                 isSynced = true
-                val minutes = lineMatcher.group(1)?.toLong() ?: 0
-                val seconds = lineMatcher.group(2)?.toLong() ?: 0
-                val fraction = lineMatcher.group(3)?.toLong() ?: 0
+                val minutes = lineMatcher.group(1)?.toLongOrNull() ?: 0L
+                val seconds = lineMatcher.group(2)?.toLongOrNull() ?: 0L
+                val fractionRaw = lineMatcher.group(3)
                 val textWithTags = stripFormatCharacters(lineMatcher.group(4)?.trim() ?: "")
                 val (voice, text) = splitVoicePrefix(stripLrcTimestamps(textWithTags))
 
-                val millis = if (lineMatcher.group(3)?.length == 2) fraction * 10 else fraction
+                val millis = when (fractionRaw?.length) {
+                    1 -> (fractionRaw.toLongOrNull() ?: 0L) * 100L
+                    2 -> (fractionRaw.toLongOrNull() ?: 0L) * 10L
+                    3 -> fractionRaw.toLongOrNull() ?: 0L
+                    else -> 0L
+                }
                 val lineTimestamp = minutes * 60 * 1000 + seconds * 1000 + millis
 
                 val syncedLine = if (text.contains(LRC_WORD_TAG_REGEX)) {

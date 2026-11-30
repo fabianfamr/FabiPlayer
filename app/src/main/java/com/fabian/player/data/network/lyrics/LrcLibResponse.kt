@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.network.lyrics
+package com.fabian.player.data.network.lyrics
 
 import com.google.gson.annotations.SerializedName
 
@@ -17,7 +17,7 @@ data class LrcLibResponse(
     @SerializedName("lyricsfile") val lyricsfile: String? = null,
 ) {
     val hasSyncedContent: Boolean
-        get() = !lyricsfile.isNullOrBlank() || !syncedLyrics.isNullOrBlank()
+        get() = !syncedLyrics.isNullOrBlank() || LyricsfileParser.toEnhancedLrc(lyricsfile) != null
 
     internal fun preferredLyricsContent(): String? =
         LyricsfileParser.toEnhancedLrc(lyricsfile)

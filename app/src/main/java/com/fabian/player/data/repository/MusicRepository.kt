@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import android.net.Uri
 import androidx.paging.PagingData
@@ -306,6 +306,8 @@ interface MusicRepository {
     suspend fun getStoredLyrics(song: Song): Pair<Lyrics, String>?
 
     suspend fun getLyricsFromRemote(song: Song): Result<Pair<Lyrics, String>>
+
+    suspend fun getSyncedLyricsFromRemote(song: Song): Result<Pair<Lyrics, String>>
 
     /**
      * Search for lyrics remotely, less specific than `getLyricsFromRemote` but more lenient
