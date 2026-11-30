@@ -36,7 +36,13 @@ data class LyricsTranslationOutcome(
     val lyrics: Lyrics,
     val usedGemini: Boolean,
     val fromCache: Boolean = false,
-    val fallbackReason: String? = null
+    val fallbackReason: String? = null,
+    val skippedSameLanguage: Boolean = false
+)
+
+internal data class LineFilterResult(
+    val linesToTranslate: List<Pair<Int, String>>,
+    val skippedTargetLanguageCount: Int
 )
 
 internal data class TranslatedLyricLine(
@@ -134,6 +140,26 @@ class LyricsTranslatorService @Inject constructor(
         }
 
         val normalizedLang = targetLanguageCode.trim().ifBlank { "es" }
+        val entireLyricsHasKana = linesToTranslate.any { (_, text) ->
+            MultiLangRomanizer.isJapanese(text, entireLyricsHasKana = false)
+        }
+        val filterResult = filterLinesNeedingTranslation(
+            lines = linesToTranslate,
+            targetLanguageCode = normalizedLang,
+            entireLyricsHasKana = entireLyricsHasKana
+        )
+        if (filterResult.linesToTranslate.isEmpty()) {
+            val cleanLyrics = stripTranslations(lyrics)
+            return@withContext Result.success(
+                LyricsTranslationOutcome(
+                    lyrics = cleanLyrics,
+                    usedGemini = false,
+                    fromCache = filterResult.skippedTargetLanguageCount == 0,
+                    skippedSameLanguage = filterResult.skippedTargetLanguageCount > 0
+                )
+            )
+        }
+
         val trimmedKey = geminiApiKey.trim()
         val resolvedModel = sanitizeModelId(geminiModel)
 
@@ -170,12 +196,11 @@ class LyricsTranslatorService @Inject constructor(
             contentHash = hash
         )
 
-        val entireLyricsHasKana = linesToTranslate.any { (_, text) ->
-            MultiLangRomanizer.isJapanese(text, entireLyricsHasKana = false)
-        }
+        val baseLyrics = stripTranslations(lyrics)
+        val linesForApi = filterResult.linesToTranslate
 
         // Deduplicate identical lines (choruses/refrains) to cut API usage and avoid rate limits.
-        val uniqueTexts = linesToTranslate.map { it.second }.distinct()
+        val uniqueTexts = linesForApi.map { it.second }.distinct()
         val uniqueLines = uniqueTexts.mapIndexed { idx, text -> idx to text }
 
         if (trimmedKey.isNotEmpty()) {
@@ -189,9 +214,9 @@ class LyricsTranslatorService @Inject constructor(
                     apiKey = trimmedKey,
                     entireLyricsHasKana = entireLyricsHasKana
                 )
-                val expanded = expandUniqueTranslations(linesToTranslate, uniqueTexts, uniqueTranslated)
+                val expanded = expandUniqueTranslations(linesForApi, uniqueTexts, uniqueTranslated)
                 val updatedLyrics = applyTranslationsToLyrics(
-                    lyrics = lyrics,
+                    lyrics = baseLyrics,
                     translated = expanded,
                     entireLyricsHasKana = entireLyricsHasKana,
                     targetLanguageCode = normalizedLang
@@ -215,9 +240,9 @@ class LyricsTranslatorService @Inject constructor(
                         targetLanguageCode = normalizedLang,
                         entireLyricsHasKana = entireLyricsHasKana
                     )
-                    val expanded = expandUniqueTranslations(linesToTranslate, uniqueTexts, uniqueFallback)
+                    val expanded = expandUniqueTranslations(linesForApi, uniqueTexts, uniqueFallback)
                     val updatedLyrics = applyTranslationsToLyrics(
-                        lyrics = lyrics,
+                        lyrics = baseLyrics,
                         translated = expanded,
                         entireLyricsHasKana = entireLyricsHasKana,
                         targetLanguageCode = normalizedLang
@@ -245,9 +270,9 @@ class LyricsTranslatorService @Inject constructor(
                 targetLanguageCode = normalizedLang,
                 entireLyricsHasKana = entireLyricsHasKana
             )
-            val expanded = expandUniqueTranslations(linesToTranslate, uniqueTexts, uniqueFallback)
+            val expanded = expandUniqueTranslations(linesForApi, uniqueTexts, uniqueFallback)
             val updatedLyrics = applyTranslationsToLyrics(
-                lyrics = lyrics,
+                lyrics = baseLyrics,
                 translated = expanded,
                 entireLyricsHasKana = entireLyricsHasKana,
                 targetLanguageCode = normalizedLang
@@ -347,11 +372,17 @@ class LyricsTranslatorService @Inject constructor(
         // or secondary-language lines copied verbatim by using the multilingual fallback.
         val linesNeedingRepair = uniqueLines.filter { (idx, originalText) ->
             if (!hasTranslatableWords(originalText)) return@filter false
+            if (isSegmentAlreadyInTargetLanguage(originalText, targetLanguageCode, entireLyricsHasKana)) {
+                return@filter false
+            }
             val entry = results[idx]
             val candidate = entry?.translation?.trim().orEmpty()
-            candidate.isEmpty() ||
+            if (candidate.isEmpty()) {
+                true
+            } else {
                 containsUntranslatedForeignScript(candidate, targetLanguageCode) ||
-                isEffectivelyUnchanged(originalText, candidate)
+                    isEffectivelyUnchanged(originalText, candidate)
+            }
         }
 
         if (linesNeedingRepair.isNotEmpty()) {
@@ -572,6 +603,7 @@ class LyricsTranslatorService @Inject constructor(
         if (!hasTranslatableWords(clean)) return clean
 
         val targetBase = normalizeBaseLanguage(targetLanguageCode)
+        if (isSegmentAlreadyInTargetLanguage(clean, targetLanguageCode)) return null
 
         if (classifyScriptBucket(clean) == ScriptBucket.MIXED) {
             val segments = splitIntoScriptSegments(clean)
@@ -589,10 +621,16 @@ class LyricsTranslatorService @Inject constructor(
                     }
                     val leadingSpace = segment.text.takeWhile { it.isWhitespace() }
                     val trailingSpace = segment.text.takeLastWhile { it.isWhitespace() }
-                    val translatedSeg = if (segment.bucket == ScriptBucket.LATIN) {
-                        translateLatinClauseOrLine(trimmedSeg, targetLanguageCode, segmentCache)
-                    } else {
-                        translateSegmentCached(trimmedSeg, targetLanguageCode, segmentCache).text
+                    val translatedSeg = when {
+                        segment.bucket == ScriptBucket.LATIN -> {
+                            if (isSegmentAlreadyInTargetLanguage(trimmedSeg, targetLanguageCode)) {
+                                trimmedSeg
+                            } else {
+                                translateLatinClauseOrLine(trimmedSeg, targetLanguageCode, segmentCache)
+                            }
+                        }
+                        isScriptAlreadyInTargetLanguage(trimmedSeg, segment.bucket, targetLanguageCode) -> trimmedSeg
+                        else -> translateSegmentCached(trimmedSeg, targetLanguageCode, segmentCache).text
                     }
                     if (leadingSpace.isNotEmpty()) {
                         rebuilt.append(leadingSpace)
@@ -638,6 +676,9 @@ class LyricsTranslatorService @Inject constructor(
         segmentCache: MutableMap<String, FreeTranslateResult>
     ): String {
         val targetBase = normalizeBaseLanguage(targetLanguageCode)
+        if (isSegmentAlreadyInTargetLanguage(text, targetLanguageCode)) {
+            return text
+        }
         val direct = translateSegmentCached(text, targetLanguageCode, segmentCache)
         if (!isEffectivelyUnchanged(text, direct.text)) {
             return direct.text.trim()
@@ -658,13 +699,17 @@ class LyricsTranslatorService @Inject constructor(
                     continue
                 }
                 val trimmed = part.text.trim()
-                val res = translateSegmentCached(trimmed, targetLanguageCode, segmentCache)
-                val partLang = res.detectedSourceLang?.let(::normalizeBaseLanguage)
-                val accepted = if (partLang != null && partLang != targetBase && !isEffectivelyUnchanged(trimmed, res.text)) {
-                    anyChanged = true
-                    res.text.trim()
-                } else {
+                val accepted = if (isSegmentAlreadyInTargetLanguage(trimmed, targetLanguageCode)) {
                     trimmed
+                } else {
+                    val res = translateSegmentCached(trimmed, targetLanguageCode, segmentCache)
+                    val partLang = res.detectedSourceLang?.let(::normalizeBaseLanguage)
+                    if (partLang != null && partLang != targetBase && !isEffectivelyUnchanged(trimmed, res.text)) {
+                        anyChanged = true
+                        res.text.trim()
+                    } else {
+                        trimmed
+                    }
                 }
                 val leading = part.text.takeWhile { it.isWhitespace() }
                 val trailing = part.text.takeLastWhile { it.isWhitespace() }
@@ -679,15 +724,20 @@ class LyricsTranslatorService @Inject constructor(
         val halves = splitAtMiddleWordBoundary(text)
         if (halves != null) {
             val (left, right) = halves
-            val leftRes = translateSegmentCached(left, targetLanguageCode, segmentCache)
-            val rightRes = translateSegmentCached(right, targetLanguageCode, segmentCache)
-            val leftLang = leftRes.detectedSourceLang?.let(::normalizeBaseLanguage)
-            val rightLang = rightRes.detectedSourceLang?.let(::normalizeBaseLanguage)
-            val leftChanged = leftLang != null && leftLang != targetBase && !isEffectivelyUnchanged(left, leftRes.text)
-            val rightChanged = rightLang != null && rightLang != targetBase && !isEffectivelyUnchanged(right, rightRes.text)
+            val leftAlreadyTarget = isSegmentAlreadyInTargetLanguage(left, targetLanguageCode)
+            val rightAlreadyTarget = isSegmentAlreadyInTargetLanguage(right, targetLanguageCode)
+            if (leftAlreadyTarget && rightAlreadyTarget) {
+                return text
+            }
+            val leftRes = if (leftAlreadyTarget) null else translateSegmentCached(left, targetLanguageCode, segmentCache)
+            val rightRes = if (rightAlreadyTarget) null else translateSegmentCached(right, targetLanguageCode, segmentCache)
+            val leftLang = leftRes?.detectedSourceLang?.let(::normalizeBaseLanguage)
+            val rightLang = rightRes?.detectedSourceLang?.let(::normalizeBaseLanguage)
+            val leftChanged = leftRes != null && leftLang != null && leftLang != targetBase && !isEffectivelyUnchanged(left, leftRes.text)
+            val rightChanged = rightRes != null && rightLang != null && rightLang != targetBase && !isEffectivelyUnchanged(right, rightRes.text)
             if (leftChanged || rightChanged) {
-                val resolvedLeft = if (leftChanged) leftRes.text.trim() else left
-                val resolvedRight = if (rightChanged) rightRes.text.trim() else right
+                val resolvedLeft = if (leftChanged) leftRes!!.text.trim() else left
+                val resolvedRight = if (rightChanged) rightRes!!.text.trim() else right
                 return "$resolvedLeft $resolvedRight".trim()
             }
         }
@@ -850,6 +900,12 @@ class LyricsTranslatorService @Inject constructor(
         val lines = extractTranslatableLines(lyrics)
         if (lines.isEmpty()) return@withContext null
         val normalizedLang = targetLanguageCode.trim().ifBlank { "es" }
+        val entireLyricsHasKana = lines.any { (_, text) ->
+            MultiLangRomanizer.isJapanese(text, entireLyricsHasKana = false)
+        }
+        if (filterLinesNeedingTranslation(lines, normalizedLang, entireLyricsHasKana).linesToTranslate.isEmpty()) {
+            return@withContext null
+        }
         val trimmedKey = geminiApiKey.trim()
         val resolvedModel = sanitizeModelId(geminiModel)
         val hash = contentHash(lyrics)
@@ -1030,7 +1086,7 @@ class LyricsTranslatorService @Inject constructor(
                 appendLine("CRITICAL MULTILINGUAL RULE: Songs frequently mix TWO OR MORE languages across different lines OR within the same line (for example, English mixed with Spanish, Japanese, Korean, French, etc.). You MUST translate EVERY non-$languageName word, phrase, and line into $languageName — NEVER leave secondary-language lines or inline English/foreign phrases untranslated.")
                 appendLine("For each object in the input JSON array:")
                 appendLine("1. Preserve the exact \"index\" integer.")
-                appendLine("2. Set \"translation\" to a natural, expressive translation of \"text\" into $languageName, translating ALL languages present in the line.")
+                appendLine("2. Set \"translation\" to a natural, expressive translation of \"text\" into $languageName, translating ALL languages present in the line. If \"text\" is already completely in $languageName with no foreign words, set \"translation\" to \"\" so it is not duplicated.")
                 appendLine("3. Set \"romanization\" to an intuitive phonetic pronunciation written so a $languageName speaker knows how \"text\" sounds when sung (adapted to $languageName phonetics — e.g. for target Spanish: Russian \"Привет\" -> \"priviet\", Japanese \"東京\" -> \"tōkyō\", English \"I love you\" -> \"ai lov yu\"). Only set \"romanization\" to \"\" if the entire \"text\" is already written in $languageName.")
                 appendLine()
                 appendLine("Input lines:")
@@ -1463,7 +1519,13 @@ class LyricsTranslatorService @Inject constructor(
             if (!synced.isNullOrEmpty()) {
                 val updatedSynced = synced.mapIndexed { index, line ->
                     val entry = translated[index]
+                    val alreadyTargetScript = isSegmentAlreadyInTargetLanguage(
+                        line.line,
+                        targetLanguageCode,
+                        entireLyricsHasKana
+                    )
                     val fallbackRomanization = if (
+                        !alreadyTargetScript &&
                         entry?.romanization.isNullOrBlank() &&
                         line.romanization.isNullOrBlank() &&
                         MultiLangRomanizer.isScriptThatNeedsRomanization(line.line)
@@ -1471,9 +1533,14 @@ class LyricsTranslatorService @Inject constructor(
                         romanizeMixedAware(line.line, entireLyricsHasKana, targetLanguageCode)
                     } else null
 
+                    val resolvedTranslation = normalizeReturnedTranslation(
+                        originalLine = line.line,
+                        candidate = entry?.translation ?: line.translation
+                    )
+
                     line.copy(
                         romanization = entry?.romanization ?: line.romanization ?: fallbackRomanization,
-                        translation = entry?.translation ?: line.translation
+                        translation = resolvedTranslation
                     )
                 }
                 return backfillPlainFromSynced(lyrics.copy(synced = updatedSynced))
@@ -1483,15 +1550,25 @@ class LyricsTranslatorService @Inject constructor(
             if (!plain.isNullOrEmpty()) {
                 val translationsList = plain.mapIndexed { index, raw ->
                     val primary = raw.lineSequence().firstOrNull()?.trim().orEmpty()
-                    if (primary.isEmpty()) null else translated[index]?.translation
+                    if (primary.isEmpty()) null else {
+                        normalizeReturnedTranslation(primary, translated[index]?.translation)
+                    }
                 }
                 val romanizationsList = plain.mapIndexed { index, raw ->
                     val primary = raw.lineSequence().firstOrNull()?.trim().orEmpty()
+                    val alreadyTargetScript = primary.isNotEmpty() && isSegmentAlreadyInTargetLanguage(
+                        primary,
+                        targetLanguageCode,
+                        entireLyricsHasKana
+                    )
                     if (primary.isEmpty()) {
                         null
                     } else {
-                        translated[index]?.romanization
-                            ?: romanizeMixedAware(primary, entireLyricsHasKana, targetLanguageCode)
+                        translated[index]?.romanization ?: if (!alreadyTargetScript) {
+                            romanizeMixedAware(primary, entireLyricsHasKana, targetLanguageCode)
+                        } else {
+                            null
+                        }
                     }
                 }
                 return lyrics.copy(
@@ -1501,6 +1578,11 @@ class LyricsTranslatorService @Inject constructor(
             }
 
             return lyrics
+        }
+
+        private fun normalizeReturnedTranslation(originalLine: String, candidate: String?): String? {
+            val trimmed = candidate?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            return if (isEffectivelyUnchanged(originalLine, trimmed)) null else trimmed
         }
 
         internal fun backfillPlainFromSynced(lyrics: Lyrics): Lyrics {
@@ -1589,5 +1671,431 @@ class LyricsTranslatorService @Inject constructor(
             "la", "la la", "la la la", "na", "na na", "na na na", "da", "da da",
             "woah", "whoa", "yeah", "yea", "ay", "ayy", "ey", "hey", "ha", "haha"
         )
+
+        private val WORD_TOKEN_REGEX = Regex("""[\p{L}']+""")
+        private val FRENCH_APOSTROPHE_REGEX = Regex("""\b(?:j|qu|n)'\p{L}{2,}""")
+        private val ITALIAN_APOSTROPHE_REGEX = Regex("""\b(?:c'è|c'era|c'erano|dell'\p{L}+|nell'\p{L}+|all'\p{L}+|sull'\p{L}+|dall'\p{L}+|un'\p{L}+)""")
+        private val NON_RUSSIAN_CYRILLIC_CHARS = setOf('і', 'ї', 'є', 'ґ', 'ў', 'ђ', 'ћ', 'џ', 'љ', 'њ', 'ј', 'І', 'Ї', 'Є', 'Ґ', 'Ў', 'Ђ', 'Ћ', 'Џ', 'Љ', 'Њ', 'Ј')
+
+        internal val LATIN_EXCLUSIVE_TOKENS: Map<String, Set<String>> = mapOf(
+            "es" to setOf(
+                "el", "él", "los", "las", "ellos", "ellas", "nosotros", "nosotras", "ustedes",
+                "vosotros", "tú", "mí", "conmigo", "hacia", "hasta", "desde", "según", "pero",
+                "sino", "aunque", "mientras", "cuando", "cuándo", "donde", "dónde", "quien",
+                "quién", "quienes", "cómo", "cuál", "cuáles", "cuánto", "cuánta", "cuántos",
+                "cuántas", "qué", "además", "entonces", "luego", "ahora", "después", "todavía",
+                "siempre", "jamás", "también", "tampoco", "sólo", "solamente", "muy", "mucho",
+                "mucha", "muchos", "muchas", "pocos", "pocas", "nadie",
+                "alguien", "ningún", "ninguno", "ninguna", "algún", "alguno", "alguna", "otro",
+                "otra", "otros", "otras", "mismo", "misma", "aquí", "ahí", "allí", "allá",
+                "acá", "cerca", "lejos", "hoy", "ayer", "mañana", "noche", "noches", "día",
+                "días", "tarde", "vez", "veces", "más", "peor", "bueno", "buena", "así", "sí",
+                "estos", "estas", "esos", "esas", "eso", "esto", "aquel", "aquella", "aquellos",
+                "aquellas", "mío", "mía", "tuyo", "tuya", "suyo", "suya", "nuestro", "nuestra",
+                "vuestro", "vuestra", "delante", "detrás", "encima", "debajo", "fuera", "eres",
+                "fueron", "fuimos", "fue", "estoy", "están", "tengo", "tienes", "tiene",
+                "tenemos", "tienen", "tenía", "tuve", "tuvo", "quiero", "quieres", "quiere",
+                "quieren", "quise", "quiso", "puedo", "puedes", "puede", "pueden", "pude",
+                "pudo", "sabes", "saben", "sé", "siento", "sientes", "sienten", "dices",
+                "decimos", "dicen", "dime", "dame", "dile", "hazme", "mira", "mírame", "veo",
+                "ves", "vienen", "voy", "iba", "ibas", "hago", "haces", "hace", "hacemos",
+                "hacen", "hice", "hizo", "extraño", "pienso", "piensas", "piensa", "sueño",
+                "sueños", "lloro", "lloras", "llora", "baila", "bailando", "bailar", "soñando",
+                "llorando", "caminando", "sintiendo", "viviendo", "muriendo", "cayendo",
+                "volando", "corazón", "corazones", "cielos", "tierra", "fuego", "viento",
+                "lluvia", "estrella", "estrellas", "ojos", "labios", "manos", "piel", "sangre",
+                "cuerpo", "beso", "besos", "abrazo", "abrazos", "dolor", "miedo", "ganas",
+                "suerte", "tiempo", "verdad", "silencio", "ruido", "canción", "historia",
+                "camino", "puerta", "ventana", "calle", "ciudad", "mujer", "mujeres", "hombre",
+                "hombres", "niña", "niño", "chica", "chico", "amiga", "amigas", "hermano",
+                "hermana", "bebé", "loco", "loca", "bonita", "bonito", "hermosa", "hermoso",
+                "nuevo", "nueva", "viejo", "vieja", "pequeño", "pequeña", "negro", "negra",
+                "blanco", "blanca", "rojo", "roja", "dios", "oye", "ven"
+            ),
+            "en" to setOf(
+                "i'm", "you're", "we're", "they're", "he's", "she's", "it's", "that's",
+                "there's", "here's", "what's", "who's", "where's", "how's", "i've", "you've",
+                "we've", "they've", "i'll", "you'll", "we'll", "they'll", "he'll", "she'll",
+                "it'll", "i'd", "you'd", "we'd", "they'd", "he'd", "she'd", "don't", "doesn't",
+                "didn't", "won't", "wouldn't", "can't", "couldn't", "shouldn't", "isn't",
+                "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "ain't", "let's",
+                "gonna", "wanna", "gotta", "lemme", "gimme", "y'all", "the", "and", "you",
+                "your", "yours", "yourself", "my", "myself", "our", "ours", "their", "theirs",
+                "his", "hers", "herself", "its", "they", "them", "she", "him", "himself",
+                "this", "that", "these", "those", "what", "which", "who", "whom", "whose",
+                "where", "when", "why", "how", "with", "without", "from", "into", "onto",
+                "upon", "about", "above", "below", "under", "over", "through", "between",
+                "among", "before", "after", "during", "until", "while", "because", "since",
+                "though", "although", "unless", "whether", "if", "but", "yet", "just", "only",
+                "still", "already", "never", "always", "ever", "often", "sometimes", "maybe",
+                "perhaps", "really", "truly", "very", "much", "more", "most", "some", "any",
+                "every", "each", "both", "nothing", "everything", "something", "anything",
+                "nobody", "everybody", "somebody", "anybody", "someone", "everyone", "anyone",
+                "now", "then", "here", "there", "away", "back", "down", "out", "off", "again",
+                "too", "even", "almost", "enough", "right", "left", "are", "were", "been",
+                "being", "have", "has", "had", "having", "does", "did", "doing", "done",
+                "would", "could", "should", "shall", "might", "must", "can", "cannot", "need",
+                "want", "know", "knew", "known", "think", "thought", "feel", "felt", "love",
+                "hate", "miss", "like", "look", "looking", "see", "saw", "seen", "hear",
+                "heard", "say", "said", "tell", "told", "ask", "asked", "make", "made", "take",
+                "took", "taken", "give", "gave", "given", "keep", "kept", "leave", "hold",
+                "held", "fall", "fell", "break", "broke", "broken", "stand", "stay", "wait",
+                "waiting", "walk", "run", "running", "cry", "crying", "smile", "laugh",
+                "dream", "dreaming", "sleep", "wake", "live", "living", "dying", "remember",
+                "forget", "believe", "trust", "try", "trying", "lose", "lost", "find",
+                "found", "heart", "soul", "mind", "eyes", "lips", "hands", "face", "head",
+                "body", "blood", "tears", "pain", "fear", "hope", "life", "world", "time",
+                "night", "tonight", "today", "tomorrow", "yesterday", "morning", "forever",
+                "alone", "together", "girl", "boy", "woman", "friend", "friends", "home",
+                "house", "road", "street", "sky", "rain", "fire", "water", "light", "dark",
+                "shadow", "song", "music", "words", "voice", "kiss", "touch", "good", "bad",
+                "better", "best", "worst", "true", "wrong", "cold", "sweet", "high", "deep",
+                "little", "small", "new", "old", "young", "first", "last", "please", "sorry",
+                "thanks", "thank", "hello", "goodbye", "bye", "is", "it", "we", "he", "for",
+                "of", "yes", "sunshine"
+            ),
+            "pt" to setOf(
+                "eu", "você", "vocês", "nós", "eles", "elas", "não", "meu", "minha", "meus",
+                "minhas", "teu", "teus", "tuas", "seu", "seus", "nosso", "nossa", "nossos",
+                "nossas", "isso", "isto", "aquilo", "esse", "essa", "esses", "essas", "aquele",
+                "aquela", "aqueles", "aquelas", "aí", "ali", "lá", "cá", "então", "agora",
+                "depois", "hoje", "ontem", "amanhã", "noite", "manhã", "ninguém", "alguém",
+                "tudo", "muito", "muita", "muitos", "muitas", "pouco", "pouca", "poucos",
+                "poucas", "também", "ainda", "já", "só", "embora", "enquanto", "onde", "quem",
+                "comigo", "com", "sem", "pra", "pros", "pras", "estou", "estão", "sou", "és",
+                "são", "foi", "foram", "tenho", "tens", "tem", "temos", "têm", "tinha", "tive",
+                "teve", "quero", "quer", "querem", "pode", "podem", "sabem", "sinto", "sentem",
+                "diz", "dizem", "vejo", "vê", "vem", "vêm", "vou", "vão", "faço", "faz",
+                "fazem", "saudade", "saudades", "coração", "corações", "beijo", "beijos",
+                "abraço", "olhos", "mãos", "lábios", "medo", "sonho", "sonhos", "chuva", "céu",
+                "céus", "chão", "estrela", "estrelas", "canção", "mulher", "homem", "menina",
+                "menino", "garota", "garoto", "paixão", "solidão", "ilusão", "razão",
+                "verdade", "felicidade", "demais", "assim", "mesmo", "mesma", "outro", "outra",
+                "outros", "outras", "jeito", "coisa", "coisas", "irmão", "irmã", "deus", "olhar"
+            ),
+            "fr" to setOf(
+                "je", "nous", "vous", "ils", "elles", "moi", "toi", "eux", "mon", "mes", "tes",
+                "ses", "notre", "votre", "leurs", "ce", "cet", "cette", "ces", "celui", "celle",
+                "ceux", "celles", "ceci", "cela", "ça", "qui", "quoi", "quel", "quelle", "quels",
+                "quelles", "où", "quand", "comment", "pourquoi", "combien", "avec", "dans",
+                "vers", "chez", "contre", "depuis", "pendant", "avant", "après", "toujours",
+                "souvent", "parfois", "encore", "déjà", "aussi", "très", "trop", "peu",
+                "beaucoup", "tout", "tous", "toute", "toutes", "rien", "personne", "quelque",
+                "quelques", "aucun", "aucune", "autre", "autres", "même", "mêmes", "maintenant",
+                "aujourd'hui", "hier", "demain", "nuit", "jour", "jours", "soir", "matin",
+                "fois", "suis", "sommes", "êtes", "sont", "étais", "était", "étaient", "avons",
+                "avez", "ont", "avais", "avait", "avaient", "veux", "veut", "voulons",
+                "voulez", "veulent", "peux", "peut", "pouvons", "pouvez", "peuvent", "sais",
+                "sait", "savons", "savez", "savent", "vais", "allons", "allez", "vont", "fais",
+                "fait", "faisons", "faites", "font", "dit", "disons", "dite", "disent", "vois",
+                "voit", "voyons", "voyez", "voient", "viens", "vient", "venons", "venez",
+                "viennent", "aime", "aimes", "aimons", "aimez", "aiment", "amour", "cœur",
+                "coeur", "yeux", "lèvres", "mains", "larmes", "douleur", "peine", "peur",
+                "rêve", "rêves", "vie", "monde", "ciel", "soleil", "lune", "étoile", "étoiles",
+                "pluie", "chanson", "musique", "mots", "voix", "baiser", "baisers", "femme",
+                "homme", "fille", "garçon", "amis", "amie", "beau", "beaux",
+                "belles", "bonheur", "malheur", "tristesse", "lumière", "ombre", "seul",
+                "seule", "vrai", "faux", "fou", "folle", "doux", "douce", "oui", "merci",
+                "bonjour", "bonsoir", "adieu", "parce", "et"
+            ),
+            "de" to setOf(
+                "ich", "er", "wir", "ihr", "sie", "mich", "dich", "sich", "uns", "euch", "ihm",
+                "ihn", "ihnen", "mein", "meine", "meinen", "meiner", "meines", "dein", "deine",
+                "deinen", "deiner", "deines", "sein", "seine", "seinen", "unser", "unsere",
+                "euer", "eure", "der", "das", "dem", "ein", "eine", "einen", "einem", "einer",
+                "eines", "kein", "keine", "keinen", "keinem", "keiner", "und", "oder", "aber",
+                "denn", "weil", "wenn", "wann", "warum", "wieso", "wohin", "woher", "wie",
+                "wer", "wen", "wem", "wessen", "nicht", "nichts", "nie", "niemals", "immer",
+                "schon", "noch", "auch", "nur", "sehr", "viel", "viele", "alles", "alle",
+                "etwas", "jemand", "niemand", "jetzt", "heute", "gestern", "morgen", "nacht",
+                "nächte", "tage", "zeit", "hier", "dort", "zurück", "wieder", "zusammen",
+                "allein", "mit", "ohne", "für", "gegen", "durch", "über", "unter", "auf", "aus",
+                "bei", "nach", "von", "vor", "zu", "zum", "zur", "bis", "seit", "zwischen",
+                "bist", "ist", "sind", "seid", "waren", "habe", "hast", "haben", "habt",
+                "hatte", "hatten", "werde", "wirst", "wird", "werden", "werdet", "wurde",
+                "wurden", "kann", "kannst", "können", "könnt", "muss", "musst", "müssen",
+                "willst", "wollen", "wollt", "soll", "sollst", "sollen", "mögen", "möchte",
+                "weißt", "weiß", "wissen", "fühle", "fühlst", "fühlt", "liebe", "liebst",
+                "liebt", "glaube", "glaubst", "denke", "denkst", "sehe", "siehst", "sieht",
+                "höre", "hörst", "sage", "sagst", "sagt", "gehe", "gehst", "geht", "komme",
+                "kommst", "kommt", "bleibe", "bleibst", "bleibt", "herz", "herzen", "seele",
+                "augen", "lippen", "hände", "tränen", "schmerz", "angst", "hoffnung", "leben",
+                "welt", "himmel", "erde", "sonne", "mond", "sterne", "regen", "feuer",
+                "wasser", "licht", "schatten", "dunkel", "musik", "lied", "lieder", "worte",
+                "stimme", "kuss", "küsse", "frau", "mädchen", "junge", "freund", "freunde",
+                "schön", "schöne", "wahr", "falsch", "kalt", "tief", "hoch", "neu", "groß",
+                "klein", "glück", "glücklich", "traurig", "einsam", "danke", "bitte", "nein",
+                "gute", "guten"
+            ),
+            "it" to setOf(
+                "io", "lei", "noi", "voi", "loro", "mio", "mia", "miei", "mie", "tuo", "tuoi",
+                "tue", "suo", "suoi", "sue", "nostro", "nostra", "nostri", "nostre", "vostro",
+                "vostra", "vostri", "vostre", "gli", "che", "chi", "cui", "perché",
+                "però", "quindi", "allora", "così", "qui", "qua", "lì", "adesso", "oggi",
+                "ieri", "domani", "ancora", "già", "molto", "molti", "molte", "pochi",
+                "poche", "troppo", "troppi", "troppe", "tutto", "tutti", "tutta", "tutte",
+                "niente", "nulla", "nessuno", "nessuna", "qualcuno", "qualcosa", "ogni",
+                "altro", "altra", "altri", "altre", "stesso", "stessa", "senza", "verso",
+                "contro", "sopra", "sotto", "dentro", "fuori", "prima", "dopo", "mentre",
+                "finchè", "finché", "anche", "neanche", "nemmeno", "soltanto",
+                "insieme", "sono", "siamo", "erano", "stato", "stata", "abbiamo", "avete",
+                "hanno", "avevo", "aveva", "voglio", "vuoi", "vuole", "vogliamo", "vogliono",
+                "puoi", "può", "possiamo", "possono", "sai", "sappiamo", "sanno", "sento",
+                "senti", "sentiamo", "sentono", "dici", "diciamo", "dicono", "vedi", "vede",
+                "vediamo", "vedono", "vengo", "vieni", "veniamo", "vengono", "vado",
+                "andiamo", "vanno", "faccio", "facciamo", "fanno", "amiamo", "amano",
+                "amore", "cuore", "anima", "occhi", "labbra", "mani", "lacrime", "dolore",
+                "paura", "sogno", "sogni", "vita", "mondo", "cieli", "pioggia", "fuoco",
+                "acqua", "luce", "ombra", "canzone", "parole", "voce", "bacio", "baci",
+                "notte", "notti", "giorno", "giorni", "mattina", "sera", "volta", "volte",
+                "donna", "uomo", "ragazza", "ragazzo", "amico", "amici", "amica", "bello",
+                "bella", "belli", "vero", "vera", "felice",
+                "nuovo", "nuova", "vecchio", "vecchia", "grazie", "prego", "scusa",
+                "buongiorno", "buonasera", "addio", "arrivederci", "forse", "davvero", "più"
+            )
+        )
+
+        private fun scoreLatinLanguages(text: String): Map<String, Int> {
+            val lower = text.lowercase(Locale.ROOT).replace('’', '\'')
+            val scores = HashMap<String, Int>(6)
+
+            fun addScore(lang: String, delta: Int) {
+                scores[lang] = (scores[lang] ?: 0) + delta
+            }
+
+            if (lower.any { it == 'ñ' || it == '¿' || it == '¡' }) addScore("es", 3)
+            if (lower.any { it == 'ã' || it == 'õ' }) addScore("pt", 4)
+            if (lower.any { it == 'ß' }) addScore("de", 4)
+            if (lower.any { it == 'ä' || it == 'ö' } ||
+                lower.indices.any { i -> lower[i] == 'ü' && lower.getOrNull(i - 1) != 'g' }
+            ) {
+                addScore("de", 2)
+            }
+            if (lower.any { it == 'œ' || it == 'æ' || it == 'ù' || it == 'û' || it == 'î' }) {
+                addScore("fr", 3)
+            }
+            if (lower.any { it == 'ò' || it == 'ì' }) addScore("it", 3)
+            if (FRENCH_APOSTROPHE_REGEX.containsMatchIn(lower)) addScore("fr", 3)
+            if (ITALIAN_APOSTROPHE_REGEX.containsMatchIn(lower)) addScore("it", 3)
+
+            for (match in WORD_TOKEN_REGEX.findAll(lower)) {
+                val token = match.value.trim('\'')
+                val rawToken = match.value
+                var matched = false
+                for ((lang, words) in LATIN_EXCLUSIVE_TOKENS) {
+                    if (rawToken in words || (token.isNotEmpty() && token in words)) {
+                        addScore(lang, 1)
+                        matched = true
+                        break
+                    }
+                }
+                if (!matched && token.length >= 5) {
+                    when {
+                        token.endsWith("ción") || token.endsWith("ciones") ||
+                            token.endsWith("sión") || token.endsWith("siones") ||
+                            token.endsWith("miento") || token.endsWith("mientos") ||
+                            token.endsWith("iendo") || token.endsWith("aron") ||
+                            token.endsWith("ieron") -> addScore("es", 2)
+                        token.endsWith("ção") || token.endsWith("ções") ||
+                            token.endsWith("ões") || token.endsWith("ãos") ||
+                            token.endsWith("ães") || token.endsWith("inho") ||
+                            token.endsWith("inha") -> addScore("pt", 2)
+                        token.endsWith("eaux") || token.endsWith("euse") ||
+                            token.endsWith("euses") -> addScore("fr", 2)
+                        token.endsWith("heit") || token.endsWith("keit") ||
+                            token.endsWith("schaft") -> addScore("de", 2)
+                        token.endsWith("zione") || token.endsWith("zioni") ||
+                            token.endsWith("aggio") || token.endsWith("ezza") ||
+                            token.endsWith("issimo") || token.endsWith("issima") ||
+                            token.endsWith("iamo") -> addScore("it", 2)
+                    }
+                }
+            }
+
+            // Tie-breaker for accented Spanish words when no competing Romance signals exist
+            if ((scores["es"] ?: 0) >= 1 &&
+                (scores["pt"] ?: 0) == 0 &&
+                (scores["fr"] ?: 0) == 0 &&
+                (scores["it"] ?: 0) == 0 &&
+                lower.any { it in "áéíóúÁÉÍÓÚ" }
+            ) {
+                addScore("es", 1)
+            }
+
+            return scores
+        }
+
+        private fun hasExclusiveTargetDiacritic(text: String, targetBase: String): Boolean {
+            val lower = text.lowercase(Locale.ROOT)
+            return when (targetBase) {
+                "es" -> lower.any { it == 'ñ' || it == '¿' || it == '¡' }
+                "pt" -> lower.any { it == 'ã' || it == 'õ' }
+                "de" -> lower.any { it == 'ß' || it == 'ä' || it == 'ö' } ||
+                    lower.indices.any { i -> lower[i] == 'ü' && lower.getOrNull(i - 1) != 'g' }
+                "fr" -> lower.any { it == 'œ' || it == 'æ' || it == 'ù' || it == 'û' || it == 'î' }
+                "it" -> lower.any { it == 'ò' || it == 'ì' }
+                else -> false
+            }
+        }
+
+        private fun isScriptAlreadyInTargetLanguage(
+            text: String,
+            bucket: ScriptBucket,
+            targetLanguageCode: String,
+            entireLyricsHasKana: Boolean = false
+        ): Boolean {
+            val targetBase = normalizeBaseLanguage(targetLanguageCode)
+            return when (targetBase) {
+                "ja" -> bucket == ScriptBucket.JAPANESE ||
+                    (entireLyricsHasKana && bucket == ScriptBucket.CHINESE)
+                "ko" -> bucket == ScriptBucket.KOREAN
+                "zh" -> bucket == ScriptBucket.CHINESE
+                "ru" -> bucket == ScriptBucket.CYRILLIC && text.none { it in NON_RUSSIAN_CYRILLIC_CHARS }
+                "ar" -> bucket == ScriptBucket.ARABIC
+                "hi" -> bucket == ScriptBucket.DEVANAGARI
+                "th" -> bucket == ScriptBucket.THAI
+                "el" -> bucket == ScriptBucket.GREEK
+                else -> false
+            }
+        }
+
+        internal fun isSegmentAlreadyInTargetLanguage(
+            text: String,
+            targetLanguageCode: String,
+            entireLyricsHasKana: Boolean = false
+        ): Boolean {
+            val trimmed = text.trim()
+            if (trimmed.isEmpty()) return true
+            if (!hasTranslatableWords(trimmed)) return true
+            val bucket = classifyScriptBucket(trimmed)
+            if (bucket == ScriptBucket.MIXED) return false
+            val targetBase = normalizeBaseLanguage(targetLanguageCode)
+            if (bucket != ScriptBucket.LATIN) {
+                return isScriptAlreadyInTargetLanguage(trimmed, bucket, targetBase, entireLyricsHasKana)
+            }
+            if (targetBase !in LATIN_EXCLUSIVE_TOKENS) return false
+            val scores = scoreLatinLanguages(trimmed)
+            val targetScore = scores[targetBase] ?: 0
+            val foreignScore = scores.entries.sumOf { (lang, score) -> if (lang != targetBase) score else 0 }
+            if (foreignScore > 0) return false
+            val wordCount = WORD_TOKEN_REGEX.findAll(trimmed).count()
+            return targetScore >= 2 ||
+                (targetScore >= 1 && (wordCount <= 5 || hasExclusiveTargetDiacritic(trimmed, targetBase)))
+        }
+
+        internal fun isLikelySameLanguageLine(
+            text: String,
+            targetLanguageCode: String,
+            entireLyricsHasKana: Boolean = false
+        ): Boolean {
+            if (isSegmentAlreadyInTargetLanguage(text, targetLanguageCode, entireLyricsHasKana)) {
+                return true
+            }
+            return false
+        }
+
+        internal fun filterLinesNeedingTranslation(
+            lines: List<Pair<Int, String>>,
+            targetLanguageCode: String,
+            entireLyricsHasKana: Boolean = false
+        ): LineFilterResult {
+            if (lines.isEmpty()) return LineFilterResult(emptyList(), 0)
+            val targetBase = normalizeBaseLanguage(targetLanguageCode)
+            val isSupportedLatinTarget = targetBase in LATIN_EXCLUSIVE_TOKENS
+
+            var foreignSignalLines = 0
+            var explicitTargetLines = 0
+            var translatableCount = 0
+
+            data class EvaluatedLine(
+                val pair: Pair<Int, String>,
+                val translatable: Boolean,
+                val bucket: ScriptBucket,
+                val targetScore: Int,
+                val foreignScore: Int,
+                val wordCount: Int
+            )
+
+            val evaluated = lines.map { pair ->
+                val text = pair.second
+                val translatable = hasTranslatableWords(text)
+                val bucket = classifyScriptBucket(text)
+                if (!translatable) {
+                    EvaluatedLine(pair, translatable = false, bucket = bucket, targetScore = 0, foreignScore = 0, wordCount = 0)
+                } else {
+                    translatableCount++
+                    if (bucket != ScriptBucket.LATIN) {
+                        val sameScript = bucket != ScriptBucket.MIXED &&
+                            isScriptAlreadyInTargetLanguage(text, bucket, targetBase, entireLyricsHasKana)
+                        if (sameScript) {
+                            explicitTargetLines++
+                        } else {
+                            foreignSignalLines++
+                        }
+                        EvaluatedLine(pair, translatable = true, bucket = bucket, targetScore = if (sameScript) 2 else 0, foreignScore = if (sameScript) 0 else 2, wordCount = 0)
+                    } else if (!isSupportedLatinTarget) {
+                        // Target uses non-Latin script or unlisted Latin language -> Latin line needs translation.
+                        foreignSignalLines++
+                        EvaluatedLine(pair, translatable = true, bucket = bucket, targetScore = 0, foreignScore = 1, wordCount = 0)
+                    } else {
+                        val scores = scoreLatinLanguages(text)
+                        val targetScore = scores[targetBase] ?: 0
+                        val foreignScore = scores.entries.sumOf { (lang, s) -> if (lang != targetBase) s else 0 }
+                        val wordCount = WORD_TOKEN_REGEX.findAll(text).count()
+                        if (foreignScore > 0) {
+                            foreignSignalLines++
+                        } else if (targetScore > 0) {
+                            explicitTargetLines++
+                        }
+                        EvaluatedLine(pair, translatable = true, bucket = bucket, targetScore = targetScore, foreignScore = foreignScore, wordCount = wordCount)
+                    }
+                }
+            }
+
+            // Treat neutral/slang Latin lines (targetScore == 0, foreignScore == 0) as target language
+            // only when the song shows consistent target-language lyrics and zero foreign-language lines.
+            val monolingualTargetSong = isSupportedLatinTarget &&
+                foreignSignalLines == 0 &&
+                explicitTargetLines >= 1 &&
+                (translatableCount <= 2 || explicitTargetLines >= (translatableCount * 0.55f))
+
+            val needed = ArrayList<Pair<Int, String>>(lines.size)
+            var skippedTargetCount = 0
+            for (item in evaluated) {
+                if (!item.translatable) continue
+                val skipLine = when {
+                    item.bucket != ScriptBucket.LATIN ->
+                        item.bucket != ScriptBucket.MIXED &&
+                            isScriptAlreadyInTargetLanguage(item.pair.second, item.bucket, targetBase, entireLyricsHasKana)
+                    !isSupportedLatinTarget -> false
+                    item.foreignScore > 0 -> false
+                    item.targetScore >= 2 -> true
+                    item.targetScore == 1 && (item.wordCount <= 5 || hasExclusiveTargetDiacritic(item.pair.second, targetBase) || monolingualTargetSong) -> true
+                    monolingualTargetSong -> true
+                    else -> false
+                }
+                if (skipLine) {
+                    skippedTargetCount++
+                } else {
+                    needed.add(item.pair)
+                }
+            }
+
+            return LineFilterResult(
+                linesToTranslate = needed,
+                skippedTargetLanguageCount = skippedTargetCount
+            )
+        }
+
+        fun areAllLinesInTargetLanguage(lyrics: Lyrics, targetLanguageCode: String): Boolean {
+            val lines = extractTranslatableLines(lyrics)
+            if (lines.isEmpty()) return false
+            val normalizedLang = targetLanguageCode.trim().ifBlank { "es" }
+            val entireLyricsHasKana = lines.any { (_, text) ->
+                MultiLangRomanizer.isJapanese(text, entireLyricsHasKana = false)
+            }
+            val result = filterLinesNeedingTranslation(lines, normalizedLang, entireLyricsHasKana)
+            return result.linesToTranslate.isEmpty() && result.skippedTargetLanguageCount > 0
+        }
     }
 }

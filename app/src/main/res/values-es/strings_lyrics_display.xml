@@ -56,6 +56,7 @@
     <string name="lyrics_ai_translate_success_free">Letra traducida</string>
     <string name="lyrics_ai_translate_fallback">Falló Gemini (%1$s); se usó el traductor gratuito</string>
     <string name="lyrics_ai_translate_failed">No se pudo traducir la letra en este momento</string>
+    <string name="lyrics_ai_already_in_target_language">La letra ya está en el idioma seleccionado</string>
     <string name="lyrics_more_auto_translate">Traducir letras automáticamente</string>
 
     <!-- Búsqueda y traducción masiva de letras -->
@@ -63,9 +64,9 @@
     <string name="lyrics_batch_translate_subtitle">Traduce y guarda de forma permanente todas las letras (%1$s) para que la app las recuerde</string>
     <string name="lyrics_batch_translate_preparing">Revisando las canciones con letra de tu biblioteca…</string>
     <string name="lyrics_batch_translate_progress">Traduciendo %1$d / %2$d · %3$s</string>
-    <string name="lyrics_batch_translate_stats">Nuevas: %1$d · Guardadas: %2$d · Fallidas: %3$d</string>
+    <string name="lyrics_batch_translate_stats">Nuevas: %1$d · Omitidas/guardadas: %2$d · Fallidas: %3$d</string>
     <string name="lyrics_batch_translate_no_lyrics">No se encontraron canciones con letra para traducir</string>
-    <string name="lyrics_batch_translate_complete">Traducción finalizada: %1$d traducidas, %2$d ya guardadas, %3$d fallidas</string>
+    <string name="lyrics_batch_translate_complete">Traducción finalizada: %1$d traducidas, %2$d ya guardadas o en el mismo idioma, %3$d fallidas</string>
     <string name="lyrics_batch_translate_cancelled">Traducción cancelada (%1$d traducidas)</string>
     <string name="lyrics_batch_fetch_title">Buscar letras faltantes</string>
     <string name="lyrics_batch_fetch_subtitle">Busca y guarda letras sincronizadas para todas las canciones que aún no tienen</string>

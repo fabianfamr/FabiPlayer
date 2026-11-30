@@ -133,7 +133,7 @@ class LyricsStateHolder @Inject constructor(
                 ) { autoTranslate, targetLang -> autoTranslate to targetLang }
                     .distinctUntilChanged()
                     .drop(1)
-                    .collect { (autoTranslate, _) ->
+                    .collect { (autoTranslate, targetLang) ->
                         val current = stablePlayerState.value
                         val currentSong = current.currentSong ?: return@collect
                         val currentLyrics = current.lyrics ?: return@collect
@@ -142,7 +142,12 @@ class LyricsStateHolder @Inject constructor(
                         if (hasValidLyrics(base)) {
                             baseLyricsBySongId[currentSong.id] = base
                             if (autoTranslate) {
-                                launchTranslation(currentSong, base, showFeedback = false, forceRefresh = false)
+                                val resolvedLang = aiPrefs.resolveTargetLanguageCode(targetLang)
+                                if (LyricsTranslatorService.areAllLinesInTargetLanguage(base, resolvedLang)) {
+                                    loadCallback?.onLyricsLoaded(currentSong.id, base)
+                                } else {
+                                    launchTranslation(currentSong, base, showFeedback = false, forceRefresh = false)
+                                }
                             }
                         }
                     }
@@ -204,9 +209,10 @@ class LyricsStateHolder @Inject constructor(
                 val autoTranslate = aiPrefs?.getAutoTranslateLyrics() == true
 
                 var deliveredLyrics = fetchedLyrics
+                var resolvedLang: String? = null
                 if (translator != null && aiPrefs != null) {
                     val storedLang = aiPrefs.getTargetLanguage()
-                    val resolvedLang = aiPrefs.resolveTargetLanguageCode(storedLang)
+                    resolvedLang = aiPrefs.resolveTargetLanguageCode(storedLang)
                     val apiKey = aiPrefs.getGeminiApiKey()
                     val geminiModel = aiPrefs.getGeminiModel()
                     val cached = translator.findCachedTranslation(
@@ -223,7 +229,9 @@ class LyricsStateHolder @Inject constructor(
 
                 loadCallback?.onLyricsLoaded(targetSongId, deliveredLyrics)
 
-                if (deliveredLyrics === fetchedLyrics && autoTranslate) {
+                if (deliveredLyrics === fetchedLyrics && autoTranslate &&
+                    (resolvedLang == null || !LyricsTranslatorService.areAllLinesInTargetLanguage(base, resolvedLang))
+                ) {
                     launchTranslation(song = song, lyrics = base, showFeedback = false, forceRefresh = false)
                 }
             } else {
@@ -264,7 +272,9 @@ class LyricsStateHolder @Inject constructor(
                 loadCallback?.onLyricsLoaded(targetSongId, cached)
             } else {
                 loadCallback?.onLyricsLoaded(targetSongId, persistedLyrics)
-                if (aiPrefs.getAutoTranslateLyrics()) {
+                if (aiPrefs.getAutoTranslateLyrics() &&
+                    !LyricsTranslatorService.areAllLinesInTargetLanguage(base, resolvedLang)
+                ) {
                     launchTranslation(song = song, lyrics = base, showFeedback = false, forceRefresh = false)
                 }
             }
@@ -327,6 +337,8 @@ class LyricsStateHolder @Inject constructor(
                         val ctx = context
                         if (ctx != null) {
                             val message = when {
+                                outcome.skippedSameLanguage ->
+                                    ctx.getString(R.string.lyrics_ai_already_in_target_language)
                                 outcome.fallbackReason != null ->
                                     ctx.getString(R.string.lyrics_ai_translate_fallback, outcome.fallbackReason)
                                 outcome.usedGemini && !outcome.fromCache ->

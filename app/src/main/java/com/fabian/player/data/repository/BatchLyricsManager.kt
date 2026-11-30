@@ -275,8 +275,14 @@ class BatchLyricsManager @Inject constructor(
                             )
                         }.getOrElse { Result.failure(it) }
 
+                        var didNetworkTranslate = false
                         outcome.onSuccess {
-                            translatedCount++
+                            if (it.skippedSameLanguage || it.fromCache) {
+                                alreadyCachedCount++
+                            } else {
+                                translatedCount++
+                                didNetworkTranslate = true
+                            }
                             consecutiveFailures = 0
                             _songLyricsUpdates.tryEmit(song.id to it.lyrics)
                         }.onFailure { error ->
@@ -286,7 +292,7 @@ class BatchLyricsManager @Inject constructor(
                             Timber.tag(TAG).w(error, "Batch translation failed for ${song.title}")
                         }
 
-                        if (index < songsWithBaseLyrics.lastIndex && consecutiveFailures < MAX_CONSECUTIVE_TRANSLATE_FAILURES) {
+                        if (didNetworkTranslate && index < songsWithBaseLyrics.lastIndex && consecutiveFailures < MAX_CONSECUTIVE_TRANSLATE_FAILURES) {
                             delay(TRANSLATE_SPACING_MS)
                         }
                     }

@@ -285,4 +285,147 @@ class LyricsTranslatorServiceTest {
         assertThat(lingva.text).isEqualTo("Hola mundo")
         assertThat(lingva.detectedSourceLang).isEqualTo("en")
     }
+
+    @Test
+    fun `latin exclusive token sets are strictly pairwise disjoint`() {
+        val langs = LyricsTranslatorService.LATIN_EXCLUSIVE_TOKENS.keys.toList()
+        for (i in langs.indices) {
+            for (j in i + 1 until langs.size) {
+                val langA = langs[i]
+                val langB = langs[j]
+                val setA = LyricsTranslatorService.LATIN_EXCLUSIVE_TOKENS.getValue(langA)
+                val setB = LyricsTranslatorService.LATIN_EXCLUSIVE_TOKENS.getValue(langB)
+                val overlap = setA.intersect(setB)
+                assertThat(overlap).isEmpty()
+            }
+        }
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation skips monolingual spanish lyrics when target is spanish`() {
+        val lines = listOf(
+            0 to "Cuando calienta el sol aquí en la playa",
+            1 to "Siento tu cuerpo vibrar cerca de mí",
+            2 to "Safaera",
+            3 to "Ooh",
+            4 to "Siempre contigo en mi corazón"
+        )
+
+        val result = LyricsTranslatorService.filterLinesNeedingTranslation(lines, "es")
+
+        assertThat(result.linesToTranslate).isEmpty()
+        assertThat(result.skippedTargetLanguageCount).isEqualTo(4)
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation skips english lyrics with shared words when target is english`() {
+        val lines = listOf(
+            0 to "Baby don't hurt me, no more",
+            1 to "I know you feel the same tonight",
+            2 to "Hold my hand forever"
+        )
+
+        val result = LyricsTranslatorService.filterLinesNeedingTranslation(lines, "en")
+
+        assertThat(result.linesToTranslate).isEmpty()
+        assertThat(result.skippedTargetLanguageCount).isEqualTo(3)
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation preserves foreign languages when target is spanish`() {
+        val foreignLines = listOf(
+            0 to "Você não sabe o quanto eu caminhei",
+            1 to "Je t'aime toujours mon amour",
+            2 to "Ich vermisse dich jede Nacht",
+            3 to "Ti voglio bene davvero",
+            4 to "I never meant to break your heart",
+            5 to "夢ならばどれほどよかったでしょう",
+            6 to "너를 사랑해",
+            7 to "Привет, как дела"
+        )
+
+        val result = LyricsTranslatorService.filterLinesNeedingTranslation(foreignLines, "es")
+
+        assertThat(result.linesToTranslate).containsExactlyElementsIn(foreignLines).inOrder()
+        assertThat(result.skippedTargetLanguageCount).isEqualTo(0)
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation skips only target lines in bilingual spanish and english lyrics`() {
+        val bilingual = listOf(
+            0 to "Cuando te miro a los ojos",
+            1 to "Comin' over in my direction",
+            2 to "Te quiero, baby don't go",
+            3 to "Eres mi estrella en la noche",
+            4 to "Never gonna let you down"
+        )
+
+        val result = LyricsTranslatorService.filterLinesNeedingTranslation(bilingual, "es")
+
+        assertThat(result.linesToTranslate).containsExactly(
+            1 to "Comin' over in my direction",
+            2 to "Te quiero, baby don't go",
+            4 to "Never gonna let you down"
+        ).inOrder()
+        assertThat(result.skippedTargetLanguageCount).isEqualTo(2)
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation handles portuguese vs spanish and unknown latin languages safely`() {
+        val ptLines = listOf(
+            0 to "Eu não consigo viver sem você",
+            1 to "Meu coração só chama por você"
+        )
+        assertThat(LyricsTranslatorService.filterLinesNeedingTranslation(ptLines, "pt").linesToTranslate)
+            .isEmpty()
+        assertThat(LyricsTranslatorService.filterLinesNeedingTranslation(ptLines, "es").linesToTranslate)
+            .hasSize(2)
+
+        val dutchLines = listOf(
+            0 to "Ik hou van jou voor altijd",
+            1 to "Blijf vanavond dicht bij mij"
+        )
+        assertThat(LyricsTranslatorService.filterLinesNeedingTranslation(dutchLines, "es").linesToTranslate)
+            .hasSize(2)
+    }
+
+    @Test
+    fun `filterLinesNeedingTranslation skips japanese lines including kanji when target is japanese`() {
+        val jpMixed = listOf(
+            0 to "夢ならばどれほどよかったでしょう",
+            1 to "東京",
+            2 to "君が好きだよ I love you"
+        )
+
+        val result = LyricsTranslatorService.filterLinesNeedingTranslation(
+            lines = jpMixed,
+            targetLanguageCode = "ja",
+            entireLyricsHasKana = true
+        )
+
+        assertThat(result.linesToTranslate).containsExactly(2 to "君が好きだよ I love you")
+        assertThat(result.skippedTargetLanguageCount).isEqualTo(2)
+    }
+
+    @Test
+    fun `applyTranslationsToLyrics suppresses identical echoed translations`() {
+        val lyrics = Lyrics(
+            synced = listOf(
+                SyncedLine(time = 1000, line = "Hola mundo"),
+                SyncedLine(time = 2000, line = "Hello world")
+            )
+        )
+        val updated = LyricsTranslatorService.applyTranslationsToLyrics(
+            lyrics = lyrics,
+            translated = mapOf(
+                0 to TranslatedLyricLine(0, null, "Hola mundo"),
+                1 to TranslatedLyricLine(1, null, "Hola mundo")
+            ),
+            entireLyricsHasKana = false,
+            targetLanguageCode = "es"
+        )
+
+        assertThat(updated.synced!![0].translation).isNull()
+        assertThat(updated.synced!![1].translation).isEqualTo("Hola mundo")
+    }
 }

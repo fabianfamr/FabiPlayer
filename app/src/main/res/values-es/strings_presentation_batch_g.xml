@@ -514,6 +514,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_improvements">
+        <item>Las canciones que ya están en el idioma de traducción configurado ahora se omiten automáticamente para evitar el consumo innecesario de tokens y solicitudes.</item>
+        <item>En canciones bilingües o multilingües, solo se omiten las líneas que ya están en tu idioma y se traducen únicamente los versos extranjeros o mixtos.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
+        <item>Se añadió filtrado previo por escritura y marcadores lingüísticos exclusivos en LyricsTranslatorService, LyricsStateHolder y BatchLyricsManager, evitando reintentos redundantes de respaldo y textos duplicados.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v086_improvements">
         <item>Se movió la opción Letras animadas fuera de la zona experimental hacia los ajustes de Reproducción &gt; Letras.</item>
         <item>Se optimizaron el desplazamiento, el escalado de enfoque, el desenfoque de profundidad y las burbujas instrumentales para lograr animaciones mucho más fluidas.</item>
