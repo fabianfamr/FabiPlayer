@@ -184,4 +184,16 @@ class SettingsRegistryTest {
 
         assertThat(settings.none { it.id == "cloud_downloads" }).isTrue()
     }
+
+    @Test
+    fun `animated lyrics belongs to playback lyrics settings`() {
+        val animated = spec("lyrics_animated")
+
+        assertThat(animated.type).isEqualTo(SettingType.SWITCH)
+        assertThat(animated.category).isEqualTo(SettingsCategory.PLAYBACK)
+        assertThat(animated.subscreenRoute).isEqualTo(Screen.LyricsSettings.createRoute())
+        assertThat(animated.createNavigationRoute()).isEqualTo("lyrics_settings?highlightKey=item_lyrics_animated")
+        assertThat(animated.getValue).isNotNull()
+        assertThat(animated.onToggle).isNotNull()
+    }
 }

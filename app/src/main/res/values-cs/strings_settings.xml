@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setcat_m3u_sync_section">Synchronizace playlistů</string>
     <string name="setcat_m3u_sync_title">Automatická synchronizace M3U</string>
@@ -85,7 +85,7 @@
     <string name="setcat_lyrics_readability_section">Čitelnost a animace</string>
     <string name="setcat_lyrics_font_size_title">Velikost textu skladby</string>
     <string name="setcat_lyrics_font_size_subtitle">Velikost písma u synchronizovaného i prostého textu</string>
-    <string name="setcat_lyrics_blur_requires_animated">Pro tento efekt zapněte animované texty v experimentálním nastavení.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Pro tento efekt zapněte animované texty výše.</string>
     <string name="setcat_global_theme">Motiv aplikace</string>
     <string name="setcat_app_language_label">Jazyk aplikace</string>
     <string name="setcat_app_language_desc">Vyberte jazyk uživatelského rozhraní.</string>

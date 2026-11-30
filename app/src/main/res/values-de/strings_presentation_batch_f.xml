@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Cover-Auflösung</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Cover und Karussell bis zum vollständigen Aufklappen verzögern.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Album-Karussell</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Spring-Animationen und visuelle Effekte für Lyrics. Kann auf schwächeren Geräten Frames kosten.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Animierte Lyrics (High-End-Geräte)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Fügt sanftes Feder-Scrollen, Fokus-Skalierung und Tiefenübergänge für synchronisierte Lyrics hinzu.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Animierte Lyrics</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Schließ-Schwelle verwenden, um beim Einklappen zu Platzhaltern zurückzukehren.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Auch beim Schließen anwenden</string>
     <string name="presentation_batch_f_exp_blur_strength">Blur-Stärke</string>

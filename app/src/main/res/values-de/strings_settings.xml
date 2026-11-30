@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">.pxpl exportieren</string>
     <string name="backup_dialog_creating">Backup wird erstellt</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">Lyrics-Größe</string>
     <string name="setcat_lyrics_font_size_subtitle">Textgröße für synchronisierte und einfache Lyrics</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Aktiviere „Animierte Lyrics“ unter „Experimentell“, um diesen Effekt zu nutzen.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Aktiviere „Animierte Lyrics“ oben, um diesen Effekt zu nutzen.</string>
     <string name="setcat_reset_imported_lyrics_title">Importierte Lyrics zurücksetzen</string>
     <string name="setcat_restore_backup_section">Backup wiederherstellen</string>
     <string name="setcat_select_export">Auswählen &amp; Exportieren</string>

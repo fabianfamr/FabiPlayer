@@ -494,13 +494,15 @@ fun LyricsSheet(
         }
     }
 
-    val resolvedAutoscrollSpec = autoscrollAnimationSpec ?: if (useAnimatedLyrics) {
-        spring(
-            stiffness = Spring.StiffnessMediumLow,
-            dampingRatio = Spring.DampingRatioLowBouncy
-        )
-    } else {
-        tween(durationMillis = 450, easing = FastOutSlowInEasing)
+    val resolvedAutoscrollSpec = remember(autoscrollAnimationSpec, useAnimatedLyrics) {
+        autoscrollAnimationSpec ?: if (useAnimatedLyrics) {
+            spring(
+                stiffness = 280f,
+                dampingRatio = 0.90f
+            )
+        } else {
+            tween(durationMillis = 420, easing = FastOutSlowInEasing)
+        }
     }
 
     var showFetchLyricsDialog by remember { mutableStateOf(false) }
@@ -1464,26 +1466,21 @@ fun SyncedLyricsList(
                 return@LaunchedEffect
             }
 
-            val dynamicAnimationSpec = if (useAnimatedLyrics) {
-                val currentLineTime = lines.getOrNull(currentLineIndex)?.time ?: 0
-                val nextLineTime = lines.getOrNull(currentLineIndex + 1)?.time ?: (currentLineTime + 1000)
-                val timeDiff = (nextLineTime - currentLineTime).coerceIn(250, 2000)
-                
-                tween<Float>(
-                    durationMillis = timeDiff,
-                    easing = FastOutSlowInEasing
-                )
-            } else {
-                autoscrollAnimationSpec
-            }
-
             animateToSnapIndex(
                 listState = listState,
                 layoutInfo = snapperLayoutInfo,
                 targetIndex = currentLineIndex,
-                animationSpec = dynamicAnimationSpec
+                animationSpec = autoscrollAnimationSpec
             )
             lastAutoScrolledLineIndex = currentLineIndex
+        }
+
+        val maxTrackedDistance = remember(useAnimatedLyrics, animatedLyricsBlurEnabled, animatedLyricsBlurStrength) {
+            if (useAnimatedLyrics && animatedLyricsBlurEnabled && animatedLyricsBlurStrength > 0f) {
+                kotlin.math.ceil(MAX_ANIMATED_BLUR_DP / animatedLyricsBlurStrength).toInt().coerceIn(2, 5)
+            } else {
+                2
+            }
         }
 
         Box(modifier = Modifier.fillMaxSize()) {
@@ -1498,25 +1495,16 @@ fun SyncedLyricsList(
                     key = { index, item -> "${item.time}_$index" }
                 ) { index, line ->
                     val lineEndTimeMs = lineEndTimesMs.getOrElse(index) { line.time + 1L }
-                    val distanceFromCurrent = litLines.distanceTo(index)
+                    val rawDistance = litLines.distanceTo(index)
+                    val isCurrentLine = when {
+                        rawDistance > 0 -> false
+                        litLines.first == litLines.last -> true
+                        else -> positionProvider() in line.time.toLong()..<lineEndTimeMs
+                    }
+                    val distanceFromCurrent = rawDistance.coerceAtMost(maxTrackedDistance)
                     val showsBackgroundOnly = line.line.isBlank() &&
                         showBackgroundVocals &&
                         line.background?.text?.isNotBlank() == true
-
-                    val parallaxModifier = if (useAnimatedLyrics) {
-                        Modifier.graphicsLayer {
-                            val currentLayoutInfo = listState.layoutInfo
-                            val lineItemInfo = currentLayoutInfo.visibleItemsInfo.find { it.index == index }
-                            val itemCenter = lineItemInfo?.let { it.offset + (it.size / 2f) }
-                            val viewportCenter = currentLayoutInfo.viewportEndOffset / 2f
-                            
-                            val distanceFromCenter = itemCenter?.let { it - viewportCenter } ?: 0f
-                            
-                            val maxTranslation = 40f 
-                            val distanceRatio = (distanceFromCenter / viewportCenter).coerceIn(-1f, 1f)
-                            translationY = distanceRatio * distanceRatio * distanceRatio * maxTranslation 
-                        }
-                    } else Modifier
 
                     // A line that only holds backing vocals (after an instrumental marker, or a TTML
                     // paragraph sung entirely in the background) shows them instead of the bubbles.
@@ -1525,7 +1513,10 @@ fun SyncedLyricsList(
                             line = line,
                             lineEndTimeMs = lineEndTimeMs,
                             positionProvider = positionProvider,
+                            isCurrentLine = isCurrentLine,
                             distanceFromCurrent = distanceFromCurrent,
+                            itemIndex = index,
+                            parallaxListState = if (useAnimatedLyrics && !immersiveMode) listState else null,
                             useAnimatedLyrics = useAnimatedLyrics,
                             animatedLyricsBlurEnabled = animatedLyricsBlurEnabled,
                             animatedLyricsBlurStrength = animatedLyricsBlurStrength,
@@ -1541,7 +1532,7 @@ fun SyncedLyricsList(
                             wordHighlightStyle = effectiveHighlightStyle,
                             accentColor = accentColor,
                             style = textStyle,
-                            modifier = parallaxModifier
+                            modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("synced_line_${line.time}"),
                             onLongClick = if (onLineLongClick != null) {
@@ -1558,7 +1549,8 @@ fun SyncedLyricsList(
                             time = line.time,
                             color = LocalContentColor.current.copy(alpha = 0.6f),
                             nextTime = lineEndTimeMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
-                            modifier = parallaxModifier
+                            isActive = isCurrentLine,
+                            modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 8.dp)
                         )
@@ -1576,7 +1568,10 @@ fun LyricLineRow(
     line: SyncedLine,
     lineEndTimeMs: Long,
     positionProvider: () -> Long,
+    isCurrentLine: Boolean,
     distanceFromCurrent: Int = 100,
+    itemIndex: Int = -1,
+    parallaxListState: LazyListState? = null,
     useAnimatedLyrics: Boolean = false,
     animatedLyricsBlurEnabled: Boolean = true,
     animatedLyricsBlurStrength: Float = 2.5f,
@@ -1599,9 +1594,6 @@ fun LyricLineRow(
     val backgroundClusters = remember(background) { buildLyricClusters(background?.words) }
     val backgroundText = remember(background) { background?.text?.let(::sanitizeLyricLineText).orEmpty() }
     val lineStartTime = line.time.toLong()
-    val isCurrentLine by remember(lineStartTime, lineEndTimeMs, positionProvider) {
-        derivedStateOf { positionProvider() in lineStartTime..<lineEndTimeMs }
-    }
     // Every line being sung keeps full focus, also when it is not the one the list follows.
     val focusDistance = if (isCurrentLine) 0 else distanceFromCurrent.coerceAtLeast(1)
     val decorativeMotionEnabled = useAnimatedLyrics && ValueAnimator.areAnimatorsEnabled()
@@ -1628,31 +1620,55 @@ fun LyricLineRow(
         0 -> 1.0f; 1 -> 0.6f; else -> 0.3f
     } else 1f
 
-    val scale by animateFloatAsState(
-        targetValue = targetScale,
-        animationSpec = tween(durationMillis = 160, easing = FastOutSlowInEasing),
-        label = "lineScale"
-    )
-    val alpha by animateFloatAsState(
-        targetValue = targetAlpha,
-        animationSpec = tween(durationMillis = 140, easing = FastOutSlowInEasing),
-        label = "lineAlpha"
-    )
+    val scale = if (decorativeMotionEnabled) {
+        animateFloatAsState(
+            targetValue = targetScale,
+            animationSpec = tween(durationMillis = 160, easing = FastOutSlowInEasing),
+            label = "lineScale"
+        ).value
+    } else {
+        1f
+    }
+    val alpha = if (decorativeMotionEnabled) {
+        animateFloatAsState(
+            targetValue = targetAlpha,
+            animationSpec = tween(durationMillis = 140, easing = FastOutSlowInEasing),
+            label = "lineAlpha"
+        ).value
+    } else {
+        1f
+    }
 
-    val targetBlur = if (decorativeMotionEnabled && animatedLyricsBlurEnabled && focusDistance > 0) {
-        (focusDistance * animatedLyricsBlurStrength).coerceAtMost(10f).dp
+    val blurEnabledForLine = decorativeMotionEnabled && animatedLyricsBlurEnabled
+    val targetBlur = if (blurEnabledForLine && focusDistance > 0) {
+        (focusDistance * animatedLyricsBlurStrength).coerceAtMost(MAX_ANIMATED_BLUR_DP).dp
     } else 0.dp
 
-    val blurRadius by animateDpAsState(
-        targetValue = targetBlur,
-        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
-        label = "lineBlur"
-    )
-    val lineBlurEffectCache = remember { BlurEffectCache() }
+    val blurRadius = if (blurEnabledForLine) {
+        animateDpAsState(
+            targetValue = targetBlur,
+            animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
+            label = "lineBlur"
+        ).value
+    } else {
+        0.dp
+    }
 
     // Keep line height stable while the visual focus moves. Scaling happens in a graphics layer,
     // so neither the word pulse nor the active-line transition can make the lazy list jump.
     val verticalPadding = if (useAnimatedLyrics) 16.dp else 12.dp
+    val density = LocalDensity.current
+    val maxParallaxPx = remember(density) { with(density) { 12.dp.toPx() } }
+    val scaleOrigin = remember(lyricsAlignment) {
+        TransformOrigin(
+            pivotFractionX = when (lyricsAlignment) {
+                "center" -> 0.5f
+                "right" -> 1f
+                else -> 0f
+            },
+            pivotFractionY = 0.5f
+        )
+    }
 
     val baseModifier = if (useAnimatedLyrics && !immersiveMode) {
         when (lyricsAlignment) {
@@ -1669,21 +1685,33 @@ fun LyricLineRow(
                 scaleX = scale
                 scaleY = scale
                 this.alpha = alpha
-                transformOrigin = TransformOrigin(
-                    pivotFractionX = when (lyricsAlignment) {
-                        "center" -> 0.5f
-                        "right" -> 1f
-                        else -> 0f
-                    },
-                    pivotFractionY = 0.5f
-                )
+                transformOrigin = scaleOrigin
+                if (parallaxListState != null && itemIndex >= 0) {
+                    val layoutInfo = parallaxListState.layoutInfo
+                    val viewportCenter = (layoutInfo.viewportEndOffset - layoutInfo.viewportStartOffset) * 0.5f
+                    if (viewportCenter > 1f) {
+                        var itemCenter = Float.NaN
+                        val visible = layoutInfo.visibleItemsInfo
+                        for (i in visible.indices) {
+                            val info = visible[i]
+                            if (info.index == itemIndex) {
+                                itemCenter = info.offset + (info.size * 0.5f)
+                                break
+                            }
+                        }
+                        if (!itemCenter.isNaN()) {
+                            val distanceRatio = ((itemCenter - viewportCenter) / viewportCenter).coerceIn(-1f, 1f)
+                            translationY = distanceRatio * distanceRatio * distanceRatio * maxParallaxPx
+                        }
+                    }
+                }
                 // Read the animated blur here, in the draw phase, so the transition doesn't
-                // recompose every visible line each frame. The radius is quantized to whole
-                // pixels and the RenderEffect (API 31+) is cached between frames.
+                // recompose every visible line each frame. The shared quantized cache (API 31+)
+                // reuses native RenderEffect shaders across lines and 2 px buckets.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     val radiusPx = blurRadius.toPx()
                     renderEffect = if (radiusPx > 0.5f) {
-                        lineBlurEffectCache.get(radiusPx.roundToInt().toFloat())
+                        BlurEffectCache.getShared(radiusPx)
                     } else {
                         null
                     }
@@ -1755,7 +1783,8 @@ fun LyricLineRow(
                 unhighlightedColor = unsungWordColor,
                 highlightStyle = wordHighlightStyle,
                 emphasisEnabled = decorativeMotionEnabled,
-                lyricsAlignment = lyricsAlignment
+                lyricsAlignment = lyricsAlignment,
+                isCurrentLine = isCurrentLine
             )
         } else if (sanitizedLine.isNotBlank()) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = boxAlignment) {
@@ -1800,7 +1829,8 @@ fun LyricLineRow(
                 highlightStyle = wordHighlightStyle,
                 emphasisEnabled = false,
                 lyricsAlignment = lyricsAlignment,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = 4.dp),
+                isCurrentLine = isCurrentLine
             )
         } else if (backgroundText.isNotBlank()) {
             Text(
@@ -1827,6 +1857,7 @@ fun LyricLineRow(
 /** Backing vocals are drawn smaller and a little softer than the line they accompany. */
 private const val BACKGROUND_VOCALS_FONT_SCALE = 0.72f
 private const val BACKGROUND_VOCALS_HIGHLIGHT_ALPHA = 0.8f
+private const val MAX_ANIMATED_BLUR_DP = 8f
 
 @Composable
 fun PlainLyricsLine(

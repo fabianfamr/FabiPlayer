@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -214,7 +214,8 @@ internal fun SyncedWordFlow(
     highlightStyle: LyricsWordHighlightStyle,
     emphasisEnabled: Boolean,
     lyricsAlignment: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isCurrentLine: Boolean = true
 ) {
     val clusterStartTimes = remember(clusters) { clusters.map { it.startTimeMs } }
     // A word wider than the row (a whole CJK line has no spaces) wraps inside its own text.
@@ -223,10 +224,14 @@ internal fun SyncedWordFlow(
         "right" -> TextAlign.Right
         else -> TextAlign.Left
     }
-    val activeClusterIndex by remember(clusterStartTimes, rangeStartMs, rangeEndMs, positionProvider) {
-        derivedStateOf {
-            resolveActiveClusterIndex(clusterStartTimes, positionProvider(), rangeStartMs, rangeEndMs)
-        }
+    val activeClusterIndex = if (isCurrentLine) {
+        remember(clusterStartTimes, rangeStartMs, rangeEndMs, positionProvider) {
+            derivedStateOf {
+                resolveActiveClusterIndex(clusterStartTimes, positionProvider(), rangeStartMs, rangeEndMs)
+            }
+        }.value
+    } else {
+        -1
     }
 
     FlowRow(

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">تصدير ملف .pxpl</string>
     <string name="backup_dialog_creating">جاري إنشاء النسخة الاحتياطية</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">حجم كلمات الأغاني</string>
     <string name="setcat_lyrics_font_size_subtitle">حجم النص للكلمات المتزامنة والعادية</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">فعّل كلمات الأغاني المتحركة في الإعدادات التجريبية لاستخدام هذا التأثير.</string>
+    <string name="setcat_lyrics_blur_requires_animated">فعّل كلمات الأغاني المتحركة أعلاه لاستخدام هذا التأثير.</string>
     <string name="setcat_reset_imported_lyrics_title">إعادة تعيين الكلمات المستوردة</string>
     <string name="setcat_restore_backup_section">استعادة النسخة الاحتياطية</string>
     <string name="setcat_select_export">تحديد وتصدير</string>

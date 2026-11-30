@@ -367,8 +367,15 @@ fun EmbeddedLyricsPane(
     val syncedListState = rememberLazyListState(initialFirstVisibleItemIndex = currentLineIndex)
     val staticListState = rememberLazyListState()
 
-    val resolvedAutoscrollSpec: AnimationSpec<Float> = remember(autoscrollAnimationSpec) {
-        autoscrollAnimationSpec ?: tween(durationMillis = 350, easing = FastOutSlowInEasing)
+    val resolvedAutoscrollSpec: AnimationSpec<Float> = remember(autoscrollAnimationSpec, useAnimatedLyrics) {
+        autoscrollAnimationSpec ?: if (useAnimatedLyrics) {
+            spring(
+                stiffness = 280f,
+                dampingRatio = 0.90f
+            )
+        } else {
+            tween(durationMillis = 350, easing = FastOutSlowInEasing)
+        }
     }
 
     val clipboardManager = LocalClipboard.current

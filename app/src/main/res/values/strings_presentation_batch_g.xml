@@ -518,6 +518,13 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Completed string localization across screens, dialogs, and error messages.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_improvements">
+        <item>Moved Animated lyrics out of Experimental into Playback &gt; Lyrics settings for easier access.</item>
+        <item>Optimized animated lyrics scrolling, focus scaling, blur transitions, and instrumental indicators for smooth performance.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_under_the_hood">
+        <item>Consolidated lyric row transformations into a single graphics layer, introduced a shared quantized RenderEffect blur cache, removed idle frame observers, and eliminated per-frame Path allocations in BubblesLine.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v085_improvements">
         <item>Batch lyrics search now exclusively saves synchronized lyrics and searches for synced replacements on songs that only had static plain text.</item>
         <item>LRCLIB lookups now prioritize synchronized lyrics over plain text and support flexible LRC timestamp formats.</item>

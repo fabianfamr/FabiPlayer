@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setcat_m3u_sync_section">Çalma listesi eşitleme</string>
     <string name="setcat_m3u_sync_title">Otomatik M3U eşitleme</string>
@@ -234,7 +234,7 @@
     <string name="setcat_lyrics_font_size_title">Şarkı sözü boyutu</string>
     <string name="setcat_lyrics_font_size_subtitle">Senkronize ve düz şarkı sözleri için metin boyutu</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Bu efekti kullanmak için Deneysel ayarlarda Animasyonlu Şarkı Sözleri seçeneğini açın.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Bu efekti kullanmak için yukarıdan Animasyonlu Şarkı Sözleri seçeneğini açın.</string>
     <string name="setcat_reset_imported_lyrics_title">İçe Aktarılan Şarkı Sözlerini Sıfırla</string>
     <string name="setcat_restore_backup_section">Yedeği Geri Yükle</string>
     <string name="setcat_select_export">Seç ve Dışa Aktar</string>

@@ -16,12 +16,9 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.withLink
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -1370,26 +1367,27 @@ fun BubblesLine(
     color: Color,
     nextTime: Int,
     modifier: Modifier = Modifier,
+    isActive: Boolean? = null,
 ) {
-    val position by positionFlow.collectAsStateWithLifecycle(initialValue = 0L)
-    val isCurrent = position in time until nextTime
-    val transition = rememberInfiniteTransition(label = "bubbles_transition")
-
-    val animatedValue by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3500, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ), label = "bubble_animation_progress"
-    )
-
-    var show by remember { mutableStateOf(false) }
-    LaunchedEffect(isCurrent) {
-        show = isCurrent
+    val isCurrent = if (isActive != null) {
+        isActive
+    } else {
+        val position by positionFlow.collectAsStateWithLifecycle(initialValue = 0L)
+        position in time until nextTime
     }
 
-    if (show) {
+    if (isCurrent) {
+        val transition = rememberInfiniteTransition(label = "bubbles_transition")
+        val animatedValue by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3500, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "bubble_animation_progress"
+        )
+
         val density = LocalDensity.current
         val bubbleRadius = remember(density) { with(density) { 4.dp.toPx() } }
 
@@ -1400,14 +1398,16 @@ fun BubblesLine(
             makePathsCompatible(circleNodes, noteNodes)
             circleNodes to noteNodes
         }
+        val reusablePath = remember { Path() }
+        val bubbleColor = remember(color) { color.copy(alpha = 0.7f) }
 
         Canvas(modifier = modifier.size(64.dp, 48.dp)) {
             val bubbleCount = 3
-            val bubbleColor = color.copy(alpha = 0.7f)
+            val yAmplitudePx = 8.dp.toPx()
 
             for (i in 0 until bubbleCount) {
                 val progress = (animatedValue + i * (1f / bubbleCount)) % 1f
-                val yOffset = sin(progress * 2 * PI).toFloat() * 8.dp.toPx()
+                val yOffset = sin(progress * 2 * PI).toFloat() * yAmplitudePx
 
                 val morphProgress = when {
                     progress in 0f..0.25f -> progress / 0.25f
@@ -1416,22 +1416,23 @@ fun BubblesLine(
                 }.coerceIn(0f, 1f)
 
                 val scale = lerpFloat(1.0f, 1.4f, morphProgress)
-
                 val xOffsetCorrection = lerpFloat(0f, bubbleRadius * 1.8f, morphProgress)
 
-                val morphedPath = lerpPath(
+                writeMorphedPath(
                     start = morphableCircle,
                     stop = morphableNote,
-                    fraction = morphProgress
-                ).toPath()
+                    fraction = morphProgress,
+                    outPath = reusablePath
+                )
 
                 translate(left = (size.width / (bubbleCount + 1)) * (i + 1)) {
-                    val drawOffset = Offset(x = xOffsetCorrection, y = size.height / 2 + yOffset)
+                    val drawOffsetX = xOffsetCorrection
+                    val drawOffsetY = size.height / 2f + yOffset
 
-                    translate(left = drawOffset.x, top = drawOffset.y) {
+                    translate(left = drawOffsetX, top = drawOffsetY) {
                         scale(scale = scale, pivot = Offset.Zero) {
                             drawPath(
-                                path = morphedPath,
+                                path = reusablePath,
                                 color = bubbleColor
                             )
                         }
@@ -1442,20 +1443,35 @@ fun BubblesLine(
     }
 }
 
-private fun lerpPath(start: List<PathNode>, stop: List<PathNode>, fraction: Float): List<PathNode> {
-    return start.mapIndexed { index, startNode ->
+private fun writeMorphedPath(
+    start: List<PathNode>,
+    stop: List<PathNode>,
+    fraction: Float,
+    outPath: Path
+) {
+    outPath.rewind()
+    val count = minOf(start.size, stop.size)
+    for (index in 0 until count) {
+        val startNode = start[index]
         val stopNode = stop[index]
         when (startNode) {
             is PathNode.MoveTo -> {
                 val stopMoveTo = stopNode as PathNode.MoveTo
-                PathNode.MoveTo(
+                outPath.moveTo(
                     lerpFloat(startNode.x, stopMoveTo.x, fraction),
                     lerpFloat(startNode.y, stopMoveTo.y, fraction)
                 )
             }
+            is PathNode.LineTo -> {
+                val stopLineTo = stopNode as PathNode.LineTo
+                outPath.lineTo(
+                    lerpFloat(startNode.x, stopLineTo.x, fraction),
+                    lerpFloat(startNode.y, stopLineTo.y, fraction)
+                )
+            }
             is PathNode.CurveTo -> {
                 val stopCurveTo = stopNode as PathNode.CurveTo
-                PathNode.CurveTo(
+                outPath.cubicTo(
                     lerpFloat(startNode.x1, stopCurveTo.x1, fraction),
                     lerpFloat(startNode.y1, stopCurveTo.y1, fraction),
                     lerpFloat(startNode.x2, stopCurveTo.x2, fraction),
@@ -1464,25 +1480,14 @@ private fun lerpPath(start: List<PathNode>, stop: List<PathNode>, fraction: Floa
                     lerpFloat(startNode.y3, stopCurveTo.y3, fraction)
                 )
             }
-            else -> startNode
+            is PathNode.Close -> outPath.close()
+            else -> {}
         }
     }
 }
 
 private fun lerpFloat(start: Float, stop: Float, fraction: Float): Float {
     return start + (stop - start) * fraction
-}
-
-private fun List<PathNode>.toPath(): Path = Path().apply {
-    this@toPath.forEach { node ->
-        when (node) {
-            is PathNode.MoveTo -> moveTo(node.x, node.y)
-            is PathNode.LineTo -> lineTo(node.x, node.y)
-            is PathNode.CurveTo -> cubicTo(node.x1, node.y1, node.x2, node.y2, node.x3, node.y3)
-            is PathNode.Close -> close()
-            else -> {}
-        }
-    }
 }
 
 private fun makePathsCompatible(nodes1: MutableList<PathNode>, nodes2: MutableList<PathNode>): Pair<MutableList<PathNode>, MutableList<PathNode>> {

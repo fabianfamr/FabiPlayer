@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">دقة غلاف الألبوم</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">تأخير عرض غلاف الألبوم والعرض الدوار حتى تتمدد اللوحة السفلية.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">العرض الدوار للألبومات</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">تستخدم تأثيرات بصرية ورسوم زنبركية متحركة للكلمات. قد تسبب سقوطاً في معدل الإطارات على الأجهزة الضعيفة.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">كلمات الأغاني المتحركة (للأجهزة القوية)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">يضيف تمريرًا مرنًا وتحجيم تركيز سلسًا وتأثيرات عمق لكلمات الأغاني المتزامنة.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">كلمات الأغاني المتحركة</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">استخدام عتبة الإغلاق للتحول مجدداً إلى العناصر النائبة أثناء الطي.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">التطبيق أيضاً عند إغلاق المشغل</string>
     <string name="presentation_batch_f_exp_blur_strength">قوة التمويه</string>

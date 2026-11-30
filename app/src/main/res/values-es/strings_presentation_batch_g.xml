@@ -514,6 +514,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_improvements">
+        <item>Se movió la opción Letras animadas fuera de la zona experimental hacia los ajustes de Reproducción &gt; Letras.</item>
+        <item>Se optimizaron el desplazamiento, el escalado de enfoque, el desenfoque de profundidad y las burbujas instrumentales para lograr animaciones mucho más fluidas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_under_the_hood">
+        <item>Se consolidaron las transformaciones de cada línea en una única capa gráfica, se añadió caché compartida cuantizada de RenderEffect para el desenfoque, se eliminaron observadores por fotograma en líneas inactivas y se suprimieron las asignaciones de rutas en BubblesLine.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v085_improvements">
         <item>La búsqueda masiva de letras ahora guarda exclusivamente letras sincronizadas y busca versiones sincronizadas para canciones que solo tenían texto estático.</item>
         <item>Las búsquedas en LRCLIB priorizan siempre las letras sincronizadas frente al texto plano y admiten formatos de marca de tiempo LRC más flexibles.</item>

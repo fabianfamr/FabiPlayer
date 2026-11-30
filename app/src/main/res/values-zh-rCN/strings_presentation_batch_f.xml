@@ -86,8 +86,8 @@
     <string name="presentation_batch_f_accuracy_summary_precise">%1$d · 精准</string>
 
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">播放器界面加载微调（实验）</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">动画歌词（高性能设备）</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">为歌词启用弹簧动画与视觉特效，低配设备可能掉帧。</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">动画歌词</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">为同步歌词启用流畅的弹簧滚动、焦点缩放与景深过渡效果。</string>
     <string name="presentation_batch_f_exp_lyric_blur_title">歌词模糊效果</string>
     <string name="presentation_batch_f_exp_lyric_blur_subtitle">对非活动歌词施加景深模糊。</string>
     <string name="presentation_batch_f_exp_blur_strength">模糊强度</string>

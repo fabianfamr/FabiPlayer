@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Albumkunst-oppløsning</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Forsink albumkunst og karusell til arket er utvidet.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Albumkarusell</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Bruker animasjoner og visuelle effekter for sangtekster. Kan påvirke ytelsen på svakere enheter.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Animerte sangtekster (High-end enheter)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Legger til jevn fjær-rulling, fokusskalering og dybdeoverganger for synkroniserte tekster.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Animerte sangtekster</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Bruk lukke-terskel for å bytte tilbake til plassholdere ved sammenfolding.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Bruk også ved lukking av spiller</string>
     <string name="presentation_batch_f_exp_blur_strength">Uskarphetsintensitet</string>

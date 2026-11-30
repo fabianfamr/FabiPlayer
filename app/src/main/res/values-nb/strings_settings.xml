@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">Eksporter .pxpl</string>
     <string name="backup_dialog_creating">Oppretter sikkerhetskopi</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">Størrelse på sangtekst</string>
     <string name="setcat_lyrics_font_size_subtitle">Tekststørrelse for synkroniserte og vanlige sangtekster</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Slå på Animerte sangtekster under Eksperimentelt for å bruke denne effekten.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Slå på Animerte sangtekster ovenfor for å bruke denne effekten.</string>
     <string name="setcat_reset_imported_lyrics_title">Nullstill importerte sangtekster</string>
     <string name="setcat_restore_backup_section">Gjenopprett sikkerhetskopi</string>
     <string name="setcat_select_export">Velg og eksporter</string>

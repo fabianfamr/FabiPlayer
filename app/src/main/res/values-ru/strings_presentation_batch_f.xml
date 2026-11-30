@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Разрешение обложек</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Задерживать обложку и карусель до полного раскрытия панели.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Карусель альбомов</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Использует пружинную анимацию и визуальные эффекты. Может тормозить на слабых устройствах.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Анимированный текст (для мощных устройств)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Добавляет плавную пружинную прокрутку, масштабирование активной строки и эффекты глубины для синхронизированного текста.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Анимированный текст</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Использовать порог закрытия для возврата к заполнителям во время сворачивания.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Также применять при закрытии плеера</string>
     <string name="presentation_batch_f_exp_blur_strength">Сила размытия</string>

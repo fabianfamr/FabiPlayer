@@ -82,8 +82,8 @@
     <string name="presentation_batch_f_accuracy_summary_balanced">%1$d • Vyvážená</string>
     <string name="presentation_batch_f_accuracy_summary_precise">%1$d • Verná</string>
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">Načítanie rozhrania prehrávača</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Animované texty skladieb (výkonné zariadenia)</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Používa pružné animácie a vizuálne efekty textov skladieb. Na slabších zariadeniach sa animácie môžu trhať.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Animované texty skladieb</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Pridáva plynulé pružné posúvanie, priblíženie aktívneho riadka a prechody hĺbky pre synchronizované texty.</string>
     <string name="presentation_batch_f_exp_lyric_blur_title">Rozmazanie textu skladby</string>
     <string name="presentation_batch_f_exp_lyric_blur_subtitle">Rozmaže neaktívne riadky textu efektom hĺbky ostrosti.</string>
     <string name="presentation_batch_f_exp_blur_strength">Intenzita rozmazania</string>

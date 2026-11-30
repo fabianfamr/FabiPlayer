@@ -305,6 +305,20 @@ object SettingsRegistry {
                 onToggle = { viewModel, checked -> viewModel.setShowLyricsBackgroundVocals(checked) }
             ),
             SettingSpec(
+                id = "lyrics_animated",
+                itemKey = "item_lyrics_animated",
+                titleRes = R.string.presentation_batch_f_exp_animated_lyrics_title,
+                subtitleRes = R.string.presentation_batch_f_exp_animated_lyrics_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf(
+                    "animated lyrics", "lyrics motion", "spring", "focus", "letras animadas", "animación"
+                ),
+                getValue = { it.useAnimatedLyrics },
+                onToggle = { viewModel, checked -> viewModel.setUseAnimatedLyrics(checked) }
+            ),
+            SettingSpec(
                 id = "lyrics_animated_blur",
                 itemKey = "item_lyrics_animated_blur",
                 titleRes = R.string.presentation_batch_f_exp_lyric_blur_title,
