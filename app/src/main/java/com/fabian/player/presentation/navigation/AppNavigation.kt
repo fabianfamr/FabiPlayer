@@ -721,18 +721,19 @@ fun AppNavigation(
                     )
                 }
             }
-            composable(
-                Screen.AudioBookmarks.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                AudioBookmarksScreen(
-                    navController = navController,
-                    playerViewModel = playerViewModel
-                )
-            }
+            // AudioBookmarks route removed: feature not used visibly; kept for backup/restore only.
+            // composable(
+            //     Screen.AudioBookmarks.route,
+            //     enterTransition = { enterTransition() },
+            //     exitTransition = { exitTransition() },
+            //     popEnterTransition = { popEnterTransition() },
+            //     popExitTransition = { popExitTransition() },
+            // ) {
+            //     AudioBookmarksScreen(
+            //         navController = navController,
+            //         playerViewModel = playerViewModel
+            //     )
+            // }
             composable(
                 Screen.AudioBookmarkFolder.route,
                 arguments = listOf(navArgument("songId") { type = NavType.StringType }),

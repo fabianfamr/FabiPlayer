@@ -194,7 +194,19 @@ fun ChangelogBottomSheet(
 ) {
     val context = LocalContext.current
     val changelogUrl = "https://github.com/fabianfamr/FabiPlayer"
-    val changelog = changelogVersions()
+    val changelog = changelogVersions() + listOf(
+        ChangelogVersion(
+            version = "0.8.9",
+            date = "2026-12-25",
+            sections = listOf(
+                ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v089_saneamiento),
+                ChangelogSection(R.string.presentation_batch_g_changelog_sec_nuevas_funciones, R.array.presentation_batch_g_changelog_v089_nuevas_funciones),
+                ChangelogSection(R.string.presentation_batch_g_changelog_sec_quitar_no_visibles, R.array.presentation_batch_g_changelog_v089_quitar_no_visibles),
+                ChangelogSection(R.string.presentation_batch_g_changelog_sec_incompatibilidades, R.array.presentation_batch_g_changelog_v089_incompatibilidades),
+                ChangelogSection(R.string.presentation_batch_g_changelog_sec_performance, R.array.presentation_batch_g_changelog_v089_performance)
+            )
+        )
+    )
 
     val fabCornerRadius = 16.dp
 

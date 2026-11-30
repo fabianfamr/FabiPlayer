@@ -1167,6 +1167,67 @@ class SettingsViewModel @Inject constructor(
     fun setNavBarCornerRadius(radius: Int) {
         viewModelScope.launch { userPreferencesRepository.setNavBarCornerRadius(radius) }
     }
+
+    /** Restablece solo los ajustes de Apariencia a sus valores por defecto. */
+    fun resetAppearanceSettings() {
+        viewModelScope.launch {
+            userPreferencesRepository.setAlbumArtQuality(AlbumArtQuality.HIGH)
+            userPreferencesRepository.setAppThemeMode(AppThemeMode.FOLLOW_SYSTEM.name)
+            userPreferencesRepository.setUseSystemFont(false)
+            userPreferencesRepository.setInterfaceScale(100)
+            userPreferencesRepository.setShowScrollbar(true)
+            userPreferencesRepository.setShowPlayerFileInfo(true)
+            userPreferencesRepository.setImmersiveLyricsEnabled(false)
+            userPreferencesRepository.setImmersiveLyricsTimeout(4000L)
+            userPreferencesRepository.setNavBarCornerRadius(32)
+            userPreferencesRepository.setNavBarCompactMode(false)
+            userPreferencesRepository.setGlobalNowPlayingThemeEnabled(true)
+        }
+    }
+
+    /** Restablece solo los ajustes de Letras a sus valores por defecto. */
+    fun resetLyricsSettings() {
+        viewModelScope.launch {
+            userPreferencesRepository.setAutoScanLrcFiles(false)
+            userPreferencesRepository.setExternalLyricsEnabled(false)
+            userPreferencesRepository.setExternalArtistImagesEnabled(false)
+            userPreferencesRepository.setShowQueueHistory(false)
+            userPreferencesRepository.setReplayGainEnabled(false)
+            userPreferencesRepository.setReplayGainUseAlbumGain(false)
+            userPreferencesRepository.setCrossfadeDuration(2000)
+            userPreferencesRepository.setSmartCrossfadeEnabled(false)
+            userPreferencesRepository.setShowScrollbar(true)
+            userPreferencesRepository.setTapBackgroundClosesPlayer(true)
+            userPreferencesRepository.setUseAnimatedLyrics(false)
+            userPreferencesRepository.setAnimatedLyricsBlurEnabled(true)
+            userPreferencesRepository.setAnimatedLyricsBlurStrength(1.5f)
+            userPreferencesRepository.setShowLyricsRomanization(true)
+            userPreferencesRepository.setShowLyricsTranslation(true)
+            userPreferencesRepository.setLyricsSourcePreference(LyricsSourcePreference.EMBEDDED_FIRST)
+            userPreferencesRepository.setMinSongDuration(10000)
+            userPreferencesRepository.setMinTracksPerAlbum(1)
+            userPreferencesRepository.setMinTracksPerArtist(1)
+        }
+    }
+
+    /** Restablece solo los ajustes de Reproducción a sus valores por defecto. */
+    fun resetPlaybackSettings() {
+        viewModelScope.launch {
+            userPreferencesRepository.setKeepPlayingInBackground(true)
+            userPreferencesRepository.setKeepScreenAwakeWhilePlaying(false)
+            userPreferencesRepository.setResumeOnHeadsetReconnect(false)
+            userPreferencesRepository.setShowQueueHistory(false)
+            userPreferencesRepository.setPersistentShuffleEnabled(false)
+            userPreferencesRepository.setCrossfadeEnabled(false)
+            userPreferencesRepository.setSmartCrossfadeEnabled(false)
+            userPreferencesRepository.setAudioOutputMode(AudioOutputMode.SYSTEM_DEFAULT)
+            userPreferencesRepository.setReplayGainEnabled(false)
+            userPreferencesRepository.setReplayGainUseAlbumGain(false)
+            userPreferencesRepository.setCrossfadeDuration(2000)
+            userPreferencesRepository.setShowScrollbar(true)
+        }
+    }
+
     /**
      * Triggers a test crash to verify the crash handler is working correctly.
      * This should only be used for testing in Developer Options.

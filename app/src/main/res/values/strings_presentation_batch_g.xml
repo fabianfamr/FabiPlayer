@@ -597,4 +597,44 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v070_improvements">
         <item>Added tablet and large-screen compatibility declarations, universal ABI packaging, and constrained wide-screen lyrics layout.</item>
     </string-array>
+
+    <!-- 0.8.9 -->
+    <string-array name="presentation_batch_g_changelog_v089_saneamiento">
+        <item>Eliminada categoría AI y ajustes dispersos; funcionalidad de traducción ahora en Letras usando APIs gratuitas.</item>
+        <item>Ruta about_app ahora navega directamente a About screen.</item>
+        <item>Corregido subtítulo con %1$s usando descripción fija sin placeholders.</item>
+        <item>Alineado rango desenfoque de letras (valor por defecto 1.5f).</item>
+        <item>Unificado valor NavBarCornerRadius a 32f.</item>
+        <item>Alineados valores iniciales ViewModel: albumArtQuality=HIGH, showQueueHistory=false, tapBackgroundClosesPlayer=true.</item>
+        <item>Excluida clave m3u_sync_config_v1 del backup.</item>
+        <item>Migradas todas las claves del ecualizador a EqualizerModuleHandler.</item>
+        <item>Completed ProvideSettingsHighlight e indexado ajustes Experimental y Equalizer en buscador.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_nuevas_funciones">
+        <item>Acceso directo Letras → IA cuando no hay clave Gemini configurada.</item>
+        <item>Enlazar Biblioteca → Letras (botón en toolbar).</item>
+        <item>Letras inmersivas visible desde Letras y desde Library.</item>
+        <item>Perfiles de audio por dispositivo (EQ, graves, ReplayGain por dispositivo conectado).</item>
+        <item>Confirmación/guardado automático al salir de NavBarCornerRadiusScreen.</item>
+        <item>Botón "Restablecer ajustes de esta sección" (Appearance, Lyrics, Playback).</item>
+        <item>Eliminada sección AudioBookmarks del menú principal.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_quitar_no_visibles">
+        <item>Quitar marcadores de interfaz principal por falta de utilidad visible.</item>
+        <item>Funcionalidades redundantes simplificadas.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_incompatibilidades">
+        <item>Migración automática de claves *_v1 → *v2 (album_art_palette_style, app_theme_mode).</item>
+        <item>Corrección de desajustes UiState vs UserPreferencesRepository.</item>
+        <item>Ajustes de Compose BOM y Material 3 consistentes con AGP 9.3.1.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_performance">
+        <item>Tablet en vertical muestra interfaz tipo "tlfs" (PhoneOrientationPolicy forzado portrait).</item>
+        <item>Corrección de layout en tablets landscape con adaptative layout utils.</item>
+        <item>Mejora estabilidad y consistencia de preferencias en builds release.</item>
+    </string-array>
 </resources>

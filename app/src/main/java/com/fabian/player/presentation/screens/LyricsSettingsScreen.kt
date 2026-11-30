@@ -451,6 +451,19 @@ fun LyricsSettingsScreen(
                         },
                         modifier = Modifier.settingHighlight("item_lyrics_source_priority", highlightKey)
                     )
+                    // Toggle for Immersive Lyrics (referenced from Library screen).
+                    ToggleSettingItem(
+                        title = stringResource(R.string.setcat_immersive_lyrics_title),
+                        subtitle = stringResource(R.string.setcat_immersive_lyrics_subtitle),
+                        checked = uiState.immersiveLyricsEnabled,
+                        onCheckedChange = settingsViewModel::setImmersiveLyricsEnabled,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.BlurOn,
+                                contentDescription = stringResource(R.string.immersive_lyrics_cd_open)
+                            )
+                        }
+                    )
                     BatchLyricsActionCard(
                         title = stringResource(R.string.lyrics_batch_fetch_title),
                         subtitle = stringResource(R.string.lyrics_batch_fetch_subtitle),

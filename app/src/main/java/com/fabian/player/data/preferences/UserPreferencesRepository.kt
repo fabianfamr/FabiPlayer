@@ -229,6 +229,9 @@ constructor(
         val LOUDNESS_ENHANCER_ENABLED = booleanPreferencesKey("loudness_enhancer_enabled")
         val LOUDNESS_ENHANCER_STRENGTH = intPreferencesKey("loudness_enhancer_strength")
 
+        // Per-filesystem/audio-device profiles: saved EQ preset, bass level, ReplayGain mode.
+        val deviceAudioProfile = stringPreferencesKey("device_audio_profile_json")
+
         val BASS_BOOST_DISMISSED = booleanPreferencesKey("bass_boost_dismissed")
         val VIRTUALIZER_DISMISSED = booleanPreferencesKey("virtualizer_dismissed")
         val LOUDNESS_DISMISSED = booleanPreferencesKey("loudness_dismissed")
@@ -1740,6 +1743,20 @@ constructor(
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.ANIMATED_LYRICS_BLUR_STRENGTH] = strength
         }
+    }
+
+    /** Guarda el perfil de dispositivo actual (ecualizador, graves, ReplayGain). */
+    suspend fun setDeviceAudioProfile(profile: DeviceAudioProfile) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.deviceAudioProfile] = profile.toJson()
+        }
+    }
+
+    /** Obtiene el perfil de dispositivo actual, o uno vacío si no hay ninguno guardado. */
+    fun getDeviceAudioProfile(): DeviceAudioProfile {
+        val raw = dataStore.data.first()[PreferencesKeys.deviceAudioProfile]
+        return runCatching { json.decodeFromString<DeviceAudioProfile>(raw) }
+            .getOrElse(DeviceAudioProfile.emptyProfile("default"))
     }
 
     val lyricsFontSizeFlow: Flow<Float> = dataStore.data

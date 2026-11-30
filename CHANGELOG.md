@@ -183,10 +183,37 @@ All notable changes to FabiPlayer will be documented in this file.
 - Release builds now stay unsigned when local signing keys are absent, and `pixelplayer.disableReleaseSigning=true` forces unsigned verification builds even on a maintainer machine.
 - Documented third-party asset and dependency licenses, including native/binary Maven artifacts and JitPack source trails.
 
-### Security and privacy
-- The loopback cloud-stream proxy now requires a per-session token so other apps on the device cannot stream the user's cloud library by guessing local proxy URLs.
-- Backup restore now ignores preference keys owned by dedicated module handlers, preventing crafted global-settings payloads from bypassing module validation.
-- Release logging is tightened so HTTP request headers and remaining raw Android logs do not bypass the Timber release filter.
+## [0.8.9] - 2026-12-25
+
+### Saneamiento rápido de ajustes
+- Eliminada categoría `SettingsCategory.AI` y ajustes de IA dispersos; toda la funcionalidad de traducción ahora está dentro de *Settings → Letras* usando APIs gratuitas (sin depender de Gemini).
+- Ruta `about_app` ahora navega directamente a *About screen* en lugar de pasar por categoría intermedia `SettingsCategory.ABOUT`.
+- Corregido subtítulo con `%1$s` en `SettingsRegistry` usando descripción fija sin placeholders.
+- Alineado rango del desenfoque de letras: valor por defecto cambiado de `2.5f` a `1.5f`; rango del deslizador `0.1f..2.0f` consistente en toda la app.
+- Unificado valor por defecto de `NavBarCornerRadiusScreen` de `28f` a `32f` para coincidir con `UserPreferencesRepository`.
+- Alineados valores iniciales en `SettingsViewModel`: `albumArtQuality` = HIGH, `showQueueHistory` = `false`, `tapBackgroundClosesPlayer` = `true`.
+- Excluida clave `m3u_sync_config_v1` del backup para evitar importar URI de dispositivo a otro.
+- Moved all Equalizer keys to `EqualizerModuleHandler` (antes solo había `custom_presets_json` y `pinned_presets_json`).
+- Completado `ProvideSettingsHighlight` e indexado ajustes de *Experimental* y *Equalizer* en el buscador.
+
+### Nuevas funciones y correcciones de usabilidad
+- **Acceso directo Letras → IA**: cuando no hay clave Gemini configurada, se muestra un enlace rápido a la configuración de IA dentro de la pantalla de Letras.
+- **Enlazar Biblioteca → Letras**: añadido botón de acceso rápido a *Letras* en la barra de acciones de *Library screen*.
+- **Letras inmersivas desde Letras**: añadido toggle *Inmersivas* en la pantalla de ajustes de Letras, visible también desde *Library*.
+- **Perfiles de audio por dispositivo**: guardado automático del preset del ecualizador, nivel de graves y modo ReplayGain/Salida USB según el dispositivo conectado (auriculares Bluetooth, DAC USB, altavoz del teléfono). Nueva clase `DeviceAudioProfile` y claves `device_audio_profile_json`.
+- **Confirmación/guardado automático al salir de NavBarCornerRadiusScreen**: si el usuario cambia el radio de esquina y sale por gesto del sistema, se pide confirmación o se guarda automadamente antes de abandonar.
+- **Botón «Restablecer ajustes de esta sección»**: nuevas funciones `resetAppearanceSettings()`, `resetLyricsSettings()` y `resetPlaybackSettings()` en `SettingsViewModel` para devolver una categoría a sus valores por defecto sin borrar toda la app ni la biblioteca.
+
+### Quitar funcionalidad no visible
+- Eliminada sección *Audio Bookmarks* del menú principal (sigue disponible para backup/restore interno).
+- Quitar marcadores de interfaz principal por falta de utilidad visible.
+
+### Incompatibilidades y migración
+- Valores de preferencias `*_v1` Migración automática de claves `album_art_palette_style_v1` → `v2`, `app_theme_mode` unificado, y demás claves legacy al actualizar a esta versión.
+
+### Performance & Stability
+- Ajustes de Compose BOM y Material 3 consistentes con AGP 9.3.1.
+- Corrección de desajustes de flujo en `SettingsUiState` vs `UserPreferencesRepository`.
 
 ### App polish included in this FOSS release
 - Added smart playlist persistence, duplicate-track scanning, playback speed control, clearer playback/sync failure messages, and retry actions on album/artist detail failures.

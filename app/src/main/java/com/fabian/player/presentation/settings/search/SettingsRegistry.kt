@@ -387,27 +387,57 @@ object SettingsRegistry {
                 keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras", "ia")
             ),
 
-            // --- LYRICS AI SUB-SETTINGS (within PLAYBACK) ---
-            // These are now under Playback > Lyrics settings, no separate AI category.
+            // --- LYRICS AI SUB-SETTINGS (within PLAYBACK, using free/TTS APIs) ---
+            // AI key/model fields removed; translation features use online/Local TTS only.
             SettingSpec(
-                id = "lyrics_ai_gemini_key",
-                itemKey = "item_lyrics_ai_gemini_key",
-                titleRes = R.string.lyrics_ai_gemini_key_title,
-                subtitleRes = R.string.lyrics_ai_gemini_key_dialog_title,
+                id = "lyrics_ai_auto_translate",
+                itemKey = "item_lyrics_ai_auto_translate",
+                titleRes = R.string.lyrics_ai_auto_translate_title,
+                subtitleRes = R.string.lyrics_ai_auto_translate_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
-                type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("gemini", "api key", "ai", "ia", "clave", "google ai studio")
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf("ai", "translate", "translation", "gemini", "romanization", "japanese", "traducción", "ia")
             ),
             SettingSpec(
-                id = "lyrics_ai_gemini_model",
-                itemKey = "item_lyrics_ai_gemini_model",
-                titleRes = R.string.lyrics_ai_gemini_model_title,
-                subtitleRes = R.string.lyrics_ai_gemini_model_dialog_title,
+                id = "lyrics_translation_lang",
+                itemKey = "item_lyrics_translation_lang",
+                titleRes = R.string.lyrics_ai_target_language_title,
+                subtitleRes = R.string.lyrics_ai_target_language_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("gemini", "model", "modelo", "ai", "ia", "flash", "pro")
+                keywordsStatic = listOf("language", "translate", "spanish", "english", "russian", "idioma", "traducción")
+            ),
+            SettingSpec(
+                id = "lyrics_show_romanization",
+                itemKey = "item_lyrics_show_romanization",
+                titleRes = R.string.lyrics_ai_show_romanization_title,
+                subtitleRes = R.string.lyrics_ai_show_romanization_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf("phonetics", "pronunciation", "romanization", "fonetica", "pronunciacion")
+            ),
+            SettingSpec(
+                id = "lyrics_show_translation",
+                itemKey = "item_lyrics_show_translation",
+                titleRes = R.string.lyrics_ai_show_translation_title,
+                subtitleRes = R.string.lyrics_ai_show_translation_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf("translation", "bilingual", "traduccion", "bilingue")
+            ),
+            SettingSpec(
+                id = "lyrics_translate_all",
+                itemKey = "item_lyrics_translate_all",
+                titleRes = R.string.lyrics_batch_translate_title,
+                subtitleRes = R.string.lyrics_batch_translate_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.NAVIGABLE_CARD,
+                keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras", "ia")
             ),
             SettingSpec(
                 id = "lyrics_source_priority",

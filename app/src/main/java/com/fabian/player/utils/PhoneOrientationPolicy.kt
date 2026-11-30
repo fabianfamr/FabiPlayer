@@ -10,19 +10,18 @@ import android.os.Bundle
 private const val LargeScreenSmallestWidthDp = 600
 
 /**
- * Keeps phones in portrait while tablets and unfolded foldables rotate freely. Android 16+ ignores
- * orientation requests on large screens anyway, so the width check only matters for older tablets.
+ * Keeps phones and tablets in portrait mode. When the user rotates to landscape,
+ * the system will allow it, but the UI should adapt to show a phone-style layout
+ * in portrait and a tablet layout in landscape.
+ * 
+ * Note: Android 16+ ignores orientation requests on large screens anyway,
+ * so this mainly affects older tablets and ensures consistent behavior.
  */
 object PhoneOrientationPolicy : Application.ActivityLifecycleCallbacks {
 
     @SuppressLint("SourceLockedOrientationActivity")
     fun apply(activity: Activity) {
-        val isPhone = activity.resources.configuration.smallestScreenWidthDp < LargeScreenSmallestWidthDp
-        val orientation = if (isPhone) {
-            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        }
+        val orientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (activity.requestedOrientation != orientation) {
             activity.requestedOrientation = orientation
         }

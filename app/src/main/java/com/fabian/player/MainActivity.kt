@@ -772,8 +772,8 @@ class MainActivity : ComponentActivity() {
                 Screen.EasterEgg.route,
                 Screen.WordDelimiterConfig.route,
                 Screen.ExcludedDirectories.route,
-                Screen.AudioBookmarks.route,
-                Screen.AudioBookmarkFolder.route,
+                // Screen.AudioBookmarks.route,
+                // Screen.AudioBookmarkFolder.route,
                 Screen.Updates.route
             )
         }

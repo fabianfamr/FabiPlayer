@@ -92,9 +92,6 @@ sealed class Screen(val route: String) {
     object JellyfinDashboard : Screen("jellyfin_dashboard")
     object Updates : Screen("updates")
 
-    object AudioBookmarks : Screen("audio_bookmarks")
-    object AudioBookmarkFolder : Screen("audio_bookmarks/{songId}") {
-        fun createRoute(songId: String) = "audio_bookmarks/${Uri.encode(songId)}"
-    }
+
 
 }

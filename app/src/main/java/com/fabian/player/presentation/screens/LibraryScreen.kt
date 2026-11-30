@@ -876,20 +876,21 @@ fun LibraryScreen(
                         }
                     },
                     actions = {
-                        FilledIconButton(
-                            colors = IconButtonDefaults.filledIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
-                            onClick = {
-                                navController.navigateSafely(Screen.AudioBookmarks.route)
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Bookmark,
-                                contentDescription = stringResource(R.string.audio_bookmarks_cd_open)
-                            )
-                        }
+                        // AudioBookmarks button removed: feature not used visibly.
+                        // FilledIconButton(
+                        //     colors = IconButtonDefaults.filledIconButtonColors(
+                        //         containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        //         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        //     ),
+                        //     onClick = {
+                        //         navController.navigateSafely(Screen.AudioBookmarks.route)
+                        //     }
+                        // ) {
+                        //     Icon(
+                        //         imageVector = Icons.Rounded.Bookmark,
+                        //         contentDescription = stringResource(R.string.audio_bookmarks_cd_open)
+                        //     )
+                        // }
                         FilledIconButton(
                             modifier = Modifier.padding(end = 14.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
@@ -903,6 +904,21 @@ fun LibraryScreen(
                             Icon(
                                 painter = painterResource(R.drawable.rounded_settings_24),
                                 contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
+                            )
+                        }
+                        FilledIconButton(
+                            modifier = Modifier.padding(end = 14.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            ),
+                            onClick = {
+                                navController.navigateSafely(Screen.LyricsSettings.createRoute())
+                            }
+                        ) {
+                            Icon(
+                                Icons.Rounded.Lyrics,
+                                contentDescription = stringResource(R.string.lyrics_cd_open)
                             )
                         }
                     },
