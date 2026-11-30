@@ -193,4 +193,96 @@ class LyricsTranslatorServiceTest {
         assertThat(updated.synced?.map { it.translation }).containsExactly("Hola mundo", "Adiós").inOrder()
         assertThat(updated.plainTranslations).containsExactly("Hola mundo", null, "Adiós").inOrder()
     }
+
+    @Test
+    fun `buildGeminiRequestBody enforces multilingual translation and disables safety blocks`() {
+        val body = LyricsTranslatorService.buildGeminiRequestBody(
+            title = "Despacito Remix",
+            artist = "Luis Fonsi",
+            lines = listOf(0 to "Comin' over in my direction, qué rico"),
+            targetLanguageCode = "es"
+        )
+
+        val json = JSONObject(body)
+        val promptText = json.getJSONArray("contents")
+            .getJSONObject(0)
+            .getJSONArray("parts")
+            .getJSONObject(0)
+            .getString("text")
+        assertThat(promptText).contains("TWO OR MORE languages")
+        assertThat(json.has("safetySettings")).isTrue()
+        assertThat(json.getJSONArray("safetySettings").length()).isEqualTo(4)
+    }
+
+    @Test
+    fun `classifyScriptBucket separates single scripts and detects mixed-script lines`() {
+        assertThat(LyricsTranslatorService.classifyScriptBucket("Hello world"))
+            .isEqualTo(ScriptBucket.LATIN)
+        assertThat(LyricsTranslatorService.classifyScriptBucket("夢ならばどれほどよかったでしょう"))
+            .isEqualTo(ScriptBucket.JAPANESE)
+        assertThat(LyricsTranslatorService.classifyScriptBucket("너를 사랑해"))
+            .isEqualTo(ScriptBucket.KOREAN)
+        assertThat(LyricsTranslatorService.classifyScriptBucket("君が好きだよ I love you"))
+            .isEqualTo(ScriptBucket.MIXED)
+        assertThat(LyricsTranslatorService.classifyScriptBucket("사랑해 (baby don't stop)"))
+            .isEqualTo(ScriptBucket.MIXED)
+    }
+
+    @Test
+    fun `splitIntoScriptSegments splits mixed lines while keeping Latin phrases intact`() {
+        val segments = LyricsTranslatorService.splitIntoScriptSegments("사랑해 (baby don't stop)")
+
+        val translatable = segments.filter { it.isTranslatable }
+        assertThat(translatable).hasSize(2)
+        assertThat(translatable[0].bucket).isEqualTo(ScriptBucket.KOREAN)
+        assertThat(translatable[0].text.trim()).isEqualTo("사랑해")
+        assertThat(translatable[1].bucket).isEqualTo(ScriptBucket.LATIN)
+        assertThat(translatable[1].text.trim()).isEqualTo("baby don't stop")
+    }
+
+    @Test
+    fun `romanizeMixedAware leaves Latin words untouched in mixed-script lines`() {
+        val rom = LyricsTranslatorService.romanizeMixedAware(
+            text = "さようなら you",
+            entireLyricsHasKana = true,
+            targetLanguageCode = "es"
+        )
+
+        assertThat(rom).isNotNull()
+        assertThat(rom).endsWith("you")
+    }
+
+    @Test
+    fun `splitByClauseDelimiters and splitAtMiddleWordBoundary handle code-switched Latin lines`() {
+        val clauses = LyricsTranslatorService.splitByClauseDelimiters("Dame tu mano, I will never go")
+            .filter { it.isTranslatable }
+            .map { it.text.trim() }
+        assertThat(clauses).containsExactly("Dame tu mano", "I will never go").inOrder()
+
+        val halves = LyricsTranslatorService.splitAtMiddleWordBoundary("Te quiero mucho my baby tonight")
+        assertThat(halves).isEqualTo("Te quiero mucho" to "my baby tonight")
+    }
+
+    @Test
+    fun `buildGeminiModelFallbackChain orders unique fallback models cleanly`() {
+        assertThat(LyricsTranslatorService.buildGeminiModelFallbackChain("gemini-2.5-pro"))
+            .containsExactly("gemini-2.5-pro", "gemini-2.5-flash-lite", "gemini-2.5-flash")
+            .inOrder()
+        assertThat(LyricsTranslatorService.buildGeminiModelFallbackChain("gemini-2.5-flash-lite"))
+            .containsExactly("gemini-2.5-flash-lite", "gemini-2.5-flash")
+            .inOrder()
+    }
+
+    @Test
+    fun `parseClients5TranslateResponse and parseLingvaTranslateResponse extract text and detected lang`() {
+        val clients5 = LyricsTranslatorService.parseClients5TranslateResponse("""[["Te quiero","en"]]""")
+        assertThat(clients5.text).isEqualTo("Te quiero")
+        assertThat(clients5.detectedSourceLang).isEqualTo("en")
+
+        val lingva = LyricsTranslatorService.parseLingvaTranslateResponse(
+            """{"translation":"Hola mundo","info":{"detectedSource":"en"}}"""
+        )
+        assertThat(lingva.text).isEqualTo("Hola mundo")
+        assertThat(lingva.detectedSourceLang).isEqualTo("en")
+    }
 }

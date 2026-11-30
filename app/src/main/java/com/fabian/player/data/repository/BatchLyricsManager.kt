@@ -230,8 +230,9 @@ class BatchLyricsManager @Inject constructor(
                     return@launch
                 }
 
+                var consecutiveFailures = 0
                 songsWithBaseLyrics.forEachIndexed { index, (song, baseLyrics) ->
-                    if (!isActive) return@forEachIndexed
+                    if (!isActive || consecutiveFailures >= MAX_CONSECUTIVE_TRANSLATE_FAILURES) return@forEachIndexed
                     _translateProgress.value = BatchTranslateLyricsProgress(
                         isRunning = true,
                         current = index + 1,
@@ -254,6 +255,7 @@ class BatchLyricsManager @Inject constructor(
 
                     if (cached != null) {
                         alreadyCachedCount++
+                        consecutiveFailures = 0
                         _songLyricsUpdates.tryEmit(song.id to cached)
                     } else {
                         val outcome = runCatching {
@@ -270,12 +272,16 @@ class BatchLyricsManager @Inject constructor(
 
                         outcome.onSuccess {
                             translatedCount++
+                            consecutiveFailures = 0
                             _songLyricsUpdates.tryEmit(song.id to it.lyrics)
-                        }.onFailure {
+                        }.onFailure { error ->
+                            if (error is CancellationException) throw error
                             failedCount++
+                            consecutiveFailures++
+                            Timber.tag(TAG).w(error, "Batch translation failed for ${song.title}")
                         }
 
-                        if (index < songsWithBaseLyrics.lastIndex) {
+                        if (index < songsWithBaseLyrics.lastIndex && consecutiveFailures < MAX_CONSECUTIVE_TRANSLATE_FAILURES) {
                             delay(TRANSLATE_SPACING_MS)
                         }
                     }
@@ -322,6 +328,7 @@ class BatchLyricsManager @Inject constructor(
     companion object {
         private const val TAG = "BatchLyricsManager"
         private const val REMOTE_FETCH_SPACING_MS = 350L
-        private const val TRANSLATE_SPACING_MS = 250L
+        private const val TRANSLATE_SPACING_MS = 650L
+        private const val MAX_CONSECUTIVE_TRANSLATE_FAILURES = 3
     }
 }

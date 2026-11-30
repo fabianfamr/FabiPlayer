@@ -518,6 +518,15 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Completed string localization across screens, dialogs, and error messages.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_improvements">
+        <item>Improved AI and automatic lyrics translation reliability so repeated translations keep working without hitting sudden rate blocks.</item>
+        <item>Bilingual and multilingual songs now translate every language present in the lyrics, both across different lines and within mixed-language lines.</item>
+        <item>Manual "Translate" and "Re-translate" actions now refresh stale cached translations properly.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
+        <item>Added request deduplication, paced retries, Gemini model fallback, and multi-endpoint rotation for lyrics translation.</item>
+        <item>Added script-level segmentation and clause checks to preserve natural phonetics and translate mixed-language lines accurately.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v081_improvements">
         <item>Updated the Home changelog sheet with the latest releases, tablet improvements, and batch lyrics tools.</item>
     </string-array>

@@ -514,6 +514,15 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_improvements">
+        <item>Se mejoró la estabilidad de la traducción de letras con IA y del traductor automático para que siga funcionando tras varios usos seguidos.</item>
+        <item>Las canciones con dos o más idiomas ahora traducen todos los idiomas presentes, tanto en líneas distintas como mezclados en la misma línea.</item>
+        <item>Las opciones manuales de "Traducir" y "Volver a traducir" ahora reemplazan correctamente traducciones guardadas incompletas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
+        <item>Se añadió deduplicación de versos, reintentos con espera controlada, respaldo entre modelos Gemini y rotación entre servidores de traducción.</item>
+        <item>Se incorporó segmentación por escritura y verificación por cláusulas para traducir letras multilingües sin alterar la fonética.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v081_improvements">
         <item>Se actualizó el registro de cambios de Inicio con las últimas versiones, mejoras en tablet y herramientas masivas de letras.</item>
     </string-array>

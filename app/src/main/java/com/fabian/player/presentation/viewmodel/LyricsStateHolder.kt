@@ -142,7 +142,7 @@ class LyricsStateHolder @Inject constructor(
                         if (hasValidLyrics(base)) {
                             baseLyricsBySongId[currentSong.id] = base
                             if (autoTranslate) {
-                                launchTranslation(currentSong, base, showFeedback = false)
+                                launchTranslation(currentSong, base, showFeedback = false, forceRefresh = false)
                             }
                         }
                     }
@@ -224,7 +224,7 @@ class LyricsStateHolder @Inject constructor(
                 loadCallback?.onLyricsLoaded(targetSongId, deliveredLyrics)
 
                 if (deliveredLyrics === fetchedLyrics && autoTranslate) {
-                    launchTranslation(song = song, lyrics = base, showFeedback = false)
+                    launchTranslation(song = song, lyrics = base, showFeedback = false, forceRefresh = false)
                 }
             } else {
                 loadCallback?.onLyricsLoaded(targetSongId, fetchedLyrics)
@@ -265,7 +265,7 @@ class LyricsStateHolder @Inject constructor(
             } else {
                 loadCallback?.onLyricsLoaded(targetSongId, persistedLyrics)
                 if (aiPrefs.getAutoTranslateLyrics()) {
-                    launchTranslation(song = song, lyrics = base, showFeedback = false)
+                    launchTranslation(song = song, lyrics = base, showFeedback = false, forceRefresh = false)
                 }
             }
         }
@@ -284,14 +284,19 @@ class LyricsStateHolder @Inject constructor(
      * Translates [currentLyrics] and generates phonetic pronunciation using Gemini (when an API
      * key is configured) or the free automatic translator fallback.
      */
-    fun translateLyricsForSong(song: Song, currentLyrics: Lyrics) {
+    fun translateLyricsForSong(song: Song, currentLyrics: Lyrics, forceRefresh: Boolean = true) {
         if (!hasValidLyrics(currentLyrics)) return
         val base = baseLyricsBySongId[song.id] ?: LyricsTranslatorService.stripTranslations(currentLyrics)
         baseLyricsBySongId[song.id] = base
-        launchTranslation(song = song, lyrics = base, showFeedback = true)
+        launchTranslation(song = song, lyrics = base, showFeedback = true, forceRefresh = forceRefresh)
     }
 
-    private fun launchTranslation(song: Song, lyrics: Lyrics, showFeedback: Boolean) {
+    private fun launchTranslation(
+        song: Song,
+        lyrics: Lyrics,
+        showFeedback: Boolean,
+        forceRefresh: Boolean
+    ) {
         val translator = lyricsTranslatorService ?: return
         val aiPrefs = lyricsAiPreferencesRepository ?: return
         val targetSongId = song.id
@@ -314,7 +319,8 @@ class LyricsStateHolder @Inject constructor(
                     lyrics = baseLyrics,
                     targetLanguageCode = resolvedLang,
                     geminiApiKey = apiKey,
-                    geminiModel = geminiModel
+                    geminiModel = geminiModel,
+                    forceRefresh = forceRefresh
                 ).onSuccess { outcome ->
                     loadCallback?.onLyricsLoaded(targetSongId, outcome.lyrics)
                     if (showFeedback) {
@@ -526,7 +532,7 @@ class LyricsStateHolder @Inject constructor(
     private suspend fun maybeAutoTranslate(song: Song, lyrics: Lyrics) {
         val aiPrefs = lyricsAiPreferencesRepository ?: return
         if (hasValidLyrics(lyrics) && aiPrefs.getAutoTranslateLyrics()) {
-            launchTranslation(song = song, lyrics = lyrics, showFeedback = false)
+            launchTranslation(song = song, lyrics = lyrics, showFeedback = false, forceRefresh = false)
         }
     }
 
@@ -635,7 +641,10 @@ class LyricsStateHolder @Inject constructor(
      */
     fun onCleared(owner: CoroutineScope) {
         owners.remove(owner) { next ->
-            if (next == null) loadingJob?.cancel()
+            if (next == null) {
+                loadingJob?.cancel()
+                translationJob?.cancel()
+            }
             scope = next?.first
             loadCallback = next?.second
         }
