@@ -1143,7 +1143,7 @@ object SettingsRegistry {
                 itemKey = "item_about_licenses",
                 titleRes = R.string.about_licenses_title,
                 subtitleRes = R.string.about_licenses_subtitle,
-                category = SettingsCategory.ABOUT,
+                category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.Licenses.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("licenses", "open source", "third party", "notices", "attribution", "fonts")

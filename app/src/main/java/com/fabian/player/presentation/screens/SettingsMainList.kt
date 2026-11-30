@@ -48,9 +48,8 @@ internal val SettingsCategory.iconTone: SettingsIconTone
         SettingsCategory.BACKUP_RESTORE -> SettingsIconTone.TERTIARY
         SettingsCategory.DEVELOPER -> SettingsIconTone.SECONDARY
         SettingsCategory.EQUALIZER -> SettingsIconTone.TERTIARY
-        SettingsCategory.AI -> SettingsIconTone.PRIMARY
         SettingsCategory.DEVICE_CAPABILITIES -> SettingsIconTone.SECONDARY
-        SettingsCategory.ABOUT -> SettingsIconTone.SECONDARY
+        SettingsCategory.PLAYBACK -> SettingsIconTone.SECONDARY
     }
 
 /** A row of the main Settings list. */
@@ -66,9 +65,8 @@ internal sealed interface MainSettingsEntry {
         override val route: String
             get() = when (category) {
                 SettingsCategory.EQUALIZER -> Screen.Equalizer.createRoute()
-                SettingsCategory.AI -> Screen.AiSettings.createRoute()
                 SettingsCategory.DEVICE_CAPABILITIES -> Screen.DeviceCapabilities.createRoute()
-                SettingsCategory.ABOUT -> Screen.About.route
+                SettingsCategory.PLAYBACK -> Screen.LyricsSettings.createRoute()
                 else -> Screen.SettingsCategory.createRoute(category.id)
             }
     }

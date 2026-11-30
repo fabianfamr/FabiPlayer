@@ -1455,7 +1455,7 @@ fun SettingsCategoryScreen(
                                 )
                             }
                         }
-                        SettingsCategory.ABOUT -> {
+                        SettingsCategory.PLAYBACK -> {
                             SettingsSubsection(
                                 title = stringResource(R.string.setcat_application),
                                 addBottomSpace = false

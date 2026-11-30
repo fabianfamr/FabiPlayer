@@ -452,7 +452,7 @@ fun LyricsSettingsScreen(
                         modifier = Modifier.settingHighlight("item_lyrics_source_priority", highlightKey)
                     )
                     // Toggle for Immersive Lyrics (referenced from Library screen).
-                    ToggleSettingItem(
+                    SwitchSettingItem(
                         title = stringResource(R.string.setcat_immersive_lyrics_title),
                         subtitle = stringResource(R.string.setcat_immersive_lyrics_subtitle),
                         checked = uiState.immersiveLyricsEnabled,

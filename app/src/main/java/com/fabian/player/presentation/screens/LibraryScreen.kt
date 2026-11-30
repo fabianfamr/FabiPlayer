@@ -917,7 +917,7 @@ fun LibraryScreen(
                             }
                         ) {
                             Icon(
-                                Icons.Rounded.Lyrics,
+                                Icons.Rounded.Subtitles,
                                 contentDescription = stringResource(R.string.lyrics_cd_open)
                             )
                         }

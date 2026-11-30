@@ -37,6 +37,7 @@
     <string name="search">Search</string>
 
     <string name="lyrics">Lyrics</string>
+    <string name="lyrics_cd_open">Open lyrics</string>
     <string name="loading_lyrics">Loading lyrics…</string>
     <string name="lyrics_provided_by">Lyrics provided by</string>
     <string name="lrclib_uri" translatable="false">https://lrclib.net/</string>

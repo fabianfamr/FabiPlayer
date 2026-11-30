@@ -22,6 +22,7 @@ import com.fabian.player.data.model.AudioOutputMode
 import com.fabian.player.data.model.TransitionSettings
 import com.fabian.player.data.equalizer.EqualizerPreset
 import com.fabian.player.data.model.StorageFilter
+import com.fabian.player.data.model.DeviceAudioProfile
 import com.fabian.player.data.update.UpdateChannel
 import com.fabian.player.utils.PlaybackSpeedUtils
 import javax.inject.Inject
@@ -1748,7 +1749,7 @@ constructor(
     /** Guarda el perfil de dispositivo actual (ecualizador, graves, ReplayGain). */
     suspend fun setDeviceAudioProfile(profile: DeviceAudioProfile) {
         dataStore.edit { preferences ->
-            preferences[PreferencesKeys.deviceAudioProfile] = profile.toJson()
+            preferences[PreferencesKeys.deviceAudioProfile] = json.encodeToString(profile)
         }
     }
 
