@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.media
+package com.fabian.player.data.media
 
 import android.Manifest
 import android.content.ContentUris
@@ -1062,9 +1062,10 @@ class SongMetadataEditor(
 
             ParcelFileDescriptor.open(audioFile, ParcelFileDescriptor.MODE_READ_WRITE).use { fd ->
                 Timber.tag(TAG).e("TAGLIB: Getting existing metadata...")
-                val existingMetadata = fd.dup().use { dupFd ->
-                    TagLib.getMetadata(dupFd.fd)
-                }
+                // TagLib adopts and closes the fd it receives, so every call gets its own
+                // unowned duplicate: fd.dup().detachFd(). Passing the fd of a live
+                // ParcelFileDescriptor trips fdsan on Android 11+ and aborts the process.
+                val existingMetadata = TagLib.getMetadata(fd.dup().detachFd())
                 Timber.tag(TAG)
                     .e("TAGLIB: Existing metadata: ${existingMetadata?.propertyMap?.keys}")
                 val propertyMap = HashMap(existingMetadata?.propertyMap ?: emptyMap())
@@ -1088,9 +1089,7 @@ class SongMetadataEditor(
                 propertyMap.applyReplayGainUpdate(REPLAYGAIN_ALBUM_GAIN_KEY, replayGainAlbumUpdate)
                 Timber.tag(TAG).e("TAGLIB: Updated property map, saving...")
 
-                val metadataSaved = fd.dup().use { dupFd ->
-                    TagLib.savePropertyMap(dupFd.fd, propertyMap)
-                }
+                val metadataSaved = TagLib.savePropertyMap(fd.dup().detachFd(), propertyMap)
                 Timber.tag(TAG).e("TAGLIB: savePropertyMap result: $metadataSaved")
                 if (!metadataSaved) {
                     Timber.tag(TAG).e("TAGLIB: Failed to save metadata for file: $filePath")
@@ -1114,9 +1113,7 @@ class SongMetadataEditor(
                     }
 
                     pictures?.let {
-                        val coverSaved = fd.dup().use { dupFd ->
-                            TagLib.savePictures(dupFd.fd, it)
-                        }
+                        val coverSaved = TagLib.savePictures(fd.dup().detachFd(), it)
                         if (!coverSaved) {
                             Timber.tag(TAG)
                                 .w("TAGLIB: Failed to save cover art, but metadata was saved")

@@ -1053,7 +1053,10 @@ class LyricsRepositoryImpl @Inject constructor(
 
             try {
                 ParcelFileDescriptor.open(tempFile, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                    val metadata = TagLib.getMetadata(fd.fd)
+                    // TagLib closes the fd it receives; pass an unowned duplicate
+                    // (dup().detachFd()), never fd.fd of a live ParcelFileDescriptor
+                    // (fdsan fatal abort on Android 11+).
+                    val metadata = TagLib.getMetadata(fd.dup().detachFd())
                     val propertyMap = metadata?.propertyMap
                     val parsedLyrics = parseBestEmbeddedLyricsField(propertyMap)
                     if (parsedLyrics != null) {

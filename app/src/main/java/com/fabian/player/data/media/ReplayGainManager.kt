@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.media
+package com.fabian.player.data.media
 
 import android.os.ParcelFileDescriptor
 import com.kyant.taglib.TagLib
@@ -74,7 +74,9 @@ class ReplayGainManager @Inject constructor() {
 
         return try {
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                val metadata = TagLib.getMetadata(fd.fd, readPictures = false)
+                // TagLib takes ownership of (and closes) the fd it receives; hand it an unowned
+                // duplicate. Passing fd.fd of the live PFD aborts with fdsan on Android 11+.
+                val metadata = TagLib.getMetadata(fd.dup().detachFd(), readPictures = false)
                 val propertyMap = metadata?.propertyMap ?: run {
                     synchronized(cache) { cache[filePath] = null }
                     return null

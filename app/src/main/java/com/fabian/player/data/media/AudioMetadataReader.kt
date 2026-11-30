@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.media
+package com.fabian.player.data.media
 
 import android.content.Context
 import android.net.Uri
@@ -102,7 +102,10 @@ object AudioMetadataReader {
     fun readSourceUrl(context: Context, uri: Uri): String? {
         return try {
             context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
-                TagLib.getMetadata(fd.fd, readPictures = false)
+                // TagLib's native code adopts and closes the descriptor it receives, so it must
+                // get an unowned duplicate. Passing fd.fd of a live ParcelFileDescriptor aborts
+                // the process with an fdsan SIGABRT on Android 11+.
+                TagLib.getMetadata(fd.dup().detachFd(), readPictures = false)
                     ?.propertyMap
                     ?.let(::findEmbeddedSourceUrl)
             }
@@ -135,13 +138,16 @@ object AudioMetadataReader {
     ): AudioMetadata? {
         val startNanos = System.nanoTime()
         return try {
+            // Each TagLib call consumes (closes) the descriptor it receives: hand it a fresh
+            // unowned duplicate with dup().detachFd(). Never pass fd.fd of a live
+            // ParcelFileDescriptor, or fdsan kills the process on Android 11+.
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                val audioProperties = TagLib.getAudioProperties(fd.fd)
+                val audioProperties = TagLib.getAudioProperties(fd.dup().detachFd())
                 val durationMs = audioProperties?.length?.takeIf { it > 0 }?.let { it * 1000L }
                 val bitrate = audioProperties?.bitrate?.takeIf { it > 0 }?.let { it * 1000 }
                 val sampleRate = audioProperties?.sampleRate?.takeIf { it > 0 }
 
-                val metadata = TagLib.getMetadata(fd.fd, readPictures = false)
+                val metadata = TagLib.getMetadata(fd.dup().detachFd(), readPictures = false)
                 val propertyMap = metadata?.propertyMap ?: emptyMap()
 
                 if (VERBOSE_LOGGING) {
@@ -200,7 +206,7 @@ object AudioMetadataReader {
                 }
 
                 val artwork = if (readArtwork) {
-                    val pictures = TagLib.getPictures(fd.fd)
+                    val pictures = TagLib.getPictures(fd.dup().detachFd())
                     pictures.firstOrNull()?.let { picture ->
                         picture.data.takeIf { it.isNotEmpty() && isValidImageData(it) }?.let { data ->
                             AudioMetadataArtwork(
