@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">앨범 아트 해상도</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">시트가 확장될 때까지 앨범 아트와 캐러셀을 지연합니다.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">앨범 캐러셀</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">가사에 스프링 애니메이션과 시각 효과를 사용합니다. 저사양 기기에서는 프레임 드랍이 발생할 수 있습니다.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">애니메이션 가사 (고사양 기기 전용)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">동기화된 가사에 부드러운 스프링 스크롤, 포커스 확대 및 깊이 전환 효과를 적용합니다.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">애니메이션 가사</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">접히는 동안 플레이스홀더로 다시 전환하기 위해 닫기 임계값을 사용합니다.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">플레이어 닫을 때도 적용</string>
     <string name="presentation_batch_f_exp_blur_strength">블러 강도</string>

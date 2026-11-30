@@ -617,6 +617,164 @@ class LyricsRepositoryImplTest {
         assertThat(lines.map { it.background?.text }).containsExactly("(Ooh ooh)", null, "(Aah)", null).inOrder()
     }
 
+    @Test
+    fun fetchFromRemote_prefersSyncedMatchOverHigherScoringPlainMatchWithDurationGap() = runTest {
+        val apiService = mockk<LrcLibApiService>(relaxed = true)
+        val lyricsDao = mockk<LyricsDao>(relaxed = true)
+        coEvery { lyricsDao.getLyrics(109L) } returns null
+        val plainExactMatch = LrcLibResponse(
+            id = 1001,
+            name = "Midnight Echo",
+            artistName = "Exact Artist",
+            albumName = "Album",
+            duration = 180.0,
+            plainLyrics = "Plain line one\nPlain line two",
+            syncedLyrics = null
+        )
+        val syncedMatchWithGap = LrcLibResponse(
+            id = 1002,
+            name = "Midnight Echo",
+            artistName = "Exact Artist feat. Guest",
+            albumName = "Album",
+            duration = 187.0,
+            plainLyrics = "Plain line one",
+            syncedLyrics = "[00:01.00]Synced line one\n[00:05.00]Synced line two"
+        )
+        coEvery { apiService.searchLyrics(any(), any(), any(), any()) } returns arrayOf(
+            plainExactMatch,
+            syncedMatchWithGap
+        )
+
+        val repository = LyricsRepositoryImpl(
+            context = testContext(),
+            lrcLibApiService = apiService,
+            lyricsDao = lyricsDao,
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository()
+        )
+        val song = testSong(
+            id = "109",
+            title = "Midnight Echo",
+            artist = "Exact Artist",
+            duration = 180_000L
+        )
+
+        val result = repository.fetchFromRemote(song)
+
+        assertThat(result.isSuccess).isTrue()
+        val (lyrics, _) = result.getOrThrow()
+        assertThat(lyrics.synced).hasSize(2)
+        assertThat(lyrics.synced!!.first().line).isEqualTo("Synced line one")
+        coVerify(exactly = 1) { lyricsDao.insert(match { it.isSynced }) }
+    }
+
+    @Test
+    fun fetchSyncedFromRemote_ignoresStoredPlainLyricsAndRejectsPlainOnlyRemoteResults() = runTest {
+        val apiService = mockk<LrcLibApiService>(relaxed = true)
+        val lyricsDao = mockk<LyricsDao>(relaxed = true)
+        coEvery { lyricsDao.getLyrics(110L) } returns LyricsEntity(
+            songId = 110L,
+            content = "Already stored static plain lyrics",
+            isSynced = false,
+            source = "remote"
+        )
+        val plainOnlyResponse = LrcLibResponse(
+            id = 2001,
+            name = "Static Only",
+            artistName = "Artist",
+            albumName = "Album",
+            duration = 200.0,
+            plainLyrics = "Static line one\nStatic line two",
+            syncedLyrics = null
+        )
+        coEvery { apiService.searchLyrics(any(), any(), any(), any()) } returns arrayOf(plainOnlyResponse)
+        coEvery { apiService.getLyrics(any(), any(), any(), any()) } returns plainOnlyResponse
+
+        val repository = LyricsRepositoryImpl(
+            context = testContext(),
+            lrcLibApiService = apiService,
+            lyricsDao = lyricsDao,
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository()
+        )
+        val song = testSong(
+            id = "110",
+            title = "Static Only",
+            artist = "Artist",
+            duration = 200_000L
+        )
+
+        val result = repository.fetchSyncedFromRemote(song)
+
+        assertThat(result.isFailure).isTrue()
+        coVerify(exactly = 0) { lyricsDao.insert(any()) }
+    }
+
+    @Test
+    fun fetchSyncedFromRemote_upgradesStoredPlainLyricsWhenGetEndpointReturnsSynced() = runTest {
+        val apiService = mockk<LrcLibApiService>(relaxed = true)
+        val lyricsDao = mockk<LyricsDao>(relaxed = true)
+        coEvery { lyricsDao.getLyrics(111L) } returns LyricsEntity(
+            songId = 111L,
+            content = "Old static plain lyrics",
+            isSynced = false,
+            source = "remote"
+        )
+        val plainOnlyResponse = LrcLibResponse(
+            id = 3001,
+            name = "Upgrade Track",
+            artistName = "Artist",
+            albumName = "Album",
+            duration = 210.0,
+            plainLyrics = "Static line",
+            syncedLyrics = null
+        )
+        val syncedExactResponse = LrcLibResponse(
+            id = 3002,
+            name = "Upgrade Track",
+            artistName = "Artist",
+            albumName = "Album",
+            duration = 210.0,
+            plainLyrics = "Static line",
+            syncedLyrics = "[00:02.00]Synced line"
+        )
+        coEvery { apiService.searchLyrics(any(), any(), any(), any()) } returns arrayOf(plainOnlyResponse)
+        coEvery { apiService.getLyrics(any(), any(), any(), any()) } returns syncedExactResponse
+
+        val repository = LyricsRepositoryImpl(
+            context = testContext(),
+            lrcLibApiService = apiService,
+            lyricsDao = lyricsDao,
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository()
+        )
+        val song = testSong(
+            id = "111",
+            title = "Upgrade Track",
+            artist = "Artist",
+            duration = 210_000L
+        )
+
+        val result = repository.fetchSyncedFromRemote(song)
+
+        assertThat(result.isSuccess).isTrue()
+        val (lyrics, raw) = result.getOrThrow()
+        assertThat(lyrics.synced!!.single().line).isEqualTo("Synced line")
+        assertThat(raw).contains("[00:02.00]Synced line")
+        coVerify(exactly = 1) { lyricsDao.insert(match { it.isSynced && it.songId == 111L }) }
+    }
+
+    @Test
+    fun parseLyrics_parsesSingleDigitMinutesAndWholeSecondTimestampsAsSynced() {
+        val parsed = LyricsUtils.parseLyrics("[0:12.5]Half second\n[01:15]Whole second")
+
+        assertThat(parsed.synced).hasSize(2)
+        assertThat(parsed.synced!![0].time).isEqualTo(12_500)
+        assertThat(parsed.synced!![0].line).isEqualTo("Half second")
+        assertThat(parsed.synced!![1].time).isEqualTo(75_000)
+        assertThat(parsed.synced!![1].line).isEqualTo("Whole second")
+    }
+
     private fun testContext(filesDir: File = Files.createTempDirectory("fabiplayer-lyrics-test").toFile()): Context {
         return mockk<Context>(relaxed = true) {
             every { this@mockk.filesDir } returns filesDir

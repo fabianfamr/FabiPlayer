@@ -83,8 +83,8 @@
     <string name="presentation_batch_f_accuracy_summary_balanced">%1$d • Equilibrado</string>
     <string name="presentation_batch_f_accuracy_summary_precise">%1$d • Preciso</string>
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">Ajustes de carregamento da PlayerUI</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Letras animadas (dispositivos potentes)</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Usa animações de mola e efeitos visuais nas letras. Pode causar quedas de FPS em dispositivos mais simples.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Letras animadas</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Adiciona rolagem suave por mola, zoom de foco e transições de profundidade às letras sincronizadas.</string>
     <string name="presentation_batch_f_exp_lyric_blur_title">Efeito de desfoque na letra</string>
     <string name="presentation_batch_f_exp_lyric_blur_subtitle">Aplica desfoque de profundidade às linhas inativas da letra.</string>
     <string name="presentation_batch_f_exp_blur_strength">Intensidade do desfoque</string>

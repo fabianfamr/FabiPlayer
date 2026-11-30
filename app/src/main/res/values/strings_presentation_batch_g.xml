@@ -476,7 +476,7 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_070_fixes">
         <item>Added F-Droid metadata, Fastlane store metadata, privacy notes, security notes, dependency/license documentation, and contributor guidance.</item>
         <item>Release builds stay unsigned when local signing keys are absent.</item>
-        <item>Added pixelplayer.disableReleaseSigning=true for deterministic unsigned verification builds.</item>
+        <item>Added fabiplayer.disableReleaseSigning=true for deterministic unsigned verification builds.</item>
         <item>Documented asset and dependency license trails, including native/binary Maven artifacts and JitPack dependencies.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_070_added">
@@ -518,6 +518,51 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Completed string localization across screens, dialogs, and error messages.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_improvements">
+        <item>Songs already written in the configured translation language are now skipped automatically to avoid wasting AI tokens and translation requests.</item>
+        <item>Bilingual and multilingual songs now skip only lines that already match your language while translating foreign and mixed lines normally.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
+        <item>Added script-level and exclusive-marker language filtering across LyricsTranslatorService, LyricsStateHolder, and BatchLyricsManager, and prevented redundant same-language fallback retries and duplicated subtitle output.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_improvements">
+        <item>Moved Animated lyrics out of Experimental into Playback &gt; Lyrics settings for easier access.</item>
+        <item>Optimized animated lyrics scrolling, focus scaling, blur transitions, and instrumental indicators for smooth performance.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_under_the_hood">
+        <item>Consolidated lyric row transformations into a single graphics layer, introduced a shared quantized RenderEffect blur cache, removed idle frame observers, and eliminated per-frame Path allocations in BubblesLine.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_improvements">
+        <item>Batch lyrics search now exclusively saves synchronized lyrics and searches for synced replacements on songs that only had static plain text.</item>
+        <item>LRCLIB lookups now prioritize synchronized lyrics over plain text and support flexible LRC timestamp formats.</item>
+        <item>Updated the Home changelog with the complete history from version 0.7.0 through 0.8.5.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_under_the_hood">
+        <item>Added strict synced-only filtering across BatchLyricsManager and LyricsRepositoryImpl, unified synced duration tolerance, and aggregated parallel LRCLIB search strategies before ranking.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_improvements">
+        <item>Improved AI and automatic lyrics translation reliability so repeated translations keep working without hitting sudden rate blocks.</item>
+        <item>Bilingual and multilingual songs now translate every language present in the lyrics, both across different lines and within mixed-language lines.</item>
+        <item>Manual "Translate" and "Re-translate" actions now refresh stale cached translations properly.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
+        <item>Added request deduplication, paced retries, Gemini model fallback, and multi-endpoint rotation for lyrics translation.</item>
+        <item>Added script-level segmentation and clause checks to preserve natural phonetics and translate mixed-language lines accurately.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_improvements">
+        <item>Resolved native file descriptor crashes when reading and editing audio tags, album art, and ReplayGain metadata on Android 11+.</item>
+        <item>Removed residual legacy package references across database schemas and configuration files.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_under_the_hood">
+        <item>Switched TagLib native calls in AudioMetadataReader, SongMetadataEditor, ReplayGainManager, and LyricsRepositoryImpl to duplicated unowned descriptors (dup().detachFd()).</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_improvements">
+        <item>Fixed critical startup and library scan crashes introduced in 0.8.1 for stable playback and library browsing.</item>
+        <item>Improved resilience when inspecting corrupted or incomplete audio metadata files.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_under_the_hood">
+        <item>Hardened media descriptor lifecycle management and error recovery inside AudioMetadataReader and MusicService.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v081_improvements">
         <item>Updated the Home changelog sheet with the latest releases, tablet improvements, and batch lyrics tools.</item>
     </string-array>
@@ -536,5 +581,20 @@ Backslash (\) can be used to escape character delimiters.</string>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v079_under_the_hood">
         <item>Consolidated Room schema exports and resolved Kotlin compilation issues across playback, equalizer, and embedded lyrics components.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_improvements">
+        <item>Persisted MediaStore generation snapshots across launches so reopening the app no longer triggers redundant library rescans.</item>
+        <item>Improved GitHub release asset selection to match universal or device-ABI release APKs reliably.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_under_the_hood">
+        <item>Decoupled Navidrome and Jellyfin cover downloads from image decoding threads and added request deduplication.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_whats_new">
+        <item>Completed the rebrand to FabiPlayer (com.fabian.player) with GitHub Releases update channels.</item>
+        <item>Added line-by-line AI lyrics translation and phonetic pronunciation across supported target languages.</item>
+        <item>Enabled smooth app-wide album art theme transitions with configurable duration in Appearance settings.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_improvements">
+        <item>Added tablet and large-screen compatibility declarations, universal ABI packaging, and constrained wide-screen lyrics layout.</item>
     </string-array>
 </resources>

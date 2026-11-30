@@ -1044,6 +1044,10 @@ class MusicRepositoryImpl @Inject constructor(
         return lyricsRepository.fetchFromRemote(song)
     }
 
+    override suspend fun getSyncedLyricsFromRemote(song: Song): Result<Pair<Lyrics, String>> {
+        return lyricsRepository.fetchSyncedFromRemote(song)
+    }
+
     override suspend fun searchRemoteLyrics(song: Song): Result<Pair<String, List<LyricsSearchResult>>> {
         return lyricsRepository.searchRemote(song)
     }

@@ -73,7 +73,7 @@ import com.fabian.player.presentation.components.resolveNavBarSurfaceHeight
 import com.fabian.player.presentation.components.rememberSyncedSliderState
 import androidx.compose.ui.res.stringResource
 
-const val DEFAULT_NAV_BAR_CORNER_RADIUS = 28f
+const val DEFAULT_NAV_BAR_CORNER_RADIUS = 32f
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

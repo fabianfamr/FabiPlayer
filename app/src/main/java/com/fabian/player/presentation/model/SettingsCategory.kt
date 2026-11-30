@@ -44,12 +44,6 @@ enum class SettingsCategory(
         subtitleRes = R.string.settings_category_equalizer_subtitle,
         icon = Icons.Rounded.GraphicEq
     ),
-    AI(
-        id = "ai",
-        titleRes = R.string.settings_category_ai_title,
-        subtitleRes = R.string.settings_category_ai_subtitle,
-        icon = Icons.Rounded.AutoAwesome
-    ),
     BEHAVIOR(
         id = "behavior",
         titleRes = R.string.settings_category_behavior_title,
@@ -74,13 +68,6 @@ enum class SettingsCategory(
         subtitleRes = R.string.settings_category_device_capabilities_subtitle,
         icon = Icons.Rounded.DeveloperBoard
     ),
-    ABOUT(
-        id = "about",
-        titleRes = R.string.settings_category_about_title,
-        subtitleRes = R.string.settings_category_about_subtitle,
-        icon = Icons.Rounded.Info
-    );
-
     companion object {
         fun fromId(id: String): SettingsCategory? = entries.find { it.id == id }
     }

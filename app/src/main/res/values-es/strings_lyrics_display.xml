@@ -56,6 +56,7 @@
     <string name="lyrics_ai_translate_success_free">Letra traducida</string>
     <string name="lyrics_ai_translate_fallback">Falló Gemini (%1$s); se usó el traductor gratuito</string>
     <string name="lyrics_ai_translate_failed">No se pudo traducir la letra en este momento</string>
+    <string name="lyrics_ai_already_in_target_language">La letra ya está en el idioma seleccionado</string>
     <string name="lyrics_more_auto_translate">Traducir letras automáticamente</string>
 
     <!-- Búsqueda y traducción masiva de letras -->
@@ -63,20 +64,20 @@
     <string name="lyrics_batch_translate_subtitle">Traduce y guarda de forma permanente todas las letras (%1$s) para que la app las recuerde</string>
     <string name="lyrics_batch_translate_preparing">Revisando las canciones con letra de tu biblioteca…</string>
     <string name="lyrics_batch_translate_progress">Traduciendo %1$d / %2$d · %3$s</string>
-    <string name="lyrics_batch_translate_stats">Nuevas: %1$d · Guardadas: %2$d · Fallidas: %3$d</string>
+    <string name="lyrics_batch_translate_stats">Nuevas: %1$d · Omitidas/guardadas: %2$d · Fallidas: %3$d</string>
     <string name="lyrics_batch_translate_no_lyrics">No se encontraron canciones con letra para traducir</string>
-    <string name="lyrics_batch_translate_complete">Traducción finalizada: %1$d traducidas, %2$d ya guardadas, %3$d fallidas</string>
+    <string name="lyrics_batch_translate_complete">Traducción finalizada: %1$d traducidas, %2$d ya guardadas o en el mismo idioma, %3$d fallidas</string>
     <string name="lyrics_batch_translate_cancelled">Traducción cancelada (%1$d traducidas)</string>
     <string name="lyrics_batch_fetch_title">Buscar letras faltantes</string>
-    <string name="lyrics_batch_fetch_subtitle">Busca y guarda la letra de todas las canciones que aún no tienen</string>
-    <string name="lyrics_batch_fetch_preparing">Buscando canciones sin letra en tu biblioteca…</string>
+    <string name="lyrics_batch_fetch_subtitle">Busca y guarda letras sincronizadas para todas las canciones que aún no tienen</string>
+    <string name="lyrics_batch_fetch_preparing">Buscando canciones sin letra sincronizada en tu biblioteca…</string>
     <string name="lyrics_batch_fetch_progress">Buscando %1$d / %2$d · %3$s</string>
     <string name="lyrics_batch_fetch_stats">Encontradas: %1$d · Sin resultado: %2$d</string>
-    <string name="lyrics_batch_fetch_none_missing">¡Todas las canciones ya tienen letra!</string>
-    <string name="lyrics_batch_fetch_complete">Búsqueda finalizada: %1$d encontradas, %2$d sin resultado</string>
+    <string name="lyrics_batch_fetch_none_missing">¡Todas las canciones ya tienen letra sincronizada!</string>
+    <string name="lyrics_batch_fetch_complete">Búsqueda finalizada: %1$d sincronizadas encontradas, %2$d sin resultado</string>
     <string name="lyrics_batch_fetch_cancelled">Búsqueda cancelada (%1$d encontradas)</string>
     <string name="lyrics_batch_fetch_failed">No se pudo completar la búsqueda de letras faltantes</string>
     <string name="lyrics_batch_fetch_enable_dialog_title">¿Activar búsqueda de letras en línea?</string>
-    <string name="lyrics_batch_fetch_enable_dialog_body">La búsqueda de letras en línea está desactivada. FabiPlayer la activará para buscar en LRCLIB las canciones que no tengan letra local.</string>
+    <string name="lyrics_batch_fetch_enable_dialog_body">La búsqueda de letras en línea está desactivada. FabiPlayer la activará para buscar en LRCLIB letras sincronizadas para las canciones que no tengan una localmente.</string>
     <string name="lyrics_batch_fetch_enable_confirm">Activar y buscar</string>
 </resources>

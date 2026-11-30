@@ -476,7 +476,7 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_070_fixes">
         <item>Se añadieron metadatos de F-Droid, metadatos de tienda de Fastlane, notas de privacidad, notas de seguridad, documentación de dependencias y licencias, y guías para colaboradores.</item>
         <item>Las compilaciones de lanzamiento permanecen sin firmar cuando faltan las claves de firma locales.</item>
-        <item>Se añadió pixelplayer.disableReleaseSigning=true para compilaciones de verificación sin firmar y deterministas.</item>
+        <item>Se añadió fabiplayer.disableReleaseSigning=true para compilaciones de verificación sin firmar y deterministas.</item>
         <item>Se documentó el rastro de licencias de recursos y dependencias, incluidos los artefactos Maven nativos o binarios y las dependencias de JitPack.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_070_added">
@@ -514,6 +514,51 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_improvements">
+        <item>Las canciones que ya están en el idioma de traducción configurado ahora se omiten automáticamente para evitar el consumo innecesario de tokens y solicitudes.</item>
+        <item>En canciones bilingües o multilingües, solo se omiten las líneas que ya están en tu idioma y se traducen únicamente los versos extranjeros o mixtos.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
+        <item>Se añadió filtrado previo por escritura y marcadores lingüísticos exclusivos en LyricsTranslatorService, LyricsStateHolder y BatchLyricsManager, evitando reintentos redundantes de respaldo y textos duplicados.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_improvements">
+        <item>Se movió la opción Letras animadas fuera de la zona experimental hacia los ajustes de Reproducción &gt; Letras.</item>
+        <item>Se optimizaron el desplazamiento, el escalado de enfoque, el desenfoque de profundidad y las burbujas instrumentales para lograr animaciones mucho más fluidas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_under_the_hood">
+        <item>Se consolidaron las transformaciones de cada línea en una única capa gráfica, se añadió caché compartida cuantizada de RenderEffect para el desenfoque, se eliminaron observadores por fotograma en líneas inactivas y se suprimieron las asignaciones de rutas en BubblesLine.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_improvements">
+        <item>La búsqueda masiva de letras ahora guarda exclusivamente letras sincronizadas y busca versiones sincronizadas para canciones que solo tenían texto estático.</item>
+        <item>Las búsquedas en LRCLIB priorizan siempre las letras sincronizadas frente al texto plano y admiten formatos de marca de tiempo LRC más flexibles.</item>
+        <item>Se actualizó el registro de cambios de Inicio con el historial completo desde la versión 0.7.0 hasta la 0.8.5.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_under_the_hood">
+        <item>Se añadió filtrado estricto de letras sincronizadas en BatchLyricsManager y LyricsRepositoryImpl, se unificó la tolerancia de duración para letras sincronizadas y se recopilaron todas las estrategias paralelas de LRCLIB antes de ordenar resultados.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_improvements">
+        <item>Se mejoró la estabilidad de la traducción de letras con IA y del traductor automático para que siga funcionando tras varios usos seguidos.</item>
+        <item>Las canciones con dos o más idiomas ahora traducen todos los idiomas presentes, tanto en líneas distintas como mezclados en la misma línea.</item>
+        <item>Las opciones manuales de "Traducir" y "Volver a traducir" ahora reemplazan correctamente traducciones guardadas incompletas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
+        <item>Se añadió deduplicación de versos, reintentos con espera controlada, respaldo entre modelos Gemini y rotación entre servidores de traducción.</item>
+        <item>Se incorporó segmentación por escritura y verificación por cláusulas para traducir letras multilingües sin alterar la fonética.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_improvements">
+        <item>Se corrigieron los cierres inesperados por descriptores nativos al leer y editar etiquetas de audio, carátulas y ReplayGain en Android 11 o superior.</item>
+        <item>Se eliminaron referencias residuales de paquetes antiguos en esquemas de base de datos y configuración.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_under_the_hood">
+        <item>Se migraron las llamadas nativas de TagLib en AudioMetadataReader, SongMetadataEditor, ReplayGainManager y LyricsRepositoryImpl al uso seguro de descriptores duplicados (dup().detachFd()).</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_improvements">
+        <item>Se corrigieron los cierres críticos al iniciar la aplicación y escanear la biblioteca detectados en la versión 0.8.1.</item>
+        <item>Se mejoró la estabilidad al analizar archivos con metadatos dañados o incompletos.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_under_the_hood">
+        <item>Se reforzó el ciclo de vida de los descriptores de archivo y el manejo de errores en AudioMetadataReader y MusicService.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v081_improvements">
         <item>Se actualizó el registro de cambios de Inicio con las últimas versiones, mejoras en tablet y herramientas masivas de letras.</item>
     </string-array>
@@ -532,6 +577,21 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     </string-array>
     <string-array name="presentation_batch_g_changelog_v079_under_the_hood">
         <item>Se consolidaron los esquemas exportados de Room y se corrigieron errores de compilación en reproducción, ecualizador y letras embebidas.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_improvements">
+        <item>Se guardó el estado de generación de MediaStore entre sesiones para evitar reescaneos innecesarios al volver a abrir la aplicación.</item>
+        <item>Se corrigió la selección de archivos de actualización en GitHub Releases según la arquitectura del dispositivo.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_under_the_hood">
+        <item>Se separaron las descargas de carátulas de Navidrome y Jellyfin de los hilos de decodificación de imágenes con deduplicación de solicitudes.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_whats_new">
+        <item>Cambio completo de identidad a FabiPlayer (com.fabian.player) con canales de actualización mediante GitHub Releases.</item>
+        <item>Traducción de letras línea por línea con IA y pronunciación fonética adaptada al idioma seleccionado.</item>
+        <item>Transiciones suaves de color en toda la aplicación basadas en la carátula en reproducción con duración configurable.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_improvements">
+        <item>Compatibilidad mejorada para tablets y pantallas grandes, compilación universal por ABI y ancho optimizado para letras en pantalla completa.</item>
     </string-array>
     <string name="selection_select_between">Seleccionar todo entre pistas seleccionadas</string>
 </resources>

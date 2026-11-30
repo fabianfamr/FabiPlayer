@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
@@ -211,20 +211,6 @@ fun ExperimentalSettingsScreen(
                                 it.delayAll || it.delayAlbumCarousel || it.delaySongMetadata || it.delayProgressBar || it.delayControls
                             }
                             val canUseTriggerMode = isAnyDelayEnabled && placeholdersEnabled
-
-                            SwitchSettingItem(
-                                title = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_title),
-                                subtitle = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_subtitle),
-                                checked = uiState.useAnimatedLyrics,
-                                onCheckedChange = settingsViewModel::setUseAnimatedLyrics,
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Rounded.MusicNote,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.secondary
-                                    )
-                                }
-                            )
 
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceContainer,

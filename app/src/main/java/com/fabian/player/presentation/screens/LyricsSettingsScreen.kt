@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Translate
@@ -70,6 +71,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -272,6 +274,19 @@ fun LyricsSettingsScreen(
                             Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.secondary)
                         },
                         modifier = Modifier.settingHighlight("item_lyrics_background_vocals", highlightKey)
+                    )
+
+                    SwitchSettingItem(
+                        title = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_title),
+                        subtitle = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_subtitle),
+                        checked = uiState.useAnimatedLyrics,
+                        onCheckedChange = settingsViewModel::setUseAnimatedLyrics,
+                        leadingIcon = {
+                            Icon(Icons.Rounded.Lyrics, null, tint = MaterialTheme.colorScheme.secondary)
+                        },
+                        modifier = Modifier
+                            .settingHighlight("item_lyrics_animated", highlightKey)
+                            .testTag("lyrics_animated_switch")
                     )
 
                     val blurAvailable = uiState.useAnimatedLyrics

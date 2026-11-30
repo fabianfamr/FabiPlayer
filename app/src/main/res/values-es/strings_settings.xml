@@ -178,7 +178,7 @@
     <string name="setcat_lyrics_font_size_title">Tamaño de las letras</string>
     <string name="setcat_lyrics_font_size_subtitle">Tamaño del texto para letras sincronizadas y sin sincronizar</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Activa Letras animadas en los ajustes de Experimental para usar este efecto.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Activa Letras animadas arriba para usar este efecto.</string>
     <string name="setcat_maintenance">Mantenimiento</string>
     <string name="setcat_min_song_duration">Duración mínima de canción</string>
     <string name="setcat_min_tracks_per_album">Número mínimo de pistas por álbum</string>

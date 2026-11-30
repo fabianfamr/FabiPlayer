@@ -112,6 +112,9 @@ constructor(
         "cloud_download_export_tree_name",
         "listenbrainz_token",
         "lastfm_session_key",
+        // M3U sync tree URI is device-specific and should not be restored to another device
+        // without proper permission grants; see M3uSyncPreferences for device-specific storage.
+        "m3u_sync_config_v1",
         // Update settings describe this install (F-Droid vs. GitHub signed), not user taste;
         // restoring them onto the other channel's install would offer a cross-signed update.
         PreferencesKeys.UPDATE_CHANNEL.name,
@@ -1730,7 +1733,7 @@ constructor(
 
     val animatedLyricsBlurStrengthFlow: Flow<Float> = dataStore.data
         .map { preferences ->
-            preferences[PreferencesKeys.ANIMATED_LYRICS_BLUR_STRENGTH] ?: 2.5f
+            preferences[PreferencesKeys.ANIMATED_LYRICS_BLUR_STRENGTH] ?: 1.5f
         }
 
     suspend fun setAnimatedLyricsBlurStrength(strength: Float) {

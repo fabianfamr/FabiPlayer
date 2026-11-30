@@ -86,8 +86,8 @@
     <string name="presentation_batch_f_accuracy_summary_precise">%1$d • Precise</string>
 
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">PlayerUI loading tweaks</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Animated Lyrics (High-end devices)</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Uses spring animations and visual effects for lyrics. May cause frame drops on low-end devices.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Animated lyrics</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Adds smooth focus scaling, spring scrolling, and depth transitions to synced lyrics.</string>
     <string name="presentation_batch_f_exp_lyric_blur_title">Lyric Blur Effect</string>
     <string name="presentation_batch_f_exp_lyric_blur_subtitle">Applies a depth-of-field blur to inactive lyrics.</string>
     <string name="presentation_batch_f_exp_blur_strength">Blur Strength</string>

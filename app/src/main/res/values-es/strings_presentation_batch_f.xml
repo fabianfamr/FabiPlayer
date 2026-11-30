@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Resolución de la carátula del álbum</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Retrasar la carátula del álbum y el carrusel hasta que el panel esté expandido.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Carrusel de álbumes</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Usa animaciones con resorte y efectos visuales para las letras. Puede causar caídas de FPS en dispositivos modestos.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Letras animadas (dispositivos potentes)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Aplica desplazamiento suave con resorte, escala de enfoque y transiciones de profundidad en letras sincronizadas.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Letras animadas</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Usar el umbral de cierre para volver a los marcadores de posición al colapsar.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Aplicar también al cerrar el reproductor</string>
     <string name="presentation_batch_f_exp_blur_strength">Intensidad del desenfoque</string>

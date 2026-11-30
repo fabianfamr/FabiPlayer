@@ -64,6 +64,54 @@ data class ChangelogVersion(
 @Composable
 private fun changelogVersions(): List<ChangelogVersion> = listOf(
     ChangelogVersion(
+        version = "0.8.7",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v087_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v087_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.6",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v086_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v086_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.5",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v085_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v085_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.4",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v084_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v084_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.3",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v083_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v083_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.2",
+        date = "2026-11-29",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v082_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v082_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
         version = "0.8.1",
         date = "2026-11-29",
         sections = listOf(
@@ -100,6 +148,22 @@ private fun changelogVersions(): List<ChangelogVersion> = listOf(
         sections = listOf(
             ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v072_improvements),
             ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v072_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.7.1",
+        date = "2026-11-26",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v071_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v071_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.7.0",
+        date = "2026-11-25",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_whats_new, R.array.presentation_batch_g_changelog_v070_whats_new),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v070_improvements)
         )
     ),
     ChangelogVersion(

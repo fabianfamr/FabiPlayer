@@ -104,7 +104,8 @@ class BatchLyricsManager @Inject constructor(
                 val allSongs = musicRepository.getAllSongsOnce()
                 val sourcePref = userPreferencesRepository.lyricsSourcePreferenceFlow.first()
                 val missingSongs = allSongs.filter { song ->
-                    lyricsRepository.getStoredLyrics(song) == null
+                    val stored = lyricsRepository.getStoredLyrics(song)
+                    stored == null || stored.first.synced.isNullOrEmpty()
                 }
 
                 if (missingSongs.isEmpty()) {
@@ -125,10 +126,14 @@ class BatchLyricsManager @Inject constructor(
                     )
 
                     val localFound = runCatching {
-                        lyricsRepository.getLocalOrStoredLyrics(song, sourcePref)
+                        lyricsRepository.getLocalOrStoredLyrics(
+                            song = song,
+                            sourcePreference = sourcePref,
+                            requireSynced = true
+                        )
                     }.getOrNull()
 
-                    if (localFound != null) {
+                    if (localFound != null && !localFound.first.synced.isNullOrEmpty()) {
                         val (lyrics, raw) = localFound
                         song.id.toLongOrNull()?.let { numericId ->
                             runCatching { musicRepository.updateLyrics(numericId, raw) }
@@ -138,11 +143,11 @@ class BatchLyricsManager @Inject constructor(
                         _songLyricsUpdates.tryEmit(song.id to lyrics)
                     } else {
                         val remoteResult = runCatching {
-                            musicRepository.getLyricsFromRemote(song)
+                            musicRepository.getSyncedLyricsFromRemote(song)
                         }.getOrElse { Result.failure(it) }
 
                         val fetchedPair = remoteResult.getOrNull()
-                        if (fetchedPair != null) {
+                        if (fetchedPair != null && !fetchedPair.first.synced.isNullOrEmpty()) {
                             val (lyrics, raw) = fetchedPair
                             song.id.toLongOrNull()?.let { numericId ->
                                 runCatching { musicRepository.updateLyrics(numericId, raw) }
@@ -230,8 +235,9 @@ class BatchLyricsManager @Inject constructor(
                     return@launch
                 }
 
+                var consecutiveFailures = 0
                 songsWithBaseLyrics.forEachIndexed { index, (song, baseLyrics) ->
-                    if (!isActive) return@forEachIndexed
+                    if (!isActive || consecutiveFailures >= MAX_CONSECUTIVE_TRANSLATE_FAILURES) return@forEachIndexed
                     _translateProgress.value = BatchTranslateLyricsProgress(
                         isRunning = true,
                         current = index + 1,
@@ -254,6 +260,7 @@ class BatchLyricsManager @Inject constructor(
 
                     if (cached != null) {
                         alreadyCachedCount++
+                        consecutiveFailures = 0
                         _songLyricsUpdates.tryEmit(song.id to cached)
                     } else {
                         val outcome = runCatching {
@@ -268,14 +275,24 @@ class BatchLyricsManager @Inject constructor(
                             )
                         }.getOrElse { Result.failure(it) }
 
+                        var didNetworkTranslate = false
                         outcome.onSuccess {
-                            translatedCount++
+                            if (it.skippedSameLanguage || it.fromCache) {
+                                alreadyCachedCount++
+                            } else {
+                                translatedCount++
+                                didNetworkTranslate = true
+                            }
+                            consecutiveFailures = 0
                             _songLyricsUpdates.tryEmit(song.id to it.lyrics)
-                        }.onFailure {
+                        }.onFailure { error ->
+                            if (error is CancellationException) throw error
                             failedCount++
+                            consecutiveFailures++
+                            Timber.tag(TAG).w(error, "Batch translation failed for ${song.title}")
                         }
 
-                        if (index < songsWithBaseLyrics.lastIndex) {
+                        if (didNetworkTranslate && index < songsWithBaseLyrics.lastIndex && consecutiveFailures < MAX_CONSECUTIVE_TRANSLATE_FAILURES) {
                             delay(TRANSLATE_SPACING_MS)
                         }
                     }
@@ -322,6 +339,7 @@ class BatchLyricsManager @Inject constructor(
     companion object {
         private const val TAG = "BatchLyricsManager"
         private const val REMOTE_FETCH_SPACING_MS = 350L
-        private const val TRANSLATE_SPACING_MS = 250L
+        private const val TRANSLATE_SPACING_MS = 650L
+        private const val MAX_CONSECUTIVE_TRANSLATE_FAILURES = 3
     }
 }

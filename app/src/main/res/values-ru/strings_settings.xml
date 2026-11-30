@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">Экспорт .pxpl</string>
     <string name="backup_dialog_creating">Создание резервной копии</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">Размер текста</string>
     <string name="setcat_lyrics_font_size_subtitle">Размер синхронизированного и обычного текста песен</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Чтобы использовать этот эффект, включите «Анимированный текст» в разделе «Экспериментальные функции».</string>
+    <string name="setcat_lyrics_blur_requires_animated">Чтобы использовать этот эффект, включите «Анимированный текст» выше.</string>
     <string name="setcat_reset_imported_lyrics_title">Сбросить импортированные тексты</string>
     <string name="setcat_restore_backup_section">Восстановление резервной копии</string>
     <string name="setcat_select_export">Выбрать и экспортировать</string>

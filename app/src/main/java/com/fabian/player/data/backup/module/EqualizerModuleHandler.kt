@@ -45,6 +45,19 @@ class EqualizerModuleHandler @Inject constructor(
 
     companion object {
         val EQUALIZER_KEYS = setOf(
+            "equalizer_enabled",
+            "equalizer_preset",
+            "equalizer_custom_bands",
+            "bass_boost_strength",
+            "virtualizer_strength",
+            "bass_boost_enabled",
+            "virtualizer_enabled",
+            "loudness_enhancer_enabled",
+            "loudness_enhancer_strength",
+            "bass_boost_dismissed",
+            "virtualizer_dismissed",
+            "loudness_dismissed",
+            "equalizer_view_mode",
             "custom_presets_json",
             "pinned_presets_json"
         )

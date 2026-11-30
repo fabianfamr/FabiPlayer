@@ -15,7 +15,8 @@ interface LyricsRepository {
      */
     suspend fun getLocalOrStoredLyrics(
         song: Song,
-        sourcePreference: LyricsSourcePreference = LyricsSourcePreference.EMBEDDED_FIRST
+        sourcePreference: LyricsSourcePreference = LyricsSourcePreference.EMBEDDED_FIRST,
+        requireSynced: Boolean = false
     ): Pair<Lyrics, String>?
 
     /**
@@ -36,6 +37,12 @@ interface LyricsRepository {
      * Fetch lyrics from remote API and save to database.
      */
     suspend fun fetchFromRemote(song: Song): Result<Pair<Lyrics, String>>
+
+    /**
+     * Fetch strictly synchronized lyrics from remote API and save to database.
+     * Static/plain-only results are rejected without modifying stored lyrics.
+     */
+    suspend fun fetchSyncedFromRemote(song: Song): Result<Pair<Lyrics, String>>
     
     /**
      * Search for lyrics on remote API and return multiple results.

@@ -90,7 +90,7 @@
     <string name="setcat_lyrics_font_size_title">Tamanho das letras</string>
     <string name="setcat_lyrics_font_size_subtitle">Tamanho do texto para letras sincronizadas e simples</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Ative Letras animadas nas configurações Experimentais para usar este efeito.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Ative Letras animadas acima para usar este efeito.</string>
     <string name="setcat_global_theme">Tema global</string>
     <string name="setcat_app_language_label">Idioma do aplicativo</string>
     <string name="setcat_app_language_desc">Escolha o idioma usado na interface do aplicativo.</string>

@@ -96,7 +96,7 @@
     <string name="setcat_lyrics_font_size_title">Lyrics size</string>
     <string name="setcat_lyrics_font_size_subtitle">Text size for synced and plain lyrics</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Turn on Animated lyrics in Experimental settings to use this effect.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Turn on Animated lyrics above to use this effect.</string>
 
     <string name="setcat_global_theme">Global Theme</string>
     <string name="setcat_app_language_label">App Language</string>

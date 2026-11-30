@@ -305,6 +305,20 @@ object SettingsRegistry {
                 onToggle = { viewModel, checked -> viewModel.setShowLyricsBackgroundVocals(checked) }
             ),
             SettingSpec(
+                id = "lyrics_animated",
+                itemKey = "item_lyrics_animated",
+                titleRes = R.string.presentation_batch_f_exp_animated_lyrics_title,
+                subtitleRes = R.string.presentation_batch_f_exp_animated_lyrics_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf(
+                    "animated lyrics", "lyrics motion", "spring", "focus", "letras animadas", "animación"
+                ),
+                getValue = { it.useAnimatedLyrics },
+                onToggle = { viewModel, checked -> viewModel.setUseAnimatedLyrics(checked) }
+            ),
+            SettingSpec(
                 id = "lyrics_animated_blur",
                 itemKey = "item_lyrics_animated_blur",
                 titleRes = R.string.presentation_batch_f_exp_lyric_blur_title,
@@ -373,24 +387,25 @@ object SettingsRegistry {
                 keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras", "ia")
             ),
 
-            // --- AI CATEGORY ---
+            // --- LYRICS AI SUB-SETTINGS (within PLAYBACK) ---
+            // These are now under Playback > Lyrics settings, no separate AI category.
             SettingSpec(
-                id = "ai_gemini_key",
-                itemKey = "item_ai_gemini_key",
+                id = "lyrics_ai_gemini_key",
+                itemKey = "item_lyrics_ai_gemini_key",
                 titleRes = R.string.lyrics_ai_gemini_key_title,
                 subtitleRes = R.string.lyrics_ai_gemini_key_dialog_title,
-                category = SettingsCategory.AI,
-                subscreenRoute = Screen.AiSettings.createRoute(),
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("gemini", "api key", "ai", "ia", "clave", "google ai studio")
             ),
             SettingSpec(
-                id = "ai_gemini_model",
-                itemKey = "item_ai_gemini_model",
+                id = "lyrics_ai_gemini_model",
+                itemKey = "item_lyrics_ai_gemini_model",
                 titleRes = R.string.lyrics_ai_gemini_model_title,
                 subtitleRes = R.string.lyrics_ai_gemini_model_dialog_title,
-                category = SettingsCategory.AI,
-                subscreenRoute = Screen.AiSettings.createRoute(),
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("gemini", "model", "modelo", "ai", "ia", "flash", "pro")
             ),
@@ -1072,13 +1087,14 @@ object SettingsRegistry {
             ),
 
             // --- ABOUT ---
+            // about_app now directly navigates to About screen; Updates kept under separate route.
             SettingSpec(
                 id = "about_app",
                 itemKey = "item_about_app",
                 titleRes = R.string.setcat_about_fabiplayer_title,
                 subtitleRes = R.string.setcat_about_fabiplayer_subtitle,
-                category = SettingsCategory.ABOUT,
-                subscreenRoute = Screen.SettingsCategory.createRoute("about"),
+                category = SettingsCategory.PLAYBACK, // fallback category since ABOUT enum entry was removed
+                subscreenRoute = Screen.About.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("version", "credits", "about", "info", "app")
             ),
@@ -1087,7 +1103,7 @@ object SettingsRegistry {
                 itemKey = "item_updates",
                 titleRes = R.string.updates_title,
                 subtitleRes = R.string.updates_settings_subtitle,
-                category = SettingsCategory.ABOUT,
+                category = SettingsCategory.PLAYBACK, // fallback category
                 subscreenRoute = Screen.Updates.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("update", "upgrade", "version", "alpha", "stable", "f-droid", "github", "channel")

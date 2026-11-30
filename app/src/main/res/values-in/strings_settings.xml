@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">Ekspor .pxpl</string>
     <string name="backup_dialog_creating">Creating Backup</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">Ukuran lirik</string>
     <string name="setcat_lyrics_font_size_subtitle">Ukuran teks untuk lirik tersinkron dan biasa</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Aktifkan Lirik Animasi di pengaturan Eksperimental untuk menggunakan efek ini.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Aktifkan Lirik Animasi di atas untuk menggunakan efek ini.</string>
     <string name="setcat_reset_imported_lyrics_title">Reset Lirik yang Diimpor</string>
     <string name="setcat_restore_backup_section">Pulihkan Cadangan</string>
     <string name="setcat_select_export">Pilih &amp; Ekspor</string>

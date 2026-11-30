@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Albüm Kapağı Çözünürlüğü</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Panel genişletilene kadar albüm kapağını ve atlıkarıncayı geciktirin.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Albüm atlıkarıncası</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Şarkı sözleri için yay animasyonları ve görsel efektler kullanır. Düşük donanımlı cihazlarda kare düşmelerine yol açabilir.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Animasyonlu Şarkı Sözleri (Üst seviye cihazlar)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Eşzamanlı şarkı sözlerine akıcı yay kaydırması, odak ölçeklemesi ve derinlik geçişleri ekler.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Animasyonlu Şarkı Sözleri</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Daraltılırken yer tutuculara geri dönmek için kapatma eşiğini kullanın.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Oynatıcı kapatıldığında da uygula</string>
     <string name="presentation_batch_f_exp_blur_strength">Bulanıklık Derecesi</string>

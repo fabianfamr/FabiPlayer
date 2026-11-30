@@ -307,9 +307,9 @@ fun EmbeddedLyricsPane(
     val animatedLyricsBlurEnabled by animatedLyricsBlurEnabledFlow.collectAsStateWithLifecycle(initialValue = true)
 
     val animatedLyricsBlurStrengthFlow = remember(context) {
-        context.dataStore.data.map { it[floatPreferencesKey("animated_lyrics_blur_strength")] ?: 2.5f }
+        context.dataStore.data.map { it[floatPreferencesKey("animated_lyrics_blur_strength")] ?: 1.5f }
     }
-    val animatedLyricsBlurStrength by animatedLyricsBlurStrengthFlow.collectAsStateWithLifecycle(initialValue = 2.5f)
+    val animatedLyricsBlurStrength by animatedLyricsBlurStrengthFlow.collectAsStateWithLifecycle(initialValue = 1.5f)
 
     val lyricsWordHighlightStyleFlow = remember(context) {
         context.dataStore.data.map { LyricsWordHighlightStyle.fromStorage(it[LYRICS_WORD_HIGHLIGHT_STYLE_KEY]) }
@@ -367,8 +367,15 @@ fun EmbeddedLyricsPane(
     val syncedListState = rememberLazyListState(initialFirstVisibleItemIndex = currentLineIndex)
     val staticListState = rememberLazyListState()
 
-    val resolvedAutoscrollSpec: AnimationSpec<Float> = remember(autoscrollAnimationSpec) {
-        autoscrollAnimationSpec ?: tween(durationMillis = 350, easing = FastOutSlowInEasing)
+    val resolvedAutoscrollSpec: AnimationSpec<Float> = remember(autoscrollAnimationSpec, useAnimatedLyrics) {
+        autoscrollAnimationSpec ?: if (useAnimatedLyrics) {
+            spring(
+                stiffness = 280f,
+                dampingRatio = 0.90f
+            )
+        } else {
+            tween(durationMillis = 350, easing = FastOutSlowInEasing)
+        }
     }
 
     val clipboardManager = LocalClipboard.current

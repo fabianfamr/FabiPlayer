@@ -37,8 +37,8 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Resolusi Sampul Album</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Tunda sampul album dan karousel sampai panel mengembang.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Karousel album</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Menggunakan animasi spring dan efek visual untuk lirik. Mungkin menyebabkan penurunan frame pada perangkat kelas rendah.</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_title">Lirik Animasi (Perangkat kelas atas)</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Menambahkan gulir pegas yang halus, skala fokus, dan transisi kedalaman pada lirik tersinkron.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_title">Lirik Animasi</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Gunakan ambang batas penutupan untuk beralih kembali to placeholder saat menutup.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Juga terapkan pada penutupan pemutar</string>
     <string name="presentation_batch_f_exp_blur_strength">Kekuatan Buram</string>

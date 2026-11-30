@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_confirm_export_pxpl">Esporta .pxpl</string>
     <string name="backup_dialog_creating">Creazione backup</string>
@@ -222,7 +222,7 @@
     <string name="setcat_lyrics_font_size_title">Dimensione testi</string>
     <string name="setcat_lyrics_font_size_subtitle">Dimensione del testo per testi sincronizzati e semplici</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Attiva Testi animati nelle impostazioni Sperimentale per usare questo effetto.</string>
+    <string name="setcat_lyrics_blur_requires_animated">Attiva Testi animati qui sopra per usare questo effetto.</string>
     <string name="setcat_reset_imported_lyrics_title">Reimposta testi importati</string>
     <string name="setcat_restore_backup_section">Ripristina backup</string>
     <string name="setcat_select_export">Seleziona ed esporta</string>
