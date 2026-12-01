@@ -645,4 +645,11 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se habilitó la rotación horizontal de la pantalla en toda la aplicación.</item>
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
+
+    <!-- 0.9.2 -->
+    <string-array name="presentation_batch_g_changelog_v092_improvements">
+        <item>La búsqueda automática de letras faltantes y la traducción masiva de letras ahora se ejecutan en segundo plano mediante WorkManager para no detenerse al cerrar la aplicación.</item>
+        <item>Se añadió un botón visible para borrar y restablecer todas las letras descargadas, importadas y traducidas guardadas.</item>
+        <item>Se unificaron Letras animadas y el control de desenfoque en un único interruptor con deslizador de intensidad (0,0 desactiva el desenfoque).</item>
+    </string-array>
 </resources>

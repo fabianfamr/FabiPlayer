@@ -96,7 +96,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val MIN_LYRICS_BLUR_STRENGTH = 0.1f
+private const val MIN_LYRICS_BLUR_STRENGTH = 0f
 private const val MAX_LYRICS_BLUR_STRENGTH = 2f
 
 @Composable
@@ -110,8 +110,10 @@ fun LyricsSettingsScreen(
     val fetchProgress by settingsViewModel.batchFetchLyricsProgress.collectAsStateWithLifecycle()
     val translateProgress by settingsViewModel.batchTranslateLyricsProgress.collectAsStateWithLifecycle()
     var fontSizeDraft by remember(uiState.lyricsFontSizeSp) { mutableFloatStateOf(uiState.lyricsFontSizeSp) }
-    var blurStrengthDraft by remember(uiState.animatedLyricsBlurStrength) {
-        mutableFloatStateOf(uiState.animatedLyricsBlurStrength)
+    var blurStrengthDraft by remember(uiState.animatedLyricsBlurEnabled, uiState.animatedLyricsBlurStrength) {
+        mutableFloatStateOf(
+            if (uiState.animatedLyricsBlurEnabled) uiState.animatedLyricsBlurStrength else 0f
+        )
     }
     var showClearLyricsDialog by remember { mutableStateOf(false) }
     var showEnableExternalLyricsDialog by remember { mutableStateOf(false) }
@@ -289,42 +291,29 @@ fun LyricsSettingsScreen(
                             .testTag("lyrics_animated_switch")
                     )
 
-                    val blurAvailable = uiState.useAnimatedLyrics
-                    SwitchSettingItem(
-                        title = stringResource(R.string.presentation_batch_f_exp_lyric_blur_title),
-                        subtitle = if (blurAvailable) {
-                            stringResource(R.string.presentation_batch_f_exp_lyric_blur_subtitle)
-                        } else {
-                            stringResource(R.string.setcat_lyrics_blur_requires_animated)
-                        },
-                        checked = uiState.animatedLyricsBlurEnabled,
-                        onCheckedChange = settingsViewModel::setAnimatedLyricsBlurEnabled,
-                        enabled = blurAvailable,
-                        leadingIcon = {
-                            Icon(Icons.Rounded.BlurOn, null, tint = MaterialTheme.colorScheme.secondary)
-                        },
-                        modifier = Modifier.settingHighlight("item_lyrics_animated_blur", highlightKey)
-                    )
-
                     AnimatedVisibility(
-                        visible = blurAvailable && uiState.animatedLyricsBlurEnabled,
+                        visible = uiState.useAnimatedLyrics,
                         enter = fadeIn() + expandVertically(),
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         LyricsSliderItem(
                             title = stringResource(R.string.presentation_batch_f_exp_blur_strength),
                             subtitle = stringResource(R.string.presentation_batch_f_exp_blur_strength_subtitle),
-                            valueText = stringResource(
-                                R.string.presentation_batch_f_exp_blur_strength_value,
-                                blurStrengthDraft
-                            ),
+                            valueText = if (blurStrengthDraft < 0.05f) {
+                                stringResource(R.string.presentation_batch_f_exp_blur_strength_off)
+                            } else {
+                                stringResource(
+                                    R.string.presentation_batch_f_exp_blur_strength_value,
+                                    blurStrengthDraft
+                                )
+                            },
                             icon = Icons.Outlined.LinearScale,
                             value = blurStrengthDraft,
                             valueRange = MIN_LYRICS_BLUR_STRENGTH..MAX_LYRICS_BLUR_STRENGTH,
-                            steps = 18,
+                            steps = 19,
                             onValueChange = { blurStrengthDraft = it },
                             onValueChangeFinished = {
-                                settingsViewModel.setAnimatedLyricsBlurStrength(blurStrengthDraft)
+                                settingsViewModel.updateAnimatedLyricsBlurStrength(blurStrengthDraft)
                             }
                         )
                     }
@@ -498,14 +487,12 @@ fun LyricsSettingsScreen(
                         onCancel = settingsViewModel::cancelFetchMissingLyrics,
                         modifier = Modifier.settingHighlight("item_lyrics_fetch_missing", highlightKey)
                     )
-                    SettingsItem(
-                        title = stringResource(R.string.setcat_reset_imported_lyrics_title),
-                        subtitle = stringResource(R.string.setcat_reset_imported_lyrics_subtitle),
-                        leadingIcon = {
-                            Icon(Icons.Outlined.ClearAll, null, tint = MaterialTheme.colorScheme.secondary)
-                        },
-                        modifier = Modifier.settingHighlight("item_lyrics_reset_imported", highlightKey),
-                        onClick = { showClearLyricsDialog = true }
+                    ResetLyricsActionCard(
+                        title = stringResource(R.string.lyrics_reset_all_title),
+                        subtitle = stringResource(R.string.lyrics_reset_all_subtitle),
+                        buttonLabel = stringResource(R.string.lyrics_reset_all_button),
+                        onClick = { showClearLyricsDialog = true },
+                        modifier = Modifier.settingHighlight("item_lyrics_reset_imported", highlightKey)
                     )
                 }
             }
@@ -522,17 +509,24 @@ fun LyricsSettingsScreen(
     if (showClearLyricsDialog) {
         AlertDialog(
             icon = { Icon(Icons.Outlined.Warning, null) },
-            title = { Text(stringResource(R.string.dialog_reset_lyrics_title)) },
-            text = { Text(stringResource(R.string.dialog_cannot_undo)) },
+            title = { Text(stringResource(R.string.lyrics_reset_all_dialog_title)) },
+            text = { Text(stringResource(R.string.lyrics_reset_all_dialog_body)) },
             onDismissRequest = { showClearLyricsDialog = false },
             confirmButton = {
                 TextButton(
                     onClick = {
                         showClearLyricsDialog = false
+                        settingsViewModel.cancelFetchMissingLyrics()
+                        settingsViewModel.cancelTranslateAllLyrics()
                         playerViewModel.resetAllLyrics()
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.lyrics_reset_all_done),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 ) {
-                    Text(stringResource(R.string.confirm), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.lyrics_reset_all_button), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {
@@ -689,6 +683,64 @@ private fun BatchLyricsActionCard(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResetLyricsActionCard(
+    title: String,
+    subtitle: String,
+    buttonLabel: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.ClearAll,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.secondary
+            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            FilledTonalButton(
+                onClick = onClick,
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .testTag("lyrics_reset_all_button")
+            ) {
+                Text(
+                    text = buttonLabel,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }

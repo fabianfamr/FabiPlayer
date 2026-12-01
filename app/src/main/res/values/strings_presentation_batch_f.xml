@@ -87,12 +87,13 @@
 
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">PlayerUI loading tweaks</string>
     <string name="presentation_batch_f_exp_animated_lyrics_title">Animated lyrics</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Adds smooth focus scaling, spring scrolling, and depth transitions to synced lyrics.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Adds smooth spring scrolling, focus scaling, and inactive line depth blur to synced lyrics.</string>
     <string name="presentation_batch_f_exp_lyric_blur_title">Lyric Blur Effect</string>
     <string name="presentation_batch_f_exp_lyric_blur_subtitle">Applies a depth-of-field blur to inactive lyrics.</string>
     <string name="presentation_batch_f_exp_blur_strength">Blur Strength</string>
-    <string name="presentation_batch_f_exp_blur_strength_subtitle">Adjust the intensity of the blur effect.</string>
+    <string name="presentation_batch_f_exp_blur_strength_subtitle">Adjust inactive line blur intensity (0.0 disables blur).</string>
     <string name="presentation_batch_f_exp_blur_strength_value">%1$.1fx</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Off</string>
     <string name="presentation_batch_f_exp_step1_delay_header">Step 1 · Choose what to delay</string>
     <string name="presentation_batch_f_exp_delay_everything_title">Delay everything</string>
     <string name="presentation_batch_f_exp_delay_everything_subtitle">Hold the full player content until the sheet background is fully expanded.</string>

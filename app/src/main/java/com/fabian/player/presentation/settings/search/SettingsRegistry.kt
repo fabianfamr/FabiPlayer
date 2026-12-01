@@ -313,22 +313,11 @@ object SettingsRegistry {
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,
                 keywordsStatic = listOf(
-                    "animated lyrics", "lyrics motion", "spring", "focus", "letras animadas", "animación"
+                    "animated lyrics", "lyrics motion", "spring", "focus", "lyrics blur",
+                    "blur strength", "depth of field", "letras animadas", "animación", "desenfoque"
                 ),
                 getValue = { it.useAnimatedLyrics },
                 onToggle = { viewModel, checked -> viewModel.setUseAnimatedLyrics(checked) }
-            ),
-            SettingSpec(
-                id = "lyrics_animated_blur",
-                itemKey = "item_lyrics_animated_blur",
-                titleRes = R.string.presentation_batch_f_exp_lyric_blur_title,
-                subtitleRes = R.string.presentation_batch_f_exp_lyric_blur_subtitle,
-                category = SettingsCategory.PLAYBACK,
-                subscreenRoute = Screen.LyricsSettings.createRoute(),
-                type = SettingType.SWITCH,
-                keywordsStatic = listOf("lyrics blur", "animated blur", "depth of field", "blur strength"),
-                getValue = { it.animatedLyricsBlurEnabled },
-                onToggle = { viewModel, checked -> viewModel.setAnimatedLyricsBlurEnabled(checked) }
             ),
             SettingSpec(
                 id = "lyrics_auto_translate",
@@ -409,12 +398,15 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_reset_imported",
                 itemKey = "item_lyrics_reset_imported",
-                titleRes = R.string.setcat_reset_imported_lyrics_title,
-                subtitleRes = R.string.setcat_reset_imported_lyrics_subtitle,
+                titleRes = R.string.lyrics_reset_all_title,
+                subtitleRes = R.string.lyrics_reset_all_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("reset lyrics", "imported lyrics", "clear", "remove", "delete lyrics")
+                keywordsStatic = listOf(
+                    "reset lyrics", "imported lyrics", "clear", "remove", "delete lyrics",
+                    "borrar letras", "restablecer letras", "traducciones"
+                )
             ),
 
             // --- ACCOUNTS (grouped under Library) ---

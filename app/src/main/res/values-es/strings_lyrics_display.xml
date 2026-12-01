@@ -80,4 +80,13 @@
     <string name="lyrics_batch_fetch_enable_dialog_title">¿Activar búsqueda de letras en línea?</string>
     <string name="lyrics_batch_fetch_enable_dialog_body">La búsqueda de letras en línea está desactivada. FabiPlayer la activará para buscar en LRCLIB letras sincronizadas para las canciones que no tengan una localmente.</string>
     <string name="lyrics_batch_fetch_enable_confirm">Activar y buscar</string>
+    <string name="lyrics_batch_notification_channel">Búsqueda y traducción de letras</string>
+    <string name="lyrics_batch_fetch_notification_title">Buscando letras faltantes</string>
+    <string name="lyrics_batch_translate_notification_title">Traduciendo letras</string>
+    <string name="lyrics_reset_all_title">Borrar y restablecer letras</string>
+    <string name="lyrics_reset_all_subtitle">Elimina todas las letras descargadas, importadas y traducidas guardadas en la aplicación</string>
+    <string name="lyrics_reset_all_button">Borrar</string>
+    <string name="lyrics_reset_all_dialog_title">¿Borrar y restablecer todas las letras?</string>
+    <string name="lyrics_reset_all_dialog_body">Se eliminarán todas las letras descargadas, importadas y traducidas guardadas en la base de datos. Las letras incrustadas en tus archivos de audio no se verán afectadas.</string>
+    <string name="lyrics_reset_all_done">Se han eliminado todas las letras guardadas y traducciones</string>
 </resources>

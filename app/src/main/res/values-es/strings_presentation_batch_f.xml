@@ -37,13 +37,14 @@
     <string name="presentation_batch_f_exp_album_art_resolution">Resolución de la carátula del álbum</string>
     <string name="presentation_batch_f_exp_album_carousel_subtitle">Retrasar la carátula del álbum y el carrusel hasta que el panel esté expandido.</string>
     <string name="presentation_batch_f_exp_album_carousel_title">Carrusel de álbumes</string>
-    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Aplica desplazamiento suave con resorte, escala de enfoque y transiciones de profundidad en letras sincronizadas.</string>
+    <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Aplica desplazamiento suave con resorte, escala de enfoque y desenfoque progresivo en las líneas inactivas.</string>
     <string name="presentation_batch_f_exp_animated_lyrics_title">Letras animadas</string>
     <string name="presentation_batch_f_exp_apply_on_close_subtitle">Usar el umbral de cierre para volver a los marcadores de posición al colapsar.</string>
     <string name="presentation_batch_f_exp_apply_on_close_title">Aplicar también al cerrar el reproductor</string>
     <string name="presentation_batch_f_exp_blur_strength">Intensidad del desenfoque</string>
-    <string name="presentation_batch_f_exp_blur_strength_subtitle">Ajusta la intensidad del efecto de desenfoque.</string>
+    <string name="presentation_batch_f_exp_blur_strength_subtitle">Ajusta la intensidad del desenfoque en las líneas inactivas (0,0 lo desactiva).</string>
     <string name="presentation_batch_f_exp_blur_strength_value">%1$.1fx</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Desactivado</string>
     <string name="presentation_batch_f_exp_close_threshold_subtitle">Cuánto colapso se requiere antes de que los marcadores de posición vuelvan a tomar el control.</string>
     <string name="presentation_batch_f_exp_close_threshold_title">Umbral de cierre</string>
     <string name="presentation_batch_f_exp_content_appears_at">El contenido aparece al %1$d%% de expansión</string>

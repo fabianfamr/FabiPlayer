@@ -648,4 +648,11 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Enabled horizontal (landscape) screen rotation across the application.</item>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
+
+    <!-- 0.9.2 -->
+    <string-array name="presentation_batch_g_changelog_v092_improvements">
+        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
+        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
+        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+    </string-array>
 </resources>

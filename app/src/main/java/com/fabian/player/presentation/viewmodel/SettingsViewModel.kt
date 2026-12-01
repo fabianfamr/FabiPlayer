@@ -69,6 +69,7 @@ import java.io.File
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlin.math.roundToInt
 
 data class SettingsUiState(
     val isLoadingDirectories: Boolean = false,
@@ -1059,6 +1060,19 @@ class SettingsViewModel @Inject constructor(
     fun setAnimatedLyricsBlurStrength(strength: Float) {
         viewModelScope.launch {
             userPreferencesRepository.setAnimatedLyricsBlurStrength(strength)
+        }
+    }
+
+    fun updateAnimatedLyricsBlurStrength(strength: Float) {
+        viewModelScope.launch {
+            val normalized = (strength * 10f).roundToInt() / 10f
+            if (normalized < 0.05f) {
+                userPreferencesRepository.setAnimatedLyricsBlurEnabled(false)
+                userPreferencesRepository.setAnimatedLyricsBlurStrength(0f)
+            } else {
+                userPreferencesRepository.setAnimatedLyricsBlurEnabled(true)
+                userPreferencesRepository.setAnimatedLyricsBlurStrength(normalized)
+            }
         }
     }
 

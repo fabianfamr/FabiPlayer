@@ -80,4 +80,13 @@
     <string name="lyrics_batch_fetch_enable_dialog_title">Enable online lyrics search?</string>
     <string name="lyrics_batch_fetch_enable_dialog_body">Online lyrics fetching is currently disabled. FabiPlayer will turn it on to search LRCLIB for synchronized lyrics for songs that do not have them locally.</string>
     <string name="lyrics_batch_fetch_enable_confirm">Enable &amp; Search</string>
+    <string name="lyrics_batch_notification_channel">Lyrics search and translation</string>
+    <string name="lyrics_batch_fetch_notification_title">Fetching missing lyrics</string>
+    <string name="lyrics_batch_translate_notification_title">Translating lyrics</string>
+    <string name="lyrics_reset_all_title">Delete and reset saved lyrics</string>
+    <string name="lyrics_reset_all_subtitle">Delete all downloaded, imported, and translated lyrics stored in the app</string>
+    <string name="lyrics_reset_all_button">Clear</string>
+    <string name="lyrics_reset_all_dialog_title">Delete and reset all saved lyrics?</string>
+    <string name="lyrics_reset_all_dialog_body">This removes all downloaded, imported, and translated lyrics stored in the database. Lyrics embedded inside your audio files will remain intact.</string>
+    <string name="lyrics_reset_all_done">All saved and translated lyrics have been deleted</string>
 </resources>
