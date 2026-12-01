@@ -639,4 +639,10 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Ajustes de orientación vertical en tabletas y diseño adaptable en orientación horizontal.</item>
         <item>Mayor estabilidad y coherencia en la carga de preferencias en compilaciones de lanzamiento.</item>
     </string-array>
+
+    <!-- 0.9.1 -->
+    <string-array name="presentation_batch_g_changelog_v091_improvements">
+        <item>Se habilitó la rotación horizontal de la pantalla en toda la aplicación.</item>
+        <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
+    </string-array>
 </resources>

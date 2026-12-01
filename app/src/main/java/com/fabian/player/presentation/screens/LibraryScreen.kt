@@ -62,7 +62,6 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Deselect
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -905,21 +904,6 @@ fun LibraryScreen(
                             Icon(
                                 painter = painterResource(R.drawable.rounded_settings_24),
                                 contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
-                            )
-                        }
-                        FilledIconButton(
-                            modifier = Modifier.padding(end = 14.dp),
-                            colors = IconButtonDefaults.filledIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
-                            onClick = {
-                                navController.navigateSafely(Screen.LyricsSettings.createRoute())
-                            }
-                        ) {
-                            Icon(
-                                Icons.Rounded.Subtitles,
-                                contentDescription = stringResource(R.string.lyrics_cd_open)
                             )
                         }
                     },

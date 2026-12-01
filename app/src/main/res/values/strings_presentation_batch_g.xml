@@ -642,4 +642,10 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Refined portrait tablet orientation and landscape adaptive layouts for consistent presentation.</item>
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
+
+    <!-- 0.9.1 -->
+    <string-array name="presentation_batch_g_changelog_v091_improvements">
+        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
+        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+    </string-array>
 </resources>

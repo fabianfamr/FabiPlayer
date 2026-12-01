@@ -1,29 +1,19 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 
-/** Smallest screen width at which Android treats a display as a tablet or unfolded foldable. */
-private const val LargeScreenSmallestWidthDp = 600
-
 /**
- * Keeps phones and tablets in portrait mode. When the user rotates to landscape,
- * the system will allow it, but the UI should adapt to show a phone-style layout
- * in portrait and a tablet layout in landscape.
- * 
- * Note: Android 16+ ignores orientation requests on large screens anyway,
- * so this mainly affects older tablets and ensures consistent behavior.
+ * Ensures activities use unspecified orientation so the system allows both portrait
+ * and landscape (horizontal) rotation according to user and device settings.
  */
 object PhoneOrientationPolicy : Application.ActivityLifecycleCallbacks {
 
-    @SuppressLint("SourceLockedOrientationActivity")
     fun apply(activity: Activity) {
-        val orientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        if (activity.requestedOrientation != orientation) {
-            activity.requestedOrientation = orientation
+        if (activity.requestedOrientation != ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) {
+            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
 
