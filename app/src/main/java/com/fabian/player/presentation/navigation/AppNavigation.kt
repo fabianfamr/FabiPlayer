@@ -734,20 +734,20 @@ fun AppNavigation(
             //         playerViewModel = playerViewModel
             //     )
             // }
-            composable(
-                Screen.AudioBookmarkFolder.route,
-                arguments = listOf(navArgument("songId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) { backStackEntry ->
-                AudioBookmarkFolderScreen(
-                    songId = backStackEntry.arguments?.getString("songId").orEmpty(),
-                    navController = navController,
-                    playerViewModel = playerViewModel
-                )
-            }
+            // composable(
+            //     Screen.AudioBookmarkFolder.route,
+            //     arguments = listOf(navArgument("songId") { type = NavType.StringType }),
+            //     enterTransition = { enterTransition() },
+            //     exitTransition = { exitTransition() },
+            //     popEnterTransition = { popEnterTransition() },
+            //     popExitTransition = { popExitTransition() },
+            // ) { backStackEntry ->
+            //     AudioBookmarkFolderScreen(
+            //         songId = backStackEntry.arguments?.getString("songId").orEmpty(),
+            //         navController = navController,
+            //         playerViewModel = playerViewModel
+            //     )
+            // }
         }
     }
 }

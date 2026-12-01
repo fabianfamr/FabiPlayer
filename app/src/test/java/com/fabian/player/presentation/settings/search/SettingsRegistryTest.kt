@@ -170,19 +170,21 @@ class SettingsRegistryTest {
     }
 
     @Test
-    fun `gemini key and model live under AI settings and downloads is removed`() {
-        val geminiKey = spec("ai_gemini_key")
-        val geminiModel = spec("ai_gemini_model")
+    fun `translation settings live under playback lyrics and removed entries stay absent`() {
+        val autoTranslate = spec("lyrics_auto_translate")
+        val translateAll = spec("lyrics_translate_all")
 
-        assertThat(geminiKey.category).isEqualTo(SettingsCategory.AI)
-        assertThat(geminiKey.subscreenRoute).isEqualTo(Screen.AiSettings.createRoute())
-        assertThat(geminiKey.createNavigationRoute()).isEqualTo("ai_settings?highlightKey=item_ai_gemini_key")
+        assertThat(autoTranslate.category).isEqualTo(SettingsCategory.PLAYBACK)
+        assertThat(autoTranslate.subscreenRoute).isEqualTo(Screen.LyricsSettings.createRoute())
+        assertThat(autoTranslate.createNavigationRoute()).isEqualTo("lyrics_settings?highlightKey=item_lyrics_auto_translate")
 
-        assertThat(geminiModel.category).isEqualTo(SettingsCategory.AI)
-        assertThat(geminiModel.subscreenRoute).isEqualTo(Screen.AiSettings.createRoute())
-        assertThat(geminiModel.createNavigationRoute()).isEqualTo("ai_settings?highlightKey=item_ai_gemini_model")
+        assertThat(translateAll.category).isEqualTo(SettingsCategory.PLAYBACK)
+        assertThat(translateAll.subscreenRoute).isEqualTo(Screen.LyricsSettings.createRoute())
+        assertThat(translateAll.createNavigationRoute()).isEqualTo("lyrics_settings?highlightKey=item_lyrics_translate_all")
 
         assertThat(settings.none { it.id == "cloud_downloads" }).isTrue()
+        assertThat(settings.none { it.id == "ai_gemini_key" }).isTrue()
+        assertThat(settings.none { it.id == "ai_gemini_model" }).isTrue()
     }
 
     @Test

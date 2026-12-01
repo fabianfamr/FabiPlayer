@@ -302,8 +302,6 @@ fun AudioBookmarksScreen(
                             onClick = {
                                 if (isSelecting) {
                                     selectedSongIds = selection.toggled(folderId)
-                                } else {
-                                    navController.navigateSafely(Screen.AudioBookmarkFolder.createRoute(folderId))
                                 }
                             },
                             onLongClick = {

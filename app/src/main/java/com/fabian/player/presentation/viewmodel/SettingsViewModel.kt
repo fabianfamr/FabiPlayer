@@ -1172,16 +1172,16 @@ class SettingsViewModel @Inject constructor(
     fun resetAppearanceSettings() {
         viewModelScope.launch {
             userPreferencesRepository.setAlbumArtQuality(AlbumArtQuality.HIGH)
-            userPreferencesRepository.setAppThemeMode(AppThemeMode.FOLLOW_SYSTEM.name)
-            userPreferencesRepository.setUseSystemFont(false)
-            userPreferencesRepository.setInterfaceScale(100)
+            themePreferencesRepository.setAppThemeMode(AppThemeMode.FOLLOW_SYSTEM)
+            themePreferencesRepository.setUseSystemFont(false)
+            themePreferencesRepository.setInterfaceScale(100)
             userPreferencesRepository.setShowScrollbar(true)
             userPreferencesRepository.setShowPlayerFileInfo(true)
             userPreferencesRepository.setImmersiveLyricsEnabled(false)
             userPreferencesRepository.setImmersiveLyricsTimeout(4000L)
             userPreferencesRepository.setNavBarCornerRadius(32)
             userPreferencesRepository.setNavBarCompactMode(false)
-            userPreferencesRepository.setGlobalNowPlayingThemeEnabled(true)
+            themePreferencesRepository.setGlobalNowPlayingThemeEnabled(true)
         }
     }
 
@@ -1201,8 +1201,8 @@ class SettingsViewModel @Inject constructor(
             userPreferencesRepository.setUseAnimatedLyrics(false)
             userPreferencesRepository.setAnimatedLyricsBlurEnabled(true)
             userPreferencesRepository.setAnimatedLyricsBlurStrength(1.5f)
-            userPreferencesRepository.setShowLyricsRomanization(true)
-            userPreferencesRepository.setShowLyricsTranslation(true)
+            lyricsAiPreferencesRepository.setShowLyricsRomanization(true)
+            lyricsAiPreferencesRepository.setShowLyricsTranslation(true)
             userPreferencesRepository.setLyricsSourcePreference(LyricsSourcePreference.EMBEDDED_FIRST)
             userPreferencesRepository.setMinSongDuration(10000)
             userPreferencesRepository.setMinTracksPerAlbum(1)

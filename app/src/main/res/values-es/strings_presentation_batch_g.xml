@@ -594,4 +594,49 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Compatibilidad mejorada para tablets y pantallas grandes, compilación universal por ABI y ancho optimizado para letras en pantalla completa.</item>
     </string-array>
     <string name="selection_select_between">Seleccionar todo entre pistas seleccionadas</string>
+
+    <!-- 0.8.9 y 0.8.10 -->
+    <string name="presentation_batch_g_changelog_sec_saneamiento">Correcciones y mejoras</string>
+    <string name="presentation_batch_g_changelog_sec_nuevas_funciones">Nuevas funciones</string>
+    <string name="presentation_batch_g_changelog_sec_quitar_no_visibles">Interfaz simplificada</string>
+    <string name="presentation_batch_g_changelog_sec_incompatibilidades">Compatibilidad y migraciones</string>
+    <string name="presentation_batch_g_changelog_sec_performance">Rendimiento y diseño</string>
+
+    <string-array name="presentation_batch_g_changelog_v0810_improvements">
+        <item>Se resolvieron errores de compilación, referencias de recursos y navegación en Ajustes tras la reorganización de la versión 0.8.9.</item>
+        <item>Se restauró el acceso directo a Reproducción y Acerca de en Ajustes y se eliminaron entradas duplicadas del buscador.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v0810_under_the_hood">
+        <item>Se añadió serialización a los perfiles de audio por dispositivo y se corrigieron las lecturas asíncronas y el restablecimiento de preferencias.</item>
+        <item>Se actualizaron las pruebas unitarias del listado principal y del registro de búsqueda de Ajustes.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_saneamiento">
+        <item>Se unificó la traducción de letras dentro de Reproducción &gt; Letras mediante servicios gratuitos de traducción.</item>
+        <item>La opción Acerca de ahora abre directamente la pantalla de información de la aplicación.</item>
+        <item>Se corrigieron textos con marcadores de formato, valores predeterminados de desenfoque, radio de esquinas de la barra de navegación y estado inicial.</item>
+        <item>Se mejoró la gestión de copias de seguridad y se amplió la indexación del buscador en Ecualizador y opciones experimentales.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_nuevas_funciones">
+        <item>Acceso directo a la configuración de Letras desde la barra superior de la Biblioteca.</item>
+        <item>Control de Letras inmersivas accesible desde los ajustes de Letras y la Biblioteca.</item>
+        <item>Compatibilidad con perfiles de audio por dispositivo (preajuste de ecualizador, refuerzo de graves y modo ReplayGain).</item>
+        <item>Opciones para restablecer de forma independiente los ajustes de Apariencia, Letras y Reproducción.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_quitar_no_visibles">
+        <item>Se retiró la sección de marcadores de audio de la interfaz principal manteniendo su respaldo y restauración.</item>
+        <item>Se simplificaron categorías y controles redundantes en Ajustes.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_incompatibilidades">
+        <item>Migración automática de claves de tema y paleta de colores hacia el nuevo formato.</item>
+        <item>Alineación entre el estado de la interfaz, las preferencias almacenadas y las dependencias de Compose.</item>
+    </string-array>
+
+    <string-array name="presentation_batch_g_changelog_v089_performance">
+        <item>Ajustes de orientación vertical en tabletas y diseño adaptable en orientación horizontal.</item>
+        <item>Mayor estabilidad y coherencia en la carga de preferencias en compilaciones de lanzamiento.</item>
+    </string-array>
 </resources>

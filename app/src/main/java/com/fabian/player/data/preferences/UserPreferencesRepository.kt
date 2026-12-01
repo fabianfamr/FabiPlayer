@@ -1754,10 +1754,11 @@ constructor(
     }
 
     /** Obtiene el perfil de dispositivo actual, o uno vacío si no hay ninguno guardado. */
-    fun getDeviceAudioProfile(): DeviceAudioProfile {
+    suspend fun getDeviceAudioProfile(): DeviceAudioProfile {
         val raw = dataStore.data.first()[PreferencesKeys.deviceAudioProfile]
+            ?: return DeviceAudioProfile.emptyProfile("default")
         return runCatching { json.decodeFromString<DeviceAudioProfile>(raw) }
-            .getOrElse(DeviceAudioProfile.emptyProfile("default"))
+            .getOrElse { DeviceAudioProfile.emptyProfile("default") }
     }
 
     val lyricsFontSizeFlow: Flow<Float> = dataStore.data

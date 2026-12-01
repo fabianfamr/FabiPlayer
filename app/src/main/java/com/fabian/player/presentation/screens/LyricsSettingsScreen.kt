@@ -460,7 +460,7 @@ fun LyricsSettingsScreen(
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Rounded.BlurOn,
-                                contentDescription = stringResource(R.string.immersive_lyrics_cd_open)
+                                contentDescription = null
                             )
                         }
                     )

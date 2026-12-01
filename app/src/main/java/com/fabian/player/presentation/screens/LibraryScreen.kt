@@ -62,6 +62,7 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Deselect
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card

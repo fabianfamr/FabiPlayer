@@ -48,7 +48,7 @@ class SettingsMainListTest {
 
     @Test
     fun `main list ends with updates followed by about`() {
-        assertEquals(MainSettingsEntry.Category(SettingsCategory.ABOUT), mainSettingsEntries.last())
+        assertEquals(MainSettingsEntry.Destination.ABOUT, mainSettingsEntries.last())
         assertEquals(MainSettingsEntry.Destination.UPDATES, mainSettingsEntries[mainSettingsEntries.lastIndex - 1])
     }
 
@@ -152,16 +152,19 @@ class SettingsMainListTest {
             Screen.SettingsCategory.createRoute("library"),
             MainSettingsEntry.Category(SettingsCategory.LIBRARY).route
         )
+        assertEquals(
+            Screen.SettingsCategory.createRoute("playback"),
+            MainSettingsEntry.Category(SettingsCategory.PLAYBACK).route
+        )
         assertEquals(Screen.Equalizer.createRoute(), MainSettingsEntry.Category(SettingsCategory.EQUALIZER).route)
-        assertEquals(Screen.AiSettings.createRoute(), MainSettingsEntry.Category(SettingsCategory.AI).route)
         assertEquals(
             Screen.DeviceCapabilities.createRoute(),
             MainSettingsEntry.Category(SettingsCategory.DEVICE_CAPABILITIES).route
         )
-        assertEquals(Screen.About.route, MainSettingsEntry.Category(SettingsCategory.ABOUT).route)
         assertEquals(Screen.LyricsSettings.createRoute(), MainSettingsEntry.Destination.LYRICS.route)
         assertEquals(Screen.Accounts.createRoute(), MainSettingsEntry.Destination.ACCOUNTS.route)
         assertEquals(Screen.Updates.route, MainSettingsEntry.Destination.UPDATES.route)
+        assertEquals(Screen.About.route, MainSettingsEntry.Destination.ABOUT.route)
     }
 
     private fun ColorScheme.containerPairs(): Set<Pair<Color, Color>> = setOf(

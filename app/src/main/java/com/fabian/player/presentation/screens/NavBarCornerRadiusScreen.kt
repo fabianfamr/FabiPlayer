@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -72,9 +72,6 @@ import com.fabian.player.data.preferences.NavBarStyle
 import com.fabian.player.presentation.components.resolveNavBarSurfaceHeight
 import com.fabian.player.presentation.components.rememberSyncedSliderState
 import androidx.compose.ui.res.stringResource
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DialogProperties
-import androidx.compose.runtime.saveable.rememberSaveable
 
 const val DEFAULT_NAV_BAR_CORNER_RADIUS = 32f
 
@@ -111,7 +108,6 @@ fun NavBarCornerRadiusContent(
 
     var sliderValue by remember { mutableFloatStateOf(initialRadius.safeRadius()) }
     var hasBeenAdjusted by remember { mutableStateOf(sliderValue != DEFAULT_NAV_BAR_CORNER_RADIUS) }
-    var showResetConfirmation by rememberSaveable(false)
 
     val haptic = LocalHapticFeedback.current
 
@@ -357,3 +353,4 @@ fun NavBarCornerRadiusContent(
             }
         }
     }
+}

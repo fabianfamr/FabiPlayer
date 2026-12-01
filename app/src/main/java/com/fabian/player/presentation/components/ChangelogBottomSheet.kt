@@ -64,6 +64,25 @@ data class ChangelogVersion(
 @Composable
 private fun changelogVersions(): List<ChangelogVersion> = listOf(
     ChangelogVersion(
+        version = "0.8.10",
+        date = "2026-12-01",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v0810_improvements),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_under_the_hood, R.array.presentation_batch_g_changelog_v0810_under_the_hood)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.8.9",
+        date = "2026-11-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v089_saneamiento),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_nuevas_funciones, R.array.presentation_batch_g_changelog_v089_nuevas_funciones),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_quitar_no_visibles, R.array.presentation_batch_g_changelog_v089_quitar_no_visibles),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_incompatibilidades, R.array.presentation_batch_g_changelog_v089_incompatibilidades),
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_performance, R.array.presentation_batch_g_changelog_v089_performance)
+        )
+    ),
+    ChangelogVersion(
         version = "0.8.7",
         date = "2026-11-30",
         sections = listOf(
@@ -194,19 +213,7 @@ fun ChangelogBottomSheet(
 ) {
     val context = LocalContext.current
     val changelogUrl = "https://github.com/fabianfamr/FabiPlayer"
-    val changelog = changelogVersions() + listOf(
-        ChangelogVersion(
-            version = "0.8.9",
-            date = "2026-12-25",
-            sections = listOf(
-                ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v089_saneamiento),
-                ChangelogSection(R.string.presentation_batch_g_changelog_sec_nuevas_funciones, R.array.presentation_batch_g_changelog_v089_nuevas_funciones),
-                ChangelogSection(R.string.presentation_batch_g_changelog_sec_quitar_no_visibles, R.array.presentation_batch_g_changelog_v089_quitar_no_visibles),
-                ChangelogSection(R.string.presentation_batch_g_changelog_sec_incompatibilidades, R.array.presentation_batch_g_changelog_v089_incompatibilidades),
-                ChangelogSection(R.string.presentation_batch_g_changelog_sec_performance, R.array.presentation_batch_g_changelog_v089_performance)
-            )
-        )
-    )
+    val changelog = changelogVersions()
 
     val fabCornerRadius = 16.dp
 

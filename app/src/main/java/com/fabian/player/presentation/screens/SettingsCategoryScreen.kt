@@ -1455,32 +1455,7 @@ fun SettingsCategoryScreen(
                                 )
                             }
                         }
-                        SettingsCategory.PLAYBACK -> {
-                            SettingsSubsection(
-                                title = stringResource(R.string.setcat_application),
-                                addBottomSpace = false
-                            ) {
-                                SettingsItem(
-                                    title = stringResource(R.string.setcat_about_fabiplayer_title),
-                                    subtitle = stringResource(R.string.setcat_about_fabiplayer_subtitle),
-                                    leadingIcon = { Icon(Icons.Outlined.Info, null, tint = MaterialTheme.colorScheme.secondary) },
-                                    trailingIcon = { Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    modifier = Modifier.settingHighlight("item_about_app", highlightKey),
-                                    onClick = { navController.navigateSafely("about") }
-                                )
-                                SettingsItem(
-                                    title = stringResource(R.string.updates_check_row_title),
-                                    subtitle = stringResource(R.string.updates_settings_subtitle),
-                                    leadingIcon = { Icon(Icons.Rounded.SystemUpdate, null, tint = MaterialTheme.colorScheme.secondary) },
-                                    trailingIcon = { Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    modifier = Modifier.settingHighlight("item_updates", highlightKey),
-                                    onClick = { navController.navigateSafely(Screen.Updates.route) }
-                                )
-                            }
-                        }
                         SettingsCategory.EQUALIZER -> {
-                        }
-                        SettingsCategory.AI -> {
                         }
                         SettingsCategory.DEVICE_CAPABILITIES -> {
                         }
