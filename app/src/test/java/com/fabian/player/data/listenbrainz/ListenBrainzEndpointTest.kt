@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.listenbrainz
+package com.fabian.player.data.listenbrainz
 
 import com.google.common.truth.Truth.assertThat
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -11,6 +11,13 @@ class ListenBrainzEndpointTest {
         val parsed = ListenBrainzEndpoint.parseBaseUrl("listen.example.com")
 
         assertThat(parsed.toString()).isEqualTo("https://listen.example.com/")
+    }
+
+    @Test
+    fun parseBaseUrl_defaultsLocalHostsToHttp() {
+        val parsed = ListenBrainzEndpoint.parseBaseUrl("192.168.1.50:42010")
+
+        assertThat(parsed.toString()).isEqualTo("http://192.168.1.50:42010/")
     }
 
     @Test

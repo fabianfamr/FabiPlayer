@@ -1,4 +1,4 @@
-﻿package com.fabian.player.di
+package com.fabian.player.di
 
 import com.fabian.player.BuildConfig
 import com.fabian.player.data.listenbrainz.ListenBrainzApiService
@@ -11,12 +11,10 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import java.io.IOException
-import java.net.InetAddress
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 import okhttp3.ConnectionPool
 import okhttp3.ConnectionSpec
-import okhttp3.Dns
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.logging.HttpLoggingInterceptor
@@ -56,8 +54,13 @@ object NetworkModule {
                 throw IOException("Cleartext HTTP is only permitted for local network servers")
             }
             val builder = originalRequest.newBuilder()
-                .header("User-Agent", "FabiPlayer/1.0 (Android; Music Player)")
-            if (acceptJson) {
+            if (originalRequest.header("User-Agent").isNullOrBlank()) {
+                builder.header(
+                    "User-Agent",
+                    "FabiPlayer/${BuildConfig.VERSION_NAME} (Android; Music Player)"
+                )
+            }
+            if (acceptJson && originalRequest.header("Accept").isNullOrBlank()) {
                 builder.header("Accept", "application/json")
             }
             chain.proceed(builder.build())
@@ -84,9 +87,9 @@ object NetworkModule {
 
         return OkHttpClient.Builder()
             .connectionPool(connectionPool)
-            .connectTimeout(8, TimeUnit.SECONDS)
-            .readTimeout(8, TimeUnit.SECONDS)
-            .writeTimeout(8, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(20, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
             .applyHttpsGuardsAndUserAgent(acceptJson = false)
             .addInterceptor(createLoggingInterceptor())
@@ -95,7 +98,7 @@ object NetworkModule {
 
     /**
      * Provides an OkHttpClient instance with timeouts for lyrics searches.
-     * Includes DNS resolver, modern TLS, connection pool, and connection retry.
+     * Includes modern TLS, connection pool, and connection retry.
      */
     @Provides
     @Singleton
@@ -107,16 +110,7 @@ object NetworkModule {
             timeUnit = TimeUnit.SECONDS
         )
 
-        val dns = Dns { hostname ->
-            try {
-                Dns.SYSTEM.lookup(hostname)
-            } catch (e: Exception) {
-                InetAddress.getAllByName(hostname).toList()
-            }
-        }
-
         return OkHttpClient.Builder()
-            .dns(dns)
             .connectionPool(connectionPool)
             .protocols(listOf(Protocol.HTTP_1_1))
             .connectionSpecs(
@@ -125,9 +119,9 @@ object NetworkModule {
                     ConnectionSpec.COMPATIBLE_TLS
                 )
             )
-            .connectTimeout(8, TimeUnit.SECONDS)
+            .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
-            .writeTimeout(8, TimeUnit.SECONDS)
+            .writeTimeout(10, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
             .applyHttpsGuardsAndUserAgent(acceptJson = true)
             .addInterceptor(createLoggingInterceptor())

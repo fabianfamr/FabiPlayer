@@ -644,6 +644,17 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.5 -->
+    <string-array name="presentation_batch_g_changelog_v095_fixes">
+        <item>Fixed an issue in NetworkModule where custom per-request User-Agent and Accept headers (such as lyrics translation endpoints) were silently overwritten.</item>
+        <item>Allowed local network and VPN cleartext HTTP connections in network_security_config.xml for self-hosted Navidrome, Jellyfin, and ListenBrainz servers while preserving runtime HTTPS-only enforcement for all public hosts.</item>
+        <item>Resolved update download failures caused by existing cache directory checks, short connection timeouts, and transient transfer interruptions in AppUpdateManager.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v095_improvements">
+        <item>Routed widget remote artwork loading through the shared OkHttpClient so security guards, User-Agent, status verification, and connection pooling apply consistently.</item>
+        <item>Increased shared OkHttp timeouts, removed redundant DNS fallback lookups, and defaulted scheme-less local ListenBrainz/Maloja URLs to HTTP.</item>
+    </string-array>
+
     <!-- 0.9.4 -->
     <string-array name="presentation_batch_g_changelog_v094_improvements">
         <item>Mixed-language lyrics now translate full lines in context before segment fallback, preventing fragmented translations and untranslated phrases.</item>

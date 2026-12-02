@@ -97,9 +97,10 @@ import com.fabian.player.di.AppScope
 import com.fabian.player.presentation.viewmodel.ListeningStatsTracker
 import kotlin.math.abs
 import java.io.ByteArrayOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import coil.imageLoader
 import coil.request.CachePolicy
 import coil.request.ImageRequest
@@ -207,8 +208,18 @@ class MusicService : MediaSessionService() {
     @Inject
     lateinit var sleepTimerSession: SleepTimerSession
     @Inject
+    lateinit var okHttpClient: OkHttpClient
+    @Inject
     @AppScope
     lateinit var appScope: CoroutineScope
+
+    private val widgetArtworkClient: OkHttpClient by lazy {
+        okHttpClient.newBuilder()
+            .connectTimeout(5, TimeUnit.SECONDS)
+            .readTimeout(8, TimeUnit.SECONDS)
+            .writeTimeout(5, TimeUnit.SECONDS)
+            .build()
+    }
 
     private var userPlaybackSpeed = 1f
 
@@ -2089,28 +2100,27 @@ class MusicService : MediaSessionService() {
                 }
             }
             scheme == "http" || scheme == "https" -> {
-                var connection: HttpURLConnection? = null
                 try {
-                    connection = (URL(uriString).openConnection() as? HttpURLConnection)
-                        ?: return null
-                    connection.connectTimeout = 4_000
-                    connection.readTimeout = 6_000
-                    connection.instanceFollowRedirects = true
-                    connection.doInput = true
-                    connection.inputStream.use { input ->
-                        readBytesCapped(input, ArtworkTransportSanitizer.WIDGET_CONFIG.sourceBytesLimit)
-                            ?.let { bytes ->
-                                ArtworkTransportSanitizer.sanitizeEncodedBytes(
-                                    data = bytes,
-                                    config = ArtworkTransportSanitizer.WIDGET_CONFIG,
-                                )
-                            }
+                    val request = Request.Builder().url(uriString).get().build()
+                    widgetArtworkClient.newCall(request).execute().use { response ->
+                        if (!response.isSuccessful) {
+                            Timber.tag(TAG).w("Widget artwork HTTP %d for remote uri=%s", response.code, uri)
+                            return null
+                        }
+                        response.body.byteStream().use { input ->
+                            readBytesCapped(input, ArtworkTransportSanitizer.WIDGET_CONFIG.sourceBytesLimit)
+                                ?.let { bytes ->
+                                    ArtworkTransportSanitizer.sanitizeEncodedBytes(
+                                        data = bytes,
+                                        config = ArtworkTransportSanitizer.WIDGET_CONFIG,
+                                    )
+                                }
+                        }
                     }
                 } catch (error: Exception) {
+                    if (error is CancellationException) throw error
                     Timber.tag(TAG).w(error, "Widget artwork read failed for remote uri=%s", uri)
                     null
-                } finally {
-                    connection?.disconnect()
                 }
             }
             else -> loadArtworkBytesViaCoil(applicationContext, uri)

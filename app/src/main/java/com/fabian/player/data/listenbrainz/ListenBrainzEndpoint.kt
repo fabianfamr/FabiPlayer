@@ -1,5 +1,6 @@
-﻿package com.fabian.player.data.listenbrainz
+package com.fabian.player.data.listenbrainz
 
+import com.fabian.player.data.stream.CloudStreamSecurity
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import javax.inject.Inject
@@ -46,7 +47,13 @@ class ListenBrainzEndpoint @Inject constructor() {
         fun parseBaseUrl(input: String): HttpUrl? {
             val trimmed = input.trim().trimEnd('/')
             if (trimmed.isEmpty()) return null
-            val withScheme = if ("://" in trimmed) trimmed else "https://$trimmed"
+            val withScheme = if ("://" in trimmed) {
+                trimmed
+            } else {
+                val host = "http://$trimmed".toHttpUrlOrNull()?.host?.lowercase()
+                val scheme = if (host != null && CloudStreamSecurity.isLocalServerHost(host)) "http" else "https"
+                "$scheme://$trimmed"
+            }
             return "$withScheme/".toHttpUrlOrNull()
         }
     }

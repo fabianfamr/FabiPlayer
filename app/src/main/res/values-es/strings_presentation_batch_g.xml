@@ -641,6 +641,17 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.5 -->
+    <string-array name="presentation_batch_g_changelog_v095_fixes">
+        <item>Se corrigió un fallo en NetworkModule que sobrescribía las cabeceras User-Agent y Accept personalizadas de cada petición (como en el servicio de traducción de letras).</item>
+        <item>Se habilitó el tráfico HTTP local en red doméstica y VPN en network_security_config.xml para servidores propios de Navidrome, Jellyfin y ListenBrainz, manteniendo el bloqueo estricto de HTTP en direcciones públicas.</item>
+        <item>Se corrigieron los errores de descarga de actualizaciones ocasionados por la creación del directorio de caché, tiempos de espera cortos y cortes transitorios en AppUpdateManager.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v095_improvements">
+        <item>La carga de carátulas remotas para widgets ahora utiliza el cliente OkHttp compartido para aplicar las mismas reglas de seguridad, cabeceras y reutilización de conexiones.</item>
+        <item>Se ampliaron los tiempos de espera predeterminados de OkHttp, se eliminó una consulta DNS redundante y las URL locales de ListenBrainz o Maloja sin esquema ahora usan HTTP por defecto.</item>
+    </string-array>
+
     <!-- 0.9.4 -->
     <string-array name="presentation_batch_g_changelog_v094_improvements">
         <item>Las letras que mezclan idiomas ahora se traducen primero en contexto completo antes de recurrir a la segmentación, evitando frases fragmentadas o sin traducir.</item>

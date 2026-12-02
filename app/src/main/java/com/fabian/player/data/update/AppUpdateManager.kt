@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.update
+package com.fabian.player.data.update
 
 import android.app.PendingIntent
 import android.content.Context
@@ -16,6 +16,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Call
 import okhttp3.Request
@@ -35,6 +37,7 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.coroutineContext
 
 sealed interface UpdateStatus {
     data object Idle : UpdateStatus
@@ -89,7 +92,9 @@ class AppUpdateManager @Inject constructor(
     val status: StateFlow<UpdateStatus> = _status.asStateFlow()
 
     private val downloadClient = baseClient.newBuilder()
-        .readTimeout(60, TimeUnit.SECONDS)
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(90, TimeUnit.SECONDS)
+        .writeTimeout(20, TimeUnit.SECONDS)
         .build()
 
     private var job: Job? = null
@@ -260,34 +265,88 @@ class AppUpdateManager @Inject constructor(
     }
 
     private suspend fun download(release: AppRelease): File = withContext(Dispatchers.IO) {
+        val downloadUrl = release.apkUrl.toHttpUrlOrNull()
+            ?: throw IOException("Invalid update URL")
+        if (!downloadUrl.isHttps) {
+            throw IOException("Update download URL must use HTTPS")
+        }
+
         apkCleanup.join()
         val dir = updatesDir()
-        dir.deleteRecursively()
-        if (!dir.mkdirs()) throw IOException("Could not create $dir")
+        if (dir.exists()) {
+            if (dir.isDirectory) {
+                dir.listFiles()?.forEach { it.deleteRecursively() }
+            } else if (!dir.delete()) {
+                throw IOException("Could not clear $dir")
+            }
+        }
+        if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Could not create $dir")
+
         val target = downloadedApk(release)
         val partial = File(dir, target.name + ".part")
 
-        val request = Request.Builder().url(release.apkUrl).get().build()
+        var lastError: IOException? = null
+        for (attempt in 1..DOWNLOAD_MAX_ATTEMPTS) {
+            ensureActive()
+            partial.delete()
+            target.delete()
+            try {
+                downloadOnce(release, downloadUrl.toString(), partial)
+                if (!partial.renameTo(target)) {
+                    partial.copyTo(target, overwrite = true)
+                    partial.delete()
+                }
+                return@withContext target
+            } catch (error: CancellationException) {
+                partial.delete()
+                target.delete()
+                throw error
+            } catch (error: IOException) {
+                partial.delete()
+                target.delete()
+                ensureActive()
+                lastError = error
+                val retryable = error !is HttpStatusException || error.code == 429 || error.code in 500..599
+                if (!retryable || attempt >= DOWNLOAD_MAX_ATTEMPTS) {
+                    throw error
+                }
+                Timber.w(error, "Update download attempt %d failed, retrying", attempt)
+                delay(DOWNLOAD_RETRY_DELAY_MS)
+            }
+        }
+        throw lastError ?: IOException("Update download failed")
+    }
+
+    private suspend fun downloadOnce(release: AppRelease, apkUrl: String, partial: File) {
+        val request = Request.Builder()
+            .url(apkUrl)
+            .header("User-Agent", "FabiPlayer/${BuildConfig.VERSION_NAME} ($PROJECT_URL)")
+            .header("Accept-Encoding", "identity")
+            .get()
+            .build()
         val call = downloadClient.newCall(request).also { activeDownload = it }
         try {
             call.execute().use { response ->
-                if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
+                if (!response.isSuccessful) {
+                    throw HttpStatusException(response.code)
+                }
                 val body = response.body
-                val total = body.contentLength().takeIf { it > 0 } ?: release.apkSizeBytes
+                val headerLength = body.contentLength().takeIf { it > 0L }
+                val total = headerLength ?: release.apkSizeBytes
+                var written = 0L
                 body.byteStream().use { input ->
-                    partial.outputStream().use { output ->
+                    partial.outputStream().buffered().use { output ->
                         val buffer = ByteArray(DEFAULT_BUFFER_SIZE * 8)
-                        var written = 0L
                         var lastReported = -1
                         while (true) {
-                            ensureActive()
+                            coroutineContext.ensureActive()
                             val count = input.read(buffer)
                             if (count < 0) break
                             output.write(buffer, 0, count)
                             written += count
-                            if (total != null) {
+                            if (total != null && total > 0L) {
                                 val percent = (written * 100 / total).toInt()
-                                if (percent != lastReported && isActive) {
+                                if (percent != lastReported && coroutineContext.isActive) {
                                     lastReported = percent
                                     _status.value = UpdateStatus.Downloading(
                                         release,
@@ -298,13 +357,19 @@ class AppUpdateManager @Inject constructor(
                         }
                     }
                 }
+                if (written <= 0L) {
+                    throw IOException("Downloaded update file is empty")
+                }
+                if (headerLength != null && written < headerLength) {
+                    throw IOException("Update download ended early ($written/$headerLength bytes)")
+                }
             }
         } finally {
             activeDownload = null
         }
-        if (!partial.renameTo(target)) throw IOException("Could not finalize $target")
-        target
     }
+
+    private class HttpStatusException(val code: Int) : IOException("HTTP $code")
 
     private enum class ApkCheck { OK, SIGNER_MISMATCH, NOT_NEWER, INVALID }
 
@@ -394,5 +459,8 @@ class AppUpdateManager @Inject constructor(
 
     private companion object {
         const val UPDATES_DIR = "updates"
+        const val PROJECT_URL = "https://github.com/fabianfamr/FabiPlayer"
+        const val DOWNLOAD_MAX_ATTEMPTS = 2
+        const val DOWNLOAD_RETRY_DELAY_MS = 1_000L
     }
 }

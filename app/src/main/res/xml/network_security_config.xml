@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Android XML config cannot express private LAN IP ranges or mDNS (.local/.lan) hosts
-         used by self-hosted Navidrome/Jellyfin servers. Runtime cleartext blocking for all
-         non-local hosts (including redirect hops) is enforced in AppModule's OkHttpClient. -->
-    <base-config cleartextTrafficPermitted="false">
+    <!-- Android XML config cannot express private LAN IP ranges, CGNAT, or mDNS (.local/.lan)
+         hosts used by self-hosted Navidrome/Jellyfin/ListenBrainz servers, and OkHttp checks the
+         OS policy before interceptors run. Runtime cleartext blocking for all non-local hosts
+         (including redirect hops) is strictly enforced in NetworkModule and MusicService. -->
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
-
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">localhost</domain>
-        <domain includeSubdomains="true">127.0.0.1</domain>
-    </domain-config>
 </network-security-config>
