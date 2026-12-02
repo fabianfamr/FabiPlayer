@@ -30,7 +30,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           fetch-tags: true
 
       - name: Set up JDK 21
@@ -130,6 +130,26 @@ jobs:
               if commit_sha:
                   lines.append(f"Commit: `{commit_sha[:7]}`")
               release_body = "\n".join(lines)
+
+          current_tag = ref_name if (is_tag and ref_name) else (f"v{version_name}" if version_name else "")
+          tags_raw = git_output(["tag", "--sort=-creatordate"])
+          tags = [t.strip() for t in tags_raw.splitlines() if t.strip()]
+
+          prev_tag = ""
+          if current_tag in tags:
+              idx = tags.index(current_tag)
+              if idx + 1 < len(tags):
+                  prev_tag = tags[idx + 1]
+          elif tags:
+              prev_tag = tags[0]
+
+          if prev_tag and current_tag:
+              version_range = f"{prev_tag}...{current_tag}"
+          else:
+              version_range = current_tag
+
+          if version_range:
+              release_body = f"{release_body}\n\n{version_range}" if release_body else version_range
 
           with open("release_notes.md", "w", encoding="utf-8") as f:
               f.write(release_body + "\n")
