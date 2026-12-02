@@ -86,10 +86,8 @@ import com.fabian.player.presentation.components.CloudLibraryPickerSheet
 import com.fabian.player.ui.theme.RoundedSans
 import com.fabian.player.ui.theme.FabiPlayerTheme
 import com.fabian.player.data.preferences.AppThemeMode
-import com.fabian.player.data.preferences.AppThemeMode
 import com.fabian.player.data.preferences.InterfaceAppearance
 import com.fabian.player.data.preferences.ThemePreferencesRepository
-import com.fabian.player.data.preferences.ThemePreset
 import com.fabian.player.data.preferences.ThemePreset
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject

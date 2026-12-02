@@ -28,6 +28,7 @@ import com.fabian.player.data.media.AudioMetadataReader
 import com.fabian.player.data.media.normalizeArtistMetadataValues
 import com.fabian.player.data.model.Song
 import com.fabian.player.data.preferences.LocalAlbumGroupingSettings
+import kotlinx.coroutines.CancellationException
 import com.fabian.player.data.preferences.UserPreferencesRepository
 import com.fabian.player.data.repository.LyricsRepository
 import com.fabian.player.data.repository.ArtistImageRepository
