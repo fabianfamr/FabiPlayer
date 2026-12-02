@@ -364,8 +364,6 @@
     <string name="updates_notification_text">FabiPlayer %1$s je připraven k instalaci.</string>
     <string name="updates_notification_confirm_title">Dokončete aktualizaci FabiPlayer</string>
     <string name="updates_notification_confirm_text">Klepnutím potvrďte instalaci.</string>
-    <string name="ai_settings_gemini_section">Konfigurace Gemini</string>
-    <string name="ai_settings_overview">Nastavte svůj klíč API Google AI Studio a vyberte model Gemini pro funkce umělé inteligence, jako je překlad textů a fonetická výslovnost.</string>
     <string name="cd_hide_api_key">Skrýt klíč API</string>
     <string name="cd_show_api_key">Zobrazit klíč API</string>
     <string name="playback_speed_multiplier_suffix">×</string>
@@ -380,8 +378,6 @@
     <string name="setcat_global_now_playing_theme_transition_title">Délka barevného přechodu</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
-    <string name="settings_category_ai_subtitle">Konfigurace klíče API a modelu Gemini</string>
-    <string name="settings_category_ai_title">AI</string>
     <string name="updates_channel_stable_description">Otestovaná vydání publikovaná na GitHubu.</string>
     <string name="updates_channel_stable_source">Stabilní · GitHub</string>
     <string name="updates_switch_action_open_fdroid">Otevřít stránku na GitHubu</string>

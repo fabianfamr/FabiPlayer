@@ -1,16 +1,12 @@
-package com.fabian.player.di
+﻿package com.fabian.player.di
 
 import android.content.Context
 import androidx.annotation.OptIn
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.media3.common.AudioAttributes
-import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.work.WorkManager
 import coil.ImageLoader
 import coil.disk.DiskCache
@@ -39,7 +35,6 @@ import com.fabian.player.data.preferences.PlaylistPreferencesRepository
 import com.fabian.player.data.preferences.dataStore
 import com.fabian.player.data.media.SongMetadataEditor
 import com.fabian.player.data.network.deezer.DeezerApiService
-import com.fabian.player.data.network.lyrics.LrcLibApiService
 import com.fabian.player.data.repository.ArtistImageRepository
 import com.fabian.player.data.repository.AudioBookmarkRepository
 import com.fabian.player.data.repository.AudioBookmarkRepositoryImpl
@@ -58,15 +53,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
-import javax.inject.Qualifier
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 
 @Module
@@ -247,11 +237,12 @@ object AppModule {
     @Singleton
     fun provideImageLoader(
         @ApplicationContext context: Context,
-        okHttpClient: OkHttpClient
+        okHttpClient: OkHttpClient,
+        dispatcherProvider: DispatcherProvider
     ): ImageLoader {
         return ImageLoader.Builder(context)
             .okHttpClient(okHttpClient)
-            .dispatcher(Dispatchers.Default)
+            .dispatcher(dispatcherProvider.default)
             .allowHardware(true)
             .memoryCache {
                 MemoryCache.Builder(context)
@@ -367,175 +358,6 @@ object AppModule {
         userPreferencesRepository: UserPreferencesRepository
     ): SongMetadataEditor {
         return SongMetadataEditor(context, musicDao, userPreferencesRepository)
-    }
-
-    /**
-     * Provides a singleton OkHttpClient instance with logging and a User-Agent interceptor.
-     * Retry logic with backoff is handled in coroutine-based callers.
-     */
-    @Provides
-    @Singleton
-    fun provideOkHttpClient(): OkHttpClient {
-        val loggingInterceptor = HttpLoggingInterceptor().apply {
-            level = if (BuildConfig.DEBUG) {
-                HttpLoggingInterceptor.Level.HEADERS
-            } else {
-                HttpLoggingInterceptor.Level.NONE
-            }
-            redactHeader("Authorization")
-            redactHeader("Proxy-Authorization")
-            redactHeader("Cookie")
-            redactHeader("Set-Cookie")
-            redactHeader("X-Emby-Token")
-            redactHeader("X-Emby-Authorization")
-            redactHeader("X-MediaBrowser-Token")
-            redactHeader("x-goog-api-key")
-            redactHeader("X-Goog-Api-Key")
-        }
-        
-        val connectionPool = okhttp3.ConnectionPool(
-            maxIdleConnections = 5,
-            keepAliveDuration = 30,
-            timeUnit = java.util.concurrent.TimeUnit.SECONDS
-        )
-        
-        return OkHttpClient.Builder()
-            .connectionPool(connectionPool)
-            .connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .writeTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true)
-            .addInterceptor { chain ->
-                val originalRequest = chain.request()
-                val requestUrl = originalRequest.url
-                if (!requestUrl.isHttps &&
-                    !com.fabian.player.data.stream.CloudStreamSecurity.isLocalServerHost(requestUrl.host)
-                ) {
-                    throw java.io.IOException("Cleartext HTTP is only permitted for local network servers")
-                }
-                val requestWithUserAgent = originalRequest.newBuilder()
-                    .header("User-Agent", "FabiPlayer/1.0 (Android; Music Player)")
-                    .build()
-                chain.proceed(requestWithUserAgent)
-            }
-            .addNetworkInterceptor { chain ->
-                val networkRequest = chain.request()
-                val requestUrl = networkRequest.url
-                if (!requestUrl.isHttps &&
-                    !com.fabian.player.data.stream.CloudStreamSecurity.isLocalServerHost(requestUrl.host)
-                ) {
-                    throw java.io.IOException("Cleartext HTTP redirect is only permitted for local network servers")
-                }
-                chain.proceed(networkRequest)
-            }
-            .addInterceptor(loggingInterceptor)
-            .build()
-    }
-
-    /**
-     * Provides an OkHttpClient instance with timeouts for lyrics searches.
-     * Includes DNS resolver, modern TLS, connection pool, and connection retry.
-     */
-    @Provides
-    @Singleton
-    @FastOkHttpClient
-    fun provideFastOkHttpClient(): OkHttpClient {
-        val loggingInterceptor = HttpLoggingInterceptor().apply {
-            level = if (BuildConfig.DEBUG) {
-                HttpLoggingInterceptor.Level.HEADERS
-            } else {
-                HttpLoggingInterceptor.Level.NONE
-            }
-            redactHeader("Authorization")
-            redactHeader("Proxy-Authorization")
-            redactHeader("Cookie")
-            redactHeader("Set-Cookie")
-            redactHeader("X-Emby-Token")
-            redactHeader("X-Emby-Authorization")
-            redactHeader("X-MediaBrowser-Token")
-        }
-        
-        val connectionPool = okhttp3.ConnectionPool(
-            maxIdleConnections = 5,
-            keepAliveDuration = 30,
-            timeUnit = java.util.concurrent.TimeUnit.SECONDS
-        )
-        
-        val dns = okhttp3.Dns { hostname ->
-            try {
-                okhttp3.Dns.SYSTEM.lookup(hostname)
-            } catch (e: Exception) {
-                java.net.InetAddress.getAllByName(hostname).toList()
-            }
-        }
-
-        return OkHttpClient.Builder()
-            .dns(dns)
-            .connectionPool(connectionPool)
-            .protocols(listOf(okhttp3.Protocol.HTTP_1_1))
-            .connectionSpecs(listOf(
-                okhttp3.ConnectionSpec.MODERN_TLS,
-                okhttp3.ConnectionSpec.COMPATIBLE_TLS
-            ))
-            .connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .readTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
-            .writeTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true)
-            .addInterceptor { chain ->
-                val originalRequest = chain.request()
-                val requestWithHeaders = originalRequest.newBuilder()
-                    .header("User-Agent", "FabiPlayer/1.0 (Android; Music Player)")
-                    .header("Accept", "application/json")
-                    .build()
-                chain.proceed(requestWithHeaders)
-            }
-            .addInterceptor(loggingInterceptor)
-            .build()
-    }
-
-    /**
-     * Provides a singleton Retrofit instance for the LRCLIB API.
-     */
-    @Provides
-    @Singleton
-    fun provideRetrofit(@FastOkHttpClient okHttpClient: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl("https://lrclib.net/")
-            .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-    }
-
-    /**
-     * Provides a singleton instance of the LRCLIB API service.
-     */
-    @Provides
-    @Singleton
-    fun provideLrcLibApiService(retrofit: Retrofit): LrcLibApiService {
-        return retrofit.create(LrcLibApiService::class.java)
-    }
-
-    /**
-     * Provides a Retrofit instance for the Deezer API.
-     */
-    @Provides
-    @Singleton
-    @DeezerRetrofit
-    fun provideDeezerRetrofit(okHttpClient: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl("https://api.deezer.com/")
-            .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-    }
-
-    /**
-     * Provides the Deezer API service.
-     */
-    @Provides
-    @Singleton
-    fun provideDeezerApiService(@DeezerRetrofit retrofit: Retrofit): DeezerApiService {
-        return retrofit.create(DeezerApiService::class.java)
     }
 
     /**

@@ -338,13 +338,9 @@ class LyricsStateHolder @Inject constructor(
                         if (ctx != null) {
                             val message = when {
                                 outcome.skippedSameLanguage ->
-                                    ctx.getString(R.string.lyrics_ai_already_in_target_language)
-                                outcome.fallbackReason != null ->
-                                    ctx.getString(R.string.lyrics_ai_translate_fallback, outcome.fallbackReason)
-                                outcome.usedGemini && !outcome.fromCache ->
-                                    ctx.getString(R.string.lyrics_ai_translate_success_gemini)
+                                    ctx.getString(R.string.lyrics_already_in_target_language)
                                 !outcome.fromCache ->
-                                    ctx.getString(R.string.lyrics_ai_translate_success_free)
+                                    ctx.getString(R.string.lyrics_translate_success)
                                 else -> null
                             }
                             if (message != null) _messageEvents.emit(message)
@@ -353,7 +349,7 @@ class LyricsStateHolder @Inject constructor(
                 }.onFailure {
                     if (showFeedback) {
                         context?.let { ctx ->
-                            _messageEvents.emit(ctx.getString(R.string.lyrics_ai_translate_failed))
+                            _messageEvents.emit(ctx.getString(R.string.lyrics_translate_failed))
                         }
                     }
                 }

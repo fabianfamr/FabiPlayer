@@ -1,6 +1,6 @@
 package com.fabian.player.presentation.navigation
 
-import DelimiterConfigScreen
+import com.fabian.player.presentation.screens.DelimiterConfigScreen
 import com.fabian.player.presentation.screens.WordDelimiterConfigScreen
 import android.annotation.SuppressLint
 import androidx.annotation.OptIn
@@ -34,7 +34,6 @@ import androidx.navigation.navArgument
 import com.fabian.player.data.preferences.LaunchTab
 import com.fabian.player.data.preferences.UserPreferencesRepository
 import com.fabian.player.presentation.screens.AlbumDetailScreen
-import com.fabian.player.presentation.screens.AiSettingsScreen
 import com.fabian.player.presentation.screens.AudioBookmarkFolderScreen
 import com.fabian.player.presentation.screens.AudioBookmarksScreen
 import com.fabian.player.presentation.screens.UpdatesScreen
@@ -322,24 +321,6 @@ fun AppNavigation(
                         LyricsSettingsScreen(
                             navController = navController,
                             playerViewModel = playerViewModel,
-                            highlightKey = highlightKey
-                        )
-                    }
-                }
-            }
-            composable(
-                route = Screen.AiSettings.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) { backStackEntry ->
-                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
-                    ProvideSettingsHighlight(highlightKey) {
-                        AiSettingsScreen(
-                            navController = navController,
                             highlightKey = highlightKey
                         )
                     }

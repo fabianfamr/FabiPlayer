@@ -321,10 +321,10 @@ fun LyricsSettingsScreen(
             }
 
             item(key = "lyrics_ai_translation") {
-                LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_ai_section)) {
+                LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_translation_section)) {
                     SwitchSettingItem(
-                        title = stringResource(R.string.lyrics_ai_auto_translate_title),
-                        subtitle = stringResource(R.string.lyrics_ai_auto_translate_subtitle),
+                        title = stringResource(R.string.lyrics_auto_translate_title),
+                        subtitle = stringResource(R.string.lyrics_auto_translate_subtitle),
                         checked = uiState.autoTranslateLyricsEnabled,
                         onCheckedChange = settingsViewModel::setAutoTranslateLyricsEnabled,
                         leadingIcon = {
@@ -334,21 +334,21 @@ fun LyricsSettingsScreen(
                     )
 
                     val languageOptions = mapOf(
-                        LyricsAiPreferencesRepository.LANG_AUTO to stringResource(R.string.lyrics_ai_lang_auto),
-                        "es" to stringResource(R.string.lyrics_ai_lang_es),
-                        "en" to stringResource(R.string.lyrics_ai_lang_en),
-                        "pt" to stringResource(R.string.lyrics_ai_lang_pt),
-                        "fr" to stringResource(R.string.lyrics_ai_lang_fr),
-                        "de" to stringResource(R.string.lyrics_ai_lang_de),
-                        "it" to stringResource(R.string.lyrics_ai_lang_it),
-                        "ru" to stringResource(R.string.lyrics_ai_lang_ru),
-                        "ja" to stringResource(R.string.lyrics_ai_lang_ja),
-                        "ko" to stringResource(R.string.lyrics_ai_lang_ko),
-                        "zh" to stringResource(R.string.lyrics_ai_lang_zh)
+                        LyricsAiPreferencesRepository.LANG_AUTO to stringResource(R.string.lyrics_lang_auto),
+                        "es" to stringResource(R.string.lyrics_lang_es),
+                        "en" to stringResource(R.string.lyrics_lang_en),
+                        "pt" to stringResource(R.string.lyrics_lang_pt),
+                        "fr" to stringResource(R.string.lyrics_lang_fr),
+                        "de" to stringResource(R.string.lyrics_lang_de),
+                        "it" to stringResource(R.string.lyrics_lang_it),
+                        "ru" to stringResource(R.string.lyrics_lang_ru),
+                        "ja" to stringResource(R.string.lyrics_lang_ja),
+                        "ko" to stringResource(R.string.lyrics_lang_ko),
+                        "zh" to stringResource(R.string.lyrics_lang_zh)
                     )
                     ThemeSelectorItem(
-                        label = stringResource(R.string.lyrics_ai_target_language_title),
-                        description = stringResource(R.string.lyrics_ai_target_language_subtitle),
+                        label = stringResource(R.string.lyrics_target_language_title),
+                        description = stringResource(R.string.lyrics_target_language_subtitle),
                         options = languageOptions,
                         selectedKey = uiState.lyricsTranslationTargetLanguage,
                         onSelectionChanged = settingsViewModel::setLyricsTranslationTargetLanguage,
@@ -359,8 +359,8 @@ fun LyricsSettingsScreen(
                     )
 
                     SwitchSettingItem(
-                        title = stringResource(R.string.lyrics_ai_show_romanization_title),
-                        subtitle = stringResource(R.string.lyrics_ai_show_romanization_subtitle),
+                        title = stringResource(R.string.lyrics_show_romanization_title),
+                        subtitle = stringResource(R.string.lyrics_show_romanization_subtitle),
                         checked = uiState.showLyricsRomanization,
                         onCheckedChange = settingsViewModel::setShowLyricsRomanization,
                         leadingIcon = {
@@ -370,8 +370,8 @@ fun LyricsSettingsScreen(
                     )
 
                     SwitchSettingItem(
-                        title = stringResource(R.string.lyrics_ai_show_translation_title),
-                        subtitle = stringResource(R.string.lyrics_ai_show_translation_subtitle),
+                        title = stringResource(R.string.lyrics_show_translation_title),
+                        subtitle = stringResource(R.string.lyrics_show_translation_subtitle),
                         checked = uiState.showLyricsTranslation,
                         onCheckedChange = settingsViewModel::setShowLyricsTranslation,
                         leadingIcon = {
@@ -439,19 +439,6 @@ fun LyricsSettingsScreen(
                             )
                         },
                         modifier = Modifier.settingHighlight("item_lyrics_source_priority", highlightKey)
-                    )
-                    // Toggle for Immersive Lyrics (referenced from Library screen).
-                    SwitchSettingItem(
-                        title = stringResource(R.string.setcat_immersive_lyrics_title),
-                        subtitle = stringResource(R.string.setcat_immersive_lyrics_subtitle),
-                        checked = uiState.immersiveLyricsEnabled,
-                        onCheckedChange = settingsViewModel::setImmersiveLyricsEnabled,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.BlurOn,
-                                contentDescription = null
-                            )
-                        }
                     )
                     BatchLyricsActionCard(
                         title = stringResource(R.string.lyrics_batch_fetch_title),
@@ -638,7 +625,7 @@ private fun BatchLyricsActionCard(
                     ) {
                         Text(
                             text = if (icon == Icons.Rounded.Translate) {
-                                stringResource(R.string.lyrics_action_translate_ai)
+                                stringResource(R.string.lyrics_action_translate)
                             } else {
                                 stringResource(R.string.search)
                             },

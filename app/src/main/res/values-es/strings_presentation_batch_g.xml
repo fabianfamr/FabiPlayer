@@ -647,6 +647,21 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     </string-array>
 
     <!-- 0.9.2 -->
+    <string-array name="presentation_batch_g_changelog_v093_improvements">
+        <item>Las pantallas de inicio de sesión de Jellyfin y Navidrome ahora respetan el modo de tema de la app (Claro/Oscuro) y el preset seleccionado.</item>
+        <item>Se unificó la sincronización en la nube de Jellyfin y Navidrome en CloudSyncCoordinator para que ambos realicen sincronización completa cuando corresponde.</item>
+        <item>Las píldoras de Reproducido recientemente ahora siguen el tema oscuro interno, se mejoró el espaciado inferior en Canciones duplicadas, las etiquetas de accesibilidad en Quick Fill y los iconos direccionales RTL.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v093_fixes">
+        <item>Se corrigió el manejo de CancellationException en SyncWorker, CloudSyncCoordinator, MusicService y servicios de nube para no reportar cancelaciones como fallos.</item>
+        <item>Se excluyó el historial local de copias de seguridad de las exportaciones, se excluyó smart_mix de Auto Backup y se garantizó la limpieza de archivos temporales descifrados si falla la inspección.</item>
+        <item>Se corrigió la declaración de paquete faltante en DelimiterConfigScreen, se localizaron las etiquetas de login en AndroidManifest y se eliminó la opción duplicada de Letras inmersivas en Ajustes de letras.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
+        <item>Se consolidaron los proveedores OkHttp y Retrofit en NetworkModule con una guardia HTTPS unificada para todos los clientes de red.</item>
+        <item>Se inyectaron WorkManager, DispatcherProvider y @AppScope en SyncManager e ImageLoader, y se eliminaron archivos muertos de backup, componentes UI sin uso y la pantalla/strings huérfanos de ajustes de IA/Gemini.</item>
+        <item>Se completaron claves faltantes en español, referencias de propiedades en changelogs localizados y nombres de keystore en los workflows de CI.</item>
+    </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
         <item>La búsqueda automática de letras faltantes y la traducción masiva de letras ahora se ejecutan en segundo plano mediante WorkManager para no detenerse al cerrar la aplicación.</item>
         <item>Se añadió un botón visible para borrar y restablecer todas las letras descargadas, importadas y traducidas guardadas.</item>

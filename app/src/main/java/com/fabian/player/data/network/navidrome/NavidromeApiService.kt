@@ -2,6 +2,7 @@
 
 import com.fabian.player.data.navidrome.model.NavidromeAuthMethod
 import com.fabian.player.data.navidrome.model.NavidromeCredentials
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -164,6 +165,8 @@ class NavidromeApiService @Inject constructor(
                     Timber.d("$TAG: <<< HTTP $code for $endpoint, body length: ${body.length}")
                     Result.success(body)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Timber.e(e, "$TAG: !!! FAILED GET $endpoint")
                 Result.failure(e)

@@ -1,4 +1,6 @@
-﻿import android.widget.Toast
+﻿package com.fabian.player.presentation.screens
+
+import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring

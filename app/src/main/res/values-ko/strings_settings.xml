@@ -363,8 +363,6 @@
     <string name="playback_speed_custom_supporting">%1$s×부터 %2$s×까지, 소수점 둘째 자리까지</string>
     <string name="playback_speed_custom_error">%1$s×에서 %2$s× 사이의 속도를 입력하세요</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="ai_settings_gemini_section">Gemini 구성</string>
-    <string name="ai_settings_overview">가사 번역 및 발음 표기 같은 AI 기능에 사용할 Google AI Studio API 키를 구성하고 Gemini 모델을 선택하세요.</string>
     <string name="cd_hide_api_key">API 키 숨기기</string>
     <string name="cd_show_api_key">API 키 표시</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">변경 전 대기</string>
@@ -380,8 +378,6 @@
     <string name="setcat_min_tracks_per_artist">아티스트당 최소 트랙 수</string>
     <string name="setcat_system_font_subtitle">FabiPlayer의 둥근 글꼴 대신 Android 기본 서체를 사용합니다.</string>
     <string name="setcat_system_font_title">시스템 글꼴 사용</string>
-    <string name="settings_category_ai_subtitle">API 키 및 Gemini 모델 구성</string>
-    <string name="settings_category_ai_title">AI</string>
     <string name="updates_channel_stable_description">GitHub에 게시된 검증된 릴리스입니다.</string>
     <string name="updates_channel_stable_source">안정판 · GitHub</string>
     <string name="updates_switch_action_open_fdroid">GitHub 페이지 열기</string>

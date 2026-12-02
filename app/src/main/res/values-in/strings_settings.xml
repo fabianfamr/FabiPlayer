@@ -363,8 +363,6 @@
     <string name="playback_speed_custom_supporting">Dari %1$s× hingga %2$s×, maksimal dua desimal</string>
     <string name="playback_speed_custom_error">Masukkan kecepatan dari %1$s× hingga %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="ai_settings_gemini_section">Konfigurasi Gemini</string>
-    <string name="ai_settings_overview">Atur kunci API Google AI Studio Anda dan pilih model Gemini yang digunakan untuk fitur AI seperti terjemahan lirik dan pelafalan fonetik.</string>
     <string name="cd_hide_api_key">Sembunyikan kunci API</string>
     <string name="cd_show_api_key">Tampilkan kunci API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Tunggu sebelum berubah</string>
@@ -380,8 +378,6 @@
     <string name="setcat_min_tracks_per_artist">Minimal Lagu per Artis</string>
     <string name="setcat_system_font_subtitle">Gunakan jenis huruf bawaan Android alih-alih font membulat FabiPlayer.</string>
     <string name="setcat_system_font_title">Gunakan font sistem</string>
-    <string name="settings_category_ai_subtitle">Konfigurasi kunci API dan model Gemini</string>
-    <string name="settings_category_ai_title">AI</string>
     <string name="updates_channel_stable_description">Rilis teruji yang dipublikasikan di GitHub.</string>
     <string name="updates_channel_stable_source">Stabil · GitHub</string>
     <string name="updates_switch_action_open_fdroid">Buka halaman GitHub</string>

@@ -363,8 +363,6 @@
     <string name="playback_speed_custom_supporting">Da %1$s× a %2$s×, fino a due decimali</string>
     <string name="playback_speed_custom_error">Inserisci una velocità da %1$s× a %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="ai_settings_gemini_section">Configurazione Gemini</string>
-    <string name="ai_settings_overview">Configura la tua chiave API di Google AI Studio e seleziona il modello Gemini usato per funzioni IA come la traduzione dei testi e la pronuncia fonetica.</string>
     <string name="cd_hide_api_key">Nascondi chiave API</string>
     <string name="cd_show_api_key">Mostra chiave API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Attendi prima di cambiare</string>
@@ -380,8 +378,6 @@
     <string name="setcat_min_tracks_per_artist">Brani minimi per artista</string>
     <string name="setcat_system_font_subtitle">Usa il carattere predefinito di Android invece del carattere arrotondato di FabiPlayer.</string>
     <string name="setcat_system_font_title">Usa carattere di sistema</string>
-    <string name="settings_category_ai_subtitle">Configurazione della chiave API e del modello Gemini</string>
-    <string name="settings_category_ai_title">IA</string>
     <string name="updates_channel_stable_description">Versioni testate pubblicate su GitHub.</string>
     <string name="updates_channel_stable_source">Stabile · GitHub</string>
     <string name="updates_switch_action_open_fdroid">Apri pagina GitHub</string>

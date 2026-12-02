@@ -29,10 +29,6 @@
     <string name="settings_category_developer_subtitle">Recursos experimentais e depuração</string>
     <string name="settings_category_equalizer_title">Equalizador</string>
     <string name="settings_category_equalizer_subtitle">Ajuste frequências de áudio e predefinições</string>
-    <string name="settings_category_ai_title">IA</string>
-    <string name="settings_category_ai_subtitle">Configuração da chave de API e do modelo Gemini</string>
-    <string name="ai_settings_gemini_section">Configuração do Gemini</string>
-    <string name="ai_settings_overview">Configure sua chave de API do Google AI Studio e selecione o modelo Gemini usado para recursos com IA, como tradução de letras e pronúncia fonética.</string>
     <string name="cd_show_api_key">Mostrar chave de API</string>
     <string name="cd_hide_api_key">Ocultar chave de API</string>
     <string name="settings_category_device_capabilities_title">Capacidades do dispositivo</string>

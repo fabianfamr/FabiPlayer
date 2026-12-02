@@ -322,8 +322,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_auto_translate",
                 itemKey = "item_lyrics_auto_translate",
-                titleRes = R.string.lyrics_ai_auto_translate_title,
-                subtitleRes = R.string.lyrics_ai_auto_translate_subtitle,
+                titleRes = R.string.lyrics_auto_translate_title,
+                subtitleRes = R.string.lyrics_auto_translate_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,
@@ -334,8 +334,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_translation_lang",
                 itemKey = "item_lyrics_translation_lang",
-                titleRes = R.string.lyrics_ai_target_language_title,
-                subtitleRes = R.string.lyrics_ai_target_language_subtitle,
+                titleRes = R.string.lyrics_target_language_title,
+                subtitleRes = R.string.lyrics_target_language_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
@@ -344,8 +344,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_show_romanization",
                 itemKey = "item_lyrics_show_romanization",
-                titleRes = R.string.lyrics_ai_show_romanization_title,
-                subtitleRes = R.string.lyrics_ai_show_romanization_subtitle,
+                titleRes = R.string.lyrics_show_romanization_title,
+                subtitleRes = R.string.lyrics_show_romanization_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,
@@ -356,8 +356,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_show_translation",
                 itemKey = "item_lyrics_show_translation",
-                titleRes = R.string.lyrics_ai_show_translation_title,
-                subtitleRes = R.string.lyrics_ai_show_translation_subtitle,
+                titleRes = R.string.lyrics_show_translation_title,
+                subtitleRes = R.string.lyrics_show_translation_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,

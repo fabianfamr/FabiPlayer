@@ -406,5 +406,6 @@
     <string name="cloud_download_saved_and_exported">Pista guardada sin conexión y exportada</string>
     <string name="cloud_download_saved_export_failed">Pista guardada sin conexión, pero falló la exportación</string>
     <string name="cloud_download_saved_offline">Pista guardada para reproducción sin conexión</string>
+    <string name="lyrics_cd_open">Abrir letras</string>
     <string name="metadata_error_source_not_editable">Esta fuente de canción no admite la edición de metadatos.</string>
 </resources>

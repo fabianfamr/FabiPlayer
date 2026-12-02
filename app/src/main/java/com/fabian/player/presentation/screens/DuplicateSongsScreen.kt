@@ -4,13 +4,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -24,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,6 +37,7 @@ import androidx.navigation.NavController
 import com.fabian.player.R
 import com.fabian.player.data.library.DuplicateFinder
 import com.fabian.player.data.model.Song
+import com.fabian.player.presentation.components.MiniPlayerHeight
 import com.fabian.player.presentation.viewmodel.DuplicateSongsViewModel
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 
@@ -52,7 +57,7 @@ fun DuplicateSongsScreen(
                 title = { Text(stringResource(R.string.duplicates_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.auth_cd_back))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.auth_cd_back))
                     }
                 }
             )
@@ -76,9 +81,15 @@ fun DuplicateSongsScreen(
             }
 
             else -> {
+                val layoutDirection = LocalLayoutDirection.current
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = padding,
+                    contentPadding = PaddingValues(
+                        start = padding.calculateStartPadding(layoutDirection),
+                        top = padding.calculateTopPadding(),
+                        end = padding.calculateEndPadding(layoutDirection),
+                        bottom = padding.calculateBottomPadding() + MiniPlayerHeight
+                    ),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     item {

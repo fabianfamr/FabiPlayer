@@ -27,8 +27,6 @@ import com.fabian.player.data.update.UpdateChannel
 import com.fabian.player.utils.PlaybackSpeedUtils
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.text.get
-import kotlin.text.set
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -120,7 +118,9 @@ constructor(
         // restoring them onto the other channel's install would offer a cross-signed update.
         PreferencesKeys.UPDATE_CHANNEL.name,
         PreferencesKeys.UPDATE_AUTO_CHECK.name,
-        PreferencesKeys.UPDATE_LAST_NOTIFIED_VERSION.name
+        PreferencesKeys.UPDATE_LAST_NOTIFIED_VERSION.name,
+        // Backup history stores device-specific SAF document URIs that are invalid on other devices.
+        "backup_history_json"
     )
 
     private object PreferencesKeys {

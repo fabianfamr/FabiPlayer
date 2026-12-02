@@ -363,8 +363,6 @@
     <string name="playback_speed_custom_supporting">От %1$s× до %2$s×, не более двух знаков после запятой</string>
     <string name="playback_speed_custom_error">Введите скорость от %1$s× до %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="ai_settings_gemini_section">Настройка Gemini</string>
-    <string name="ai_settings_overview">Укажите ключ API Google AI Studio и выберите модель Gemini для функций ИИ, таких как перевод текстов песен и фонетическая транскрипция.</string>
     <string name="cd_hide_api_key">Скрыть ключ API</string>
     <string name="cd_show_api_key">Показать ключ API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Ждать перед сменой</string>
@@ -380,8 +378,6 @@
     <string name="setcat_min_tracks_per_artist">Минимум треков на исполнителя</string>
     <string name="setcat_system_font_subtitle">Использовать системный шрифт Android вместо округлого шрифта FabiPlayer.</string>
     <string name="setcat_system_font_title">Системный шрифт</string>
-    <string name="settings_category_ai_subtitle">Настройка ключа API и модели Gemini</string>
-    <string name="settings_category_ai_title">ИИ</string>
     <string name="updates_channel_stable_description">Проверенные выпуски, опубликованные на GitHub.</string>
     <string name="updates_channel_stable_source">Стабильный · GitHub</string>
     <string name="updates_switch_action_open_fdroid">Открыть страницу на GitHub</string>

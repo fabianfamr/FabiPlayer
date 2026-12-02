@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -176,7 +176,7 @@ fun LyricsFloatingToolbar(
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.Translate,
-                        contentDescription = stringResource(R.string.lyrics_action_translate_ai),
+                        contentDescription = stringResource(R.string.lyrics_action_translate),
                         tint = if (isTranslated) onAccentColor else onBackgroundColor
                     )
                 }

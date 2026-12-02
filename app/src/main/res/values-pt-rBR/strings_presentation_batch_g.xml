@@ -477,7 +477,7 @@ A barra invertida (\) pode ser usada para escapar delimitadores de caractere.</s
     <string-array name="presentation_batch_g_changelog_070_fixes">
         <item>Adicionados metadados do F-Droid, metadados do Fastlane, notas de privacidade, notas de segurança, documentação de dependências/licenças e guia para colaboradores.</item>
         <item>Compilações de lançamento permanecem sem assinatura quando não há chaves locais de assinatura.</item>
-        <item>Adicionado pixelplayer.disableReleaseSigning=true para compilações de verificação determinísticas sem assinatura.</item>
+        <item>Adicionado fabiplayer.disableReleaseSigning=true para compilações de verificação determinísticas sem assinatura.</item>
         <item>Rastros de licenças de recursos e dependências documentados, incluindo artefatos Maven nativos/binários e dependências do JitPack.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_070_added">

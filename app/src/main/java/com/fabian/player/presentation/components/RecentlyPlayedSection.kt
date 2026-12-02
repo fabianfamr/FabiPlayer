@@ -5,7 +5,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +48,7 @@ import com.fabian.player.R
 import com.fabian.player.data.model.Song
 import com.fabian.player.presentation.model.RecentlyPlayedSongUiModel
 import com.fabian.player.presentation.viewmodel.ThemeStateHolder
+import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import kotlinx.collections.immutable.ImmutableList
 
 private val HomeRecentlyPlayedPillHeight = 58.dp
@@ -251,7 +251,7 @@ private fun RecentlyPlayedPill(
     onClick: () -> Unit,
     onLongClick: () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalFabiPlayerDarkTheme.current
     val albumColorSchemeState by remember(item.song.albumArtUriString, themeStateHolder) {
         themeStateHolder.getAlbumColorSchemeFlow(item.song.albumArtUriString.orEmpty())
     }.collectAsStateWithLifecycle()

@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -83,8 +84,10 @@ import com.fabian.player.presentation.components.CloudLibraryPickerItem
 import com.fabian.player.presentation.components.CloudLibraryPickerSheet
 import com.fabian.player.ui.theme.RoundedSans
 import com.fabian.player.ui.theme.FabiPlayerTheme
+import com.fabian.player.data.preferences.AppThemeMode
 import com.fabian.player.data.preferences.InterfaceAppearance
 import com.fabian.player.data.preferences.ThemePreferencesRepository
+import com.fabian.player.data.preferences.ThemePreset
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
@@ -103,8 +106,20 @@ class JellyfinLoginActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val systemDarkTheme = isSystemInDarkTheme()
+            val appThemeMode by themePreferencesRepository.appThemeModeFlow.collectAsStateWithLifecycle(initialValue = AppThemeMode.FOLLOW_SYSTEM)
+            val themePreset by themePreferencesRepository.themePresetFlow.collectAsStateWithLifecycle(initialValue = ThemePreset.DEFAULT)
             val appearance by themePreferencesRepository.interfaceAppearanceFlow.collectAsStateWithLifecycle(initialValue = InterfaceAppearance())
-            FabiPlayerTheme(interfaceAppearance = appearance) {
+            val useDarkTheme = when (appThemeMode) {
+                AppThemeMode.DARK -> true
+                AppThemeMode.LIGHT -> false
+                else -> systemDarkTheme
+            }
+            FabiPlayerTheme(
+                darkTheme = useDarkTheme,
+                themePreset = themePreset,
+                interfaceAppearance = appearance
+            ) {
                 JellyfinLoginScreen(onClose = { finish() })
             }
         }

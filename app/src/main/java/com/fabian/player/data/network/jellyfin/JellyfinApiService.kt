@@ -1,6 +1,7 @@
 ﻿package com.fabian.player.data.network.jellyfin
 
 import com.fabian.player.data.jellyfin.model.JellyfinCredentials
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -103,6 +104,8 @@ class JellyfinApiService @Inject constructor(
                     Timber.d("$TAG: Authentication successful for user $username")
                     Result.success(Pair(accessToken, userId))
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Timber.e(e, "$TAG: Authentication failed")
                 Result.failure(e)
@@ -142,6 +145,8 @@ class JellyfinApiService @Inject constructor(
                     Timber.d("$TAG: <<< HTTP $code for $path, body length: ${body.length}")
                     Result.success(body)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Timber.e(e, "$TAG: !!! FAILED GET $path")
                 Result.failure(e)
@@ -183,6 +188,8 @@ class JellyfinApiService @Inject constructor(
                     Timber.d("$TAG: <<< HTTP $code for $method $path")
                     Result.success(body)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Timber.e(e, "$TAG: !!! FAILED $method $path")
                 Result.failure(e)

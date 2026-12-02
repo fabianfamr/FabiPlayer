@@ -472,7 +472,7 @@ Dấu gạch chéo ngược (\) có thể dùng để thoát ký tự phân tác
     <string-array name="presentation_batch_g_changelog_070_fixes">
         <item>Đã thêm siêu dữ liệu F-Droid, siêu dữ liệu cửa hàng Fastlane, ghi chú quyền riêng tư, bảo mật, tài liệu giấy phép phụ thuộc và hướng dẫn đóng góp.</item>
         <item>Bản dựng phát hành giữ nguyên chưa ký khi không có khóa ký cục bộ.</item>
-        <item>Đã thêm pixelplayer.disableReleaseSigning=true cho các bản dựng xác minh không ký có thể tái tạo.</item>
+        <item>Đã thêm fabiplayer.disableReleaseSigning=true cho các bản dựng xác minh không ký có thể tái tạo.</item>
         <item>Đã lập tài liệu chuỗi giấy phép tài nguyên và phụ thuộc, bao gồm các gói Maven gốc/nhị phân và JitPack.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_070_improvements">

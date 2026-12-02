@@ -462,7 +462,7 @@
     <string-array name="presentation_batch_g_changelog_070_fixes">
         <item>Pribudli metadáta pre F-Droid a Fastlane, poznámky o súkromí a bezpečnosti, dokumentácia závislostí a licencií aj pokyny pre prispievateľov.</item>
         <item>Zostavy vydania zostávajú nepodpísané, ak miestne podpisové kľúče nie sú k dispozícii.</item>
-        <item>Pribudla voľba pixelplayer.disableReleaseSigning=true na reprodukovateľné overovanie nepodpísaných zostáv.</item>
+        <item>Pribudla voľba fabiplayer.disableReleaseSigning=true na reprodukovateľné overovanie nepodpísaných zostáv.</item>
         <item>Zdokumentovali sa licencie súborov a závislostí vrátane natívnych a binárnych balíkov Maven a závislostí JitPack.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_070_added">

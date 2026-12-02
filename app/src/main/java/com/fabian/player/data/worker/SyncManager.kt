@@ -10,12 +10,12 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.fabian.player.data.preferences.UserPreferencesRepository
+import com.fabian.player.di.AppScope
+import com.fabian.player.di.DispatcherProvider
 import com.fabian.player.utils.mediaStoreGenerationsChanged
 import com.fabian.player.utils.readExternalMediaStoreGenerations
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -66,10 +66,11 @@ class SyncManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val mediaStoreObserver: MediaStoreObserver,
-    private val localLibraryChangeTracker: LocalLibraryChangeTracker
+    private val localLibraryChangeTracker: LocalLibraryChangeTracker,
+    private val workManager: WorkManager,
+    dispatchers: DispatcherProvider,
+    @AppScope private val sharingScope: CoroutineScope
 ) {
-    private val workManager = WorkManager.getInstance(context)
-    private val sharingScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var mediaStoreAutoSyncJob: Job? = null
     private val autoSyncLock = Any()
     // Delayed follow-up once the consecutive follow-up cap is hit; see scheduleBackoffFollowUpSync.
@@ -78,7 +79,7 @@ class SyncManager @Inject constructor(
     private var lastForegroundSyncTime = 0L
     // Serializes the background snapshot (onStop) and the foreground comparison (onStart), and
     // keeps their MediaStore binder calls off the main thread.
-    private val foregroundCheckDispatcher = Dispatchers.IO.limitedParallelism(1)
+    private val foregroundCheckDispatcher = dispatchers.io.limitedParallelism(1)
     @Volatile
     private var backgroundMediaStoreGenerations: Map<String, Long>? = null
     @Volatile

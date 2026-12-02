@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components.subcomps
+package com.fabian.player.presentation.components.subcomps
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -197,9 +197,9 @@ fun LyricsMoreBottomSheet(
                         content = {
                             Text(
                                 when {
-                                    isTranslating -> stringResource(R.string.lyrics_action_translating_ai)
-                                    hasTranslatedLyrics -> stringResource(R.string.lyrics_action_retranslate_ai)
-                                    else -> stringResource(R.string.lyrics_action_translate_ai)
+                                    isTranslating -> stringResource(R.string.lyrics_action_translating)
+                                    hasTranslatedLyrics -> stringResource(R.string.lyrics_action_retranslate)
+                                    else -> stringResource(R.string.lyrics_action_translate)
                                 }
                             )
                         },

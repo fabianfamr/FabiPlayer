@@ -516,7 +516,7 @@ fun EmbeddedLyricsPane(
                                 } else {
                                     Icon(
                                         imageVector = Icons.Rounded.Translate,
-                                        contentDescription = stringResource(R.string.lyrics_action_translate_ai),
+                                        contentDescription = stringResource(R.string.lyrics_action_translate),
                                         tint = if (hasTranslatedLyrics) {
                                             MaterialTheme.colorScheme.onPrimaryContainer
                                         } else {

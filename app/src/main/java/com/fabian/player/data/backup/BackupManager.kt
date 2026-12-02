@@ -54,7 +54,7 @@ class BackupManager @Inject constructor(
      * Populated by [inspectBackup]; consumed and cleaned up by [restore] or
      * [discardDecryptedBackup]. App-private cache only.
      */
-    private val decryptedBackups = mutableMapOf<String, File>()
+    private val decryptedBackups = java.util.concurrent.ConcurrentHashMap<String, File>()
 
     private val decryptedDir: File
         get() = File(context.cacheDir, "backup_dec").apply { mkdirs() }
@@ -151,59 +151,64 @@ class BackupManager @Inject constructor(
             val originalUri = uri
             @Suppress("NAME_SHADOWING")
             val uri = resolveReadableUri(uri, passphrase)
-            val fileValidation = validationPipeline.validateFile(uri)
-            val warnings = mutableListOf<String>()
-            if (fileValidation is BackupValidationResult.Invalid && fileValidation.fatalErrors.isNotEmpty()) {
-                throw IllegalArgumentException(fileValidation.fatalErrors.first().message)
-            }
-            if (fileValidation is BackupValidationResult.Invalid) {
-                warnings.addAll(fileValidation.warnings.map { it.message })
-            }
-
-            val plan = restorePlanner.buildRestorePlan(uri).getOrThrow()
-
-            val manifestValidation = validationPipeline.validateManifest(plan.manifest)
-            warnings.addAll(plan.warnings)
-            if (manifestValidation is BackupValidationResult.Invalid) {
-                if (manifestValidation.fatalErrors.isNotEmpty()) {
-                    throw IllegalArgumentException(manifestValidation.fatalErrors.first().message)
+            try {
+                val fileValidation = validationPipeline.validateFile(uri)
+                val warnings = mutableListOf<String>()
+                if (fileValidation is BackupValidationResult.Invalid && fileValidation.fatalErrors.isNotEmpty()) {
+                    throw IllegalArgumentException(fileValidation.fatalErrors.first().message)
                 }
-                warnings.addAll(manifestValidation.warnings.map { it.message })
-            }
+                if (fileValidation is BackupValidationResult.Invalid) {
+                    warnings.addAll(fileValidation.warnings.map { it.message })
+                }
 
-            plan.availableModules.toList().sortedBy { it.key }.forEach { section ->
-                val moduleInfo = plan.manifest.modules[section.key]
-                if (moduleInfo != null && moduleInfo.sizeBytes > BackupReader.MAX_MODULE_PAYLOAD_BYTES) {
-                    warnings.add(
-                        "${section.label}: payload is ${moduleInfo.sizeBytes / (1024 * 1024)}MB, " +
-                            "so preview validation was skipped to avoid running out of memory."
+                val plan = restorePlanner.buildRestorePlan(uri).getOrThrow()
+
+                val manifestValidation = validationPipeline.validateManifest(plan.manifest)
+                warnings.addAll(plan.warnings)
+                if (manifestValidation is BackupValidationResult.Invalid) {
+                    if (manifestValidation.fatalErrors.isNotEmpty()) {
+                        throw IllegalArgumentException(manifestValidation.fatalErrors.first().message)
+                    }
+                    warnings.addAll(manifestValidation.warnings.map { it.message })
+                }
+
+                plan.availableModules.toList().sortedBy { it.key }.forEach { section ->
+                    val moduleInfo = plan.manifest.modules[section.key]
+                    if (moduleInfo != null && moduleInfo.sizeBytes > BackupReader.MAX_MODULE_PAYLOAD_BYTES) {
+                        warnings.add(
+                            "${section.label}: payload is ${moduleInfo.sizeBytes / (1024 * 1024)}MB, " +
+                                "so preview validation was skipped to avoid running out of memory."
+                        )
+                        return@forEach
+                    }
+
+                    val payload = backupReader.readModulePayload(uri, section.key).getOrThrow()
+
+                    val moduleValidation = validationPipeline.validateModulePayload(
+                        section = section,
+                        payload = payload,
+                        manifest = plan.manifest
                     )
-                    return@forEach
-                }
-
-                val payload = backupReader.readModulePayload(uri, section.key).getOrThrow()
-
-                val moduleValidation = validationPipeline.validateModulePayload(
-                    section = section,
-                    payload = payload,
-                    manifest = plan.manifest
-                )
-                if (moduleValidation is BackupValidationResult.Invalid) {
-                    if (moduleValidation.fatalErrors.isNotEmpty()) {
-                        throw IllegalArgumentException(
-                            "${section.label}: ${moduleValidation.fatalErrors.first().message}"
+                    if (moduleValidation is BackupValidationResult.Invalid) {
+                        if (moduleValidation.fatalErrors.isNotEmpty()) {
+                            throw IllegalArgumentException(
+                                "${section.label}: ${moduleValidation.fatalErrors.first().message}"
+                            )
+                        }
+                        warnings.addAll(
+                            moduleValidation.warnings.map { warning ->
+                                "${section.label}: ${warning.message}"
+                            }
                         )
                     }
-                    warnings.addAll(
-                        moduleValidation.warnings.map { warning ->
-                            "${section.label}: ${warning.message}"
-                        }
-                    )
                 }
-            }
 
-            // Report the user's original URI, not the decrypted temp copy.
-            plan.copy(backupUri = originalUri.toString(), warnings = warnings)
+                // Report the user's original URI, not the decrypted temp copy.
+                plan.copy(backupUri = originalUri.toString(), warnings = warnings)
+            } catch (t: Throwable) {
+                discardDecryptedBackup(originalUri)
+                throw t
+            }
         }
     }
 

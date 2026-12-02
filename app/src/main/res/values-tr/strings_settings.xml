@@ -365,8 +365,6 @@
     <string name="playback_speed_custom_supporting">%1$s× ile %2$s× arası, en fazla iki ondalık basamak</string>
     <string name="playback_speed_custom_error">%1$s× ile %2$s× arasında bir hız girin</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="ai_settings_gemini_section">Gemini yapılandırması</string>
-    <string name="ai_settings_overview">Şarkı sözü çevirisi ve fonetik telaffuz gibi yapay zeka özellikleri için Google AI Studio API anahtarınızı yapılandırın ve Gemini modelini seçin.</string>
     <string name="cd_hide_api_key">API anahtarını gizle</string>
     <string name="cd_show_api_key">API anahtarını göster</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Değiştirmeden önce bekle</string>
@@ -382,8 +380,6 @@
     <string name="setcat_min_tracks_per_artist">Sanatçı başına minimum parça</string>
     <string name="setcat_system_font_subtitle">FabiPlayer\'ın yuvarlatılmış yazı tipi yerine Android\'in varsayılan yazı tipini kullanın.</string>
     <string name="setcat_system_font_title">Sistem yazı tipini kullan</string>
-    <string name="settings_category_ai_subtitle">API anahtarı ve Gemini modeli yapılandırması</string>
-    <string name="settings_category_ai_title">Yapay Zeka</string>
     <string name="updates_channel_stable_description">GitHub\'da yayımlanan test edilmiş sürümler.</string>
     <string name="updates_channel_stable_source">Kararlı · GitHub</string>
     <string name="updates_switch_action_open_fdroid">GitHub sayfasını aç</string>

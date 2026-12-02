@@ -392,7 +392,7 @@ class BatchLyricsManager @Inject constructor(
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Batch translate lyrics failed")
             _translateProgress.value = BatchTranslateLyricsProgress()
-            val msg = context.getString(R.string.lyrics_ai_translate_failed)
+            val msg = context.getString(R.string.lyrics_translate_failed)
             _events.emit(msg)
             msg
         }

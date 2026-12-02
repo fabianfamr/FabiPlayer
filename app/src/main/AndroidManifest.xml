@@ -107,14 +107,14 @@
         <activity
             android:name=".presentation.navidrome.auth.NavidromeLoginActivity"
             android:exported="false"
-            android:label="Navidrome Login"
+            android:label="@string/auth_navidrome_title"
             android:theme="@style/Theme.FabiPlayer"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".presentation.jellyfin.auth.JellyfinLoginActivity"
             android:exported="false"
-            android:label="Jellyfin Login"
+            android:label="@string/auth_jellyfin_title"
             android:theme="@style/Theme.FabiPlayer"
             android:windowSoftInputMode="adjustResize" />
 

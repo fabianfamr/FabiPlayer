@@ -2581,6 +2581,9 @@ class MusicService : MediaSessionService() {
         launch(Dispatchers.IO) {
             try {
                 future.set(block())
+            } catch (e: CancellationException) {
+                future.cancel(false)
+                throw e
             } catch (e: Exception) {
                 future.setException(e)
             }

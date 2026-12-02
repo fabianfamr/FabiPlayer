@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="device_capabilities_advanced_diagnostics_description">معطلة افتراضياً. تسجل مخططاً زمنياً قصيراً لحالات التقطيع لاستكشاف مشكلات النسخة التجريبية.</string>
     <string name="device_capabilities_advanced_diagnostics_expires">نشطة حتى %1$s</string>

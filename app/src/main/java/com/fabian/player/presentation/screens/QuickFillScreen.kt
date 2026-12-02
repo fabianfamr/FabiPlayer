@@ -117,7 +117,9 @@ fun QuickFillContent(
                     ) {
                         Icon(
                             if (step > 0) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.auth_cd_back)
+                            contentDescription = stringResource(
+                                if (step > 0) R.string.auth_cd_back else R.string.cd_close
+                            )
                         )
                     }
                 },
