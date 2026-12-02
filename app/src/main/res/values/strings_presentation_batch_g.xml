@@ -644,6 +644,16 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.6 -->
+    <string-array name="presentation_batch_g_changelog_v096_fixes">
+        <item>Fixed word-highlight rendering so Gradient Sweep, Fade, and Instant apply reliably to all synced lyrics—even standard line-synced LRC files without per-word tags—and are no longer overridden when system animator scale is off.</item>
+        <item>Fixed Fade and Instant styles drawing over dim base text and snapping scale at syllable start, giving Fade a true smooth color crossfade and keeping Instant crisp and immediate.</item>
+        <item>Fixed Gradient Sweep dimming already-sung syllables in multi-syllable words and losing sweep definition on short words, while eliminating backward playback position jitter during interpolation.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v096_improvements">
+        <item>Added proportional fallback word and character timing for standard synced lyrics so Gradient Sweep, Fade, and Instant behave consistently across both Latin and CJK scripts.</item>
+    </string-array>
+
     <!-- 0.9.5 -->
     <string-array name="presentation_batch_g_changelog_v095_fixes">
         <item>Fixed an issue in NetworkModule where custom per-request User-Agent and Accept headers (such as lyrics translation endpoints) were silently overwritten.</item>

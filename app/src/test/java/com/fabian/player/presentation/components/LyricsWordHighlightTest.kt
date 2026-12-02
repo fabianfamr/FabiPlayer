@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import com.fabian.player.data.model.SyncedLine
 import com.fabian.player.data.model.SyncedWord
@@ -224,5 +224,84 @@ class LyricsWordHighlightTest {
         assertFalse(hasMultipleVoices(listOf(SyncedLine(0, "a", voice = 1), SyncedLine(1, "b", voice = 1))))
         assertFalse(hasMultipleVoices(listOf(SyncedLine(0, "a"), SyncedLine(1, "b", voice = 2))))
         assertTrue(hasMultipleVoices(listOf(SyncedLine(0, "a", voice = 1), SyncedLine(1, "b"), SyncedLine(2, "c", voice = 2))))
+    }
+
+    @Test
+    fun fallbackWordParagraphs_distributeTimingProportionallyAcrossWords() {
+        val paragraphs = buildFallbackLineWordParagraphs(
+            text = "Hello beautiful world",
+            lineStartMs = 10_000L,
+            lineEndMs = 13_000L
+        )
+
+        assertEquals(1, paragraphs.size)
+        val clusters = paragraphs.single()
+        assertEquals(listOf("Hello", "beautiful", "world"), clusters.map { it.text })
+        assertEquals(10_000L, clusters.first().startTimeMs)
+        assertTrue(clusters[0].startTimeMs < clusters[1].startTimeMs)
+        assertTrue(clusters[1].startTimeMs < clusters[2].startTimeMs)
+        val lastEnd = requireNotNull(clusters.last().words.last().endTime).toLong()
+        assertTrue(lastEnd in 12_000L..13_000L)
+    }
+
+    @Test
+    fun fallbackWordParagraphs_capLastLineDurationInsteadOfStretchingToIntMax() {
+        val paragraphs = buildFallbackLineWordParagraphs(
+            text = "Final line",
+            lineStartMs = 180_000L,
+            lineEndMs = Int.MAX_VALUE.toLong()
+        )
+
+        val clusters = paragraphs.single()
+        val lastEnd = requireNotNull(clusters.last().words.last().endTime).toLong()
+        assertTrue(lastEnd - 180_000L in 900L..7_500L)
+    }
+
+    @Test
+    fun fallbackWordParagraphs_keepUnspacedCjkInsideSingleVisualClusterWithoutArtificialSpaces() {
+        val paragraphs = buildFallbackLineWordParagraphs(
+            text = "Kingを奪い合うGame 思想と欲望",
+            lineStartMs = 5_000L,
+            lineEndMs = 9_000L
+        )
+
+        val clusters = paragraphs.single()
+        assertEquals(listOf("Kingを奪い合うGame", "思想と欲望"), clusters.map { it.text })
+        assertTrue(clusters[0].words.size > 1)
+        assertTrue(clusters[1].words.size > 1)
+        assertTrue(clusters[0].words.first().startsNewWord)
+        assertFalse(clusters[0].words[1].startsNewWord)
+    }
+
+    @Test
+    fun fallbackWordParagraphs_preserveExplicitLineBreaks() {
+        val paragraphs = buildFallbackLineWordParagraphs(
+            text = "First line\nSecond line",
+            lineStartMs = 1_000L,
+            lineEndMs = 5_000L
+        )
+
+        assertEquals(2, paragraphs.size)
+        assertEquals(listOf("First", "line"), paragraphs[0].map { it.text })
+        assertEquals(listOf("Second", "line"), paragraphs[1].map { it.text })
+        assertTrue(paragraphs[0].last().startTimeMs < paragraphs[1].first().startTimeMs)
+    }
+
+    @Test
+    fun unlitParts_coverRemainderOfCurrentLineAndSubsequentLines() {
+        val span = SyllableSpan(startLine = 0, endLine = 1, fromX = 20f, toX = 45f, rtl = false)
+        val unlit = buildList {
+            forEachUnlitPart(span, lineCount = 3) { line, left, right ->
+                add(Triple(line, left, right))
+            }
+        }
+
+        assertEquals(
+            listOf(
+                Triple(1, 45f, open),
+                Triple(2, -open, open)
+            ),
+            unlit
+        )
     }
 }

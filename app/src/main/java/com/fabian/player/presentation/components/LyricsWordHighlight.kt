@@ -11,7 +11,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -20,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -34,6 +37,8 @@ import androidx.compose.ui.util.lerp
 import com.fabian.player.data.model.SyncedLine
 import com.fabian.player.data.model.SyncedWord
 import com.fabian.player.data.preferences.LyricsWordHighlightStyle
+import kotlin.math.abs
+import kotlin.math.roundToLong
 
 /**
  * One visual word: the syllables that no whitespace separates, drawn as a single text run so
@@ -69,6 +74,179 @@ internal fun buildLyricClusters(words: List<SyncedWord>?): List<LyricClusterText
         ?.takeIf { it.isNotEmpty() }
         ?.let(::clusterSyncedWords)
         ?.map { buildClusterText(it.words) }
+
+/**
+ * Builds proportional word/syllable clusters per visual sub-line when a synced lyric line
+ * only has line-level timestamps (`line.words == null`), so Gradient Sweep, Fade, and Instant
+ * work consistently across standard LRC files as well as word-timed lyrics.
+ */
+internal fun buildFallbackLineWordParagraphs(
+    text: String,
+    lineStartMs: Long,
+    lineEndMs: Long
+): List<List<LyricClusterText>> {
+    if (text.isBlank()) return emptyList()
+    val safeStartMs = lineStartMs.coerceAtLeast(0L)
+    val availableSpanMs = (lineEndMs - safeStartMs).coerceAtLeast(1L)
+
+    val rawSubLines = text.split('\n')
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+    if (rawSubLines.isEmpty()) return emptyList()
+
+    data class FallbackUnit(
+        val lineIndex: Int,
+        val clusterIndex: Int,
+        val startsNewWord: Boolean,
+        val text: String,
+        val weight: Float
+    )
+
+    val units = mutableListOf<FallbackUnit>()
+    rawSubLines.forEachIndexed { lineIndex, subLine ->
+        var clusterIndex = 0
+        var idx = 0
+        while (idx < subLine.length) {
+            while (idx < subLine.length && subLine[idx].isWhitespace()) idx++
+            if (idx >= subLine.length) break
+            val tokenStart = idx
+            while (idx < subLine.length && !subLine[idx].isWhitespace()) idx++
+            val token = subLine.substring(tokenStart, idx)
+            val segments = splitFallbackTokenIntoUnits(token)
+            segments.forEachIndexed { segIdx, segText ->
+                units += FallbackUnit(
+                    lineIndex = lineIndex,
+                    clusterIndex = clusterIndex,
+                    startsNewWord = segIdx == 0,
+                    text = segText,
+                    weight = fallbackUnitWeight(segText)
+                )
+            }
+            clusterIndex++
+        }
+    }
+    if (units.isEmpty()) return emptyList()
+
+    val totalWeight = units.sumOf { it.weight.toDouble() }.toFloat().coerceAtLeast(1f)
+    val naturalMs = ((totalWeight * 85f).roundToLong() + units.size * 90L).coerceIn(900L, 7_500L)
+    val activeSpanMs = if (availableSpanMs > (naturalMs * 1.45f).roundToLong()) {
+        naturalMs.coerceAtMost(availableSpanMs)
+    } else {
+        maxOf(units.size.toLong().coerceAtMost(availableSpanMs), (availableSpanMs * 0.92f).roundToLong())
+    }
+
+    val paragraphBuckets = MutableList(rawSubLines.size) { mutableMapOf<Int, MutableList<SyncedWord>>() }
+    var elapsedWeight = 0f
+    units.forEachIndexed { index, unit ->
+        val startOffset = ((elapsedWeight / totalWeight) * activeSpanMs).roundToLong()
+        elapsedWeight += unit.weight
+        val endOffset = if (index == units.lastIndex) {
+            activeSpanMs
+        } else {
+            ((elapsedWeight / totalWeight) * activeSpanMs).roundToLong()
+        }.coerceAtLeast(startOffset + 1L)
+        val wordStartMs = (safeStartMs + startOffset).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        val wordEndMs = (safeStartMs + endOffset).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        val bucket = paragraphBuckets[unit.lineIndex].getOrPut(unit.clusterIndex) { mutableListOf() }
+        bucket += SyncedWord(
+            time = wordStartMs,
+            word = unit.text,
+            startsNewWord = unit.startsNewWord,
+            endTime = wordEndMs.takeIf { it > wordStartMs }
+        )
+    }
+
+    return paragraphBuckets.mapNotNull { clustersMap ->
+        clustersMap.entries
+            .sortedBy { it.key }
+            .map { buildClusterText(it.value) }
+            .takeIf { it.isNotEmpty() }
+    }
+}
+
+private fun splitFallbackTokenIntoUnits(token: String): List<String> {
+    if (token.isEmpty()) return emptyList()
+    val hasUnspacedScript = token.any(::isUnspacedScriptChar)
+    if (!hasUnspacedScript) return listOf(token)
+
+    val result = mutableListOf<String>()
+    val latinRun = StringBuilder()
+    var i = 0
+    while (i < token.length) {
+        val cp = token.codePointAt(i)
+        val charCount = Character.charCount(cp)
+        val nextStart = collectClusterEnd(token, i + charCount)
+        val grapheme = token.substring(i, nextStart)
+
+        if (isUnspacedScriptCodePoint(cp)) {
+            if (latinRun.isNotEmpty()) {
+                result += latinRun.toString()
+                latinRun.clear()
+            }
+            result += grapheme
+        } else if (grapheme.length == 1 && !Character.isLetterOrDigit(cp) && result.isNotEmpty() && latinRun.isEmpty()) {
+            // Attach trailing punctuation directly to the preceding CJK syllable.
+            result[result.lastIndex] = result.last() + grapheme
+        } else {
+            latinRun.append(grapheme)
+        }
+        i = nextStart
+    }
+    if (latinRun.isNotEmpty()) {
+        result += latinRun.toString()
+    }
+    return result.ifEmpty { listOf(token) }
+}
+
+private fun collectClusterEnd(text: String, startIndex: Int): Int {
+    var cursor = startIndex
+    while (cursor < text.length) {
+        val cp = text.codePointAt(cursor)
+        val type = Character.getType(cp).toByte()
+        if (type == Character.NON_SPACING_MARK ||
+            type == Character.ENCLOSING_MARK ||
+            type == Character.COMBINING_SPACING_MARK ||
+            cp == 0xFE0E ||
+            cp == 0xFE0F
+        ) {
+            cursor += Character.charCount(cp)
+        } else {
+            break
+        }
+    }
+    return cursor
+}
+
+private fun isUnspacedScriptChar(ch: Char): Boolean = isUnspacedScriptCodePoint(ch.code)
+
+private fun isUnspacedScriptCodePoint(cp: Int): Boolean {
+    val block = Character.UnicodeBlock.of(cp)
+    return block == Character.UnicodeBlock.HIRAGANA ||
+        block == Character.UnicodeBlock.KATAKANA ||
+        block == Character.UnicodeBlock.KATAKANA_PHONETIC_EXTENSIONS ||
+        block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS ||
+        block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A ||
+        block == Character.UnicodeBlock.CJK_COMPATIBILITY_IDEOGRAPHS ||
+        block == Character.UnicodeBlock.HANGUL_SYLLABLES ||
+        block == Character.UnicodeBlock.HANGUL_JAMO ||
+        block == Character.UnicodeBlock.HANGUL_COMPATIBILITY_JAMO ||
+        block == Character.UnicodeBlock.THAI
+}
+
+private fun fallbackUnitWeight(unit: String): Float {
+    var weight = 0f
+    var i = 0
+    while (i < unit.length) {
+        val cp = unit.codePointAt(i)
+        weight += when {
+            isUnspacedScriptCodePoint(cp) -> 2.4f
+            Character.isLetterOrDigit(cp) -> 1.0f
+            else -> 0.25f
+        }
+        i += Character.charCount(cp)
+    }
+    return (weight + 0.5f).coerceAtLeast(0.8f)
+}
 
 internal enum class LyricWordPhase {
     Future,
@@ -270,10 +448,6 @@ internal fun SyncedWordFlow(
     }
 }
 
-private class TextLayoutHolder {
-    var layout: TextLayoutResult? = null
-}
-
 @Composable
 private fun LyricWordCluster(
     cluster: LyricClusterText,
@@ -295,9 +469,9 @@ private fun LyricWordCluster(
     val featherPx = remember(style.fontSize, density) {
         with(density) { if (style.fontSize.isSpecified) style.fontSize.toPx() * SWEEP_FEATHER_EM else 8.dp.toPx() }
     }
-    val layoutHolder = remember { TextLayoutHolder() }
+    var textLayoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
 
-    val emphasisModifier = if (isActive && emphasisEnabled) {
+    val emphasisModifier = if (isActive && emphasisEnabled && highlightStyle == LyricsWordHighlightStyle.WIPE) {
         Modifier.graphicsLayer {
             val scale = resolveWordEmphasisScale(
                 positionMs = positionProvider(),
@@ -313,15 +487,33 @@ private fun LyricWordCluster(
     }
     val sweepModifier = if (isActive) {
         Modifier.drawWithContent {
-            drawContent()
-            val layout = layoutHolder.layout ?: return@drawWithContent
+            val layout = textLayoutResult
+            if (layout == null || layout.layoutInput.text.text != cluster.text) {
+                drawContent()
+                return@drawWithContent
+            }
             val frame = resolveClusterHighlightFrame(
                 words = cluster.words,
                 positionMs = positionProvider(),
                 nextClusterStartMs = nextClusterStartMs,
                 lineEndMs = lineEndMs
             )
-            drawSungPortion(layout, cluster, frame, highlightStyle, highlightedColor, featherPx)
+            if (frame.syllableIndex < 0) {
+                drawContent()
+                return@drawWithContent
+            }
+            if (highlightStyle == LyricsWordHighlightStyle.WIPE) {
+                drawContent()
+            }
+            drawSungPortion(
+                layout = layout,
+                cluster = cluster,
+                frame = frame,
+                style = highlightStyle,
+                color = highlightedColor,
+                unhighlightedColor = unhighlightedColor,
+                featherPx = featherPx
+            )
         }
     } else {
         Modifier
@@ -345,7 +537,7 @@ private fun LyricWordCluster(
             color = if (phase == LyricWordPhase.Completed) highlightedColor else unhighlightedColor,
             fontWeight = fontWeight,
             textAlign = textAlign,
-            onTextLayout = { layoutHolder.layout = it },
+            onTextLayout = { textLayoutResult = it },
             modifier = sweepModifier
         )
     }
@@ -361,6 +553,7 @@ private fun DrawScope.drawSungPortion(
     frame: ClusterHighlightFrame,
     style: LyricsWordHighlightStyle,
     color: Color,
+    unhighlightedColor: Color,
     featherPx: Float
 ) {
     val syllable = frame.syllableIndex
@@ -370,23 +563,102 @@ private fun DrawScope.drawSungPortion(
     if (syllableEnd <= syllableStart) return
 
     val span = resolveSyllableSpan(layout, syllableStart, syllableEnd)
+    val isLastSyllable = syllableEnd >= cluster.text.length
+    val open = Float.POSITIVE_INFINITY
+    val drawSpan = if (isLastSyllable) {
+        SyllableSpan(
+            startLine = span.startLine,
+            endLine = span.endLine,
+            fromX = span.fromX,
+            toX = if (span.rtl) -open else open,
+            rtl = span.rtl
+        )
+    } else {
+        span
+    }
+
     if (style != LyricsWordHighlightStyle.WIPE) {
-        // Instant and Fade light the whole syllable together, on every line it wraps over.
-        val syllableAlpha = if (style == LyricsWordHighlightStyle.FADE) frame.fraction else 1f
-        forEachLitPart(span, syllableAlpha) { line, left, right, alpha ->
+        val easedFraction = if (style == LyricsWordHighlightStyle.FADE) {
+            val t = frame.fraction.coerceIn(0f, 1f)
+            t * t * (3f - 2f * t)
+        } else {
+            1f
+        }
+        val activeColor = if (style == LyricsWordHighlightStyle.FADE) {
+            lerpColor(unhighlightedColor, color, easedFraction)
+        } else {
+            color
+        }
+        forEachLitPart(drawSpan, easedFraction) { line, left, right, alpha ->
+            val partColor = if (alpha >= 1f) color else activeColor
             clipLine(layout, line) {
-                clipBetween(left, right) { drawText(layout, color = color, alpha = alpha) }
+                clipBetween(left, right) { drawText(layout, color = partColor, alpha = 1f) }
+            }
+        }
+        if (!isLastSyllable) {
+            forEachUnlitPart(span, layout.lineCount) { line, left, right ->
+                clipLine(layout, line) {
+                    clipBetween(left, right) { drawText(layout, color = unhighlightedColor, alpha = 1f) }
+                }
             }
         }
         return
     }
 
-    val edge = resolveSweepEdge(layout, span, syllableStart, syllableEnd, frame.fraction, featherPx)
+    val startsLine = syllableStart == 0 || layout.getLineForOffset(syllableStart - 1) != span.startLine
+    val endsLine = syllableEnd >= layout.layoutInput.text.length ||
+        layout.getLineForOffset(syllableEnd) != span.startLine
+
+    if (span.startLine == span.endLine) {
+        for (line in 0 until span.startLine) {
+            clipLine(layout, line) { drawText(layout, color = color, alpha = 1f) }
+        }
+        if (!startsLine) {
+            clipLine(layout, span.startLine) {
+                if (span.rtl) {
+                    clipBetween(span.fromX, open) { drawText(layout, color = color, alpha = 1f) }
+                } else {
+                    clipBetween(-open, span.fromX) { drawText(layout, color = color, alpha = 1f) }
+                }
+            }
+        }
+        val syllableWidth = abs(span.toX - span.fromX)
+        val effectiveFeather = minOf(featherPx, maxOf(8f, syllableWidth * 0.65f)).coerceAtLeast(4f)
+        val half = effectiveFeather / 2f
+        val outward = if (span.rtl) -half else half
+        val edgeX = lerp(span.fromX - outward, span.toX + outward, frame.fraction)
+        val litTowardsLeft = !span.rtl
+        val brush = Brush.horizontalGradient(
+            colors = listOf(color, color.copy(alpha = 0f)),
+            startX = if (litTowardsLeft) edgeX - half else edgeX + half,
+            endX = if (litTowardsLeft) edgeX + half else edgeX - half
+        )
+        val clipLeft = if (span.rtl) {
+            if (endsLine) -open else span.toX
+        } else {
+            if (startsLine) -open else span.fromX
+        }
+        val clipRight = if (span.rtl) {
+            if (startsLine) open else span.fromX
+        } else {
+            if (endsLine) open else span.toX
+        }
+        clipLine(layout, span.startLine) {
+            clipBetween(clipLeft, clipRight) {
+                // Without an explicit alpha the brush takes the dim base text's alpha.
+                drawText(layout, brush = brush, alpha = 1f)
+            }
+        }
+        return
+    }
+
+    val safeFeather = featherPx.coerceAtLeast(4f)
+    val edge = resolveSweepEdge(layout, span, syllableStart, syllableEnd, frame.fraction, safeFeather)
     for (line in 0 until edge.line) {
-        clipLine(layout, line) { drawText(layout, color = color) }
+        clipLine(layout, line) { drawText(layout, color = color, alpha = 1f) }
     }
     val litTowardsLeft = !span.rtl
-    val half = featherPx / 2f
+    val half = safeFeather / 2f
     val brush = Brush.horizontalGradient(
         colors = listOf(color, color.copy(alpha = 0f)),
         startX = if (litTowardsLeft) edge.x - half else edge.x + half,
@@ -458,6 +730,25 @@ internal inline fun forEachLitPart(
         part(span.endLine, span.toX, open, syllableAlpha)
     } else {
         part(span.endLine, -open, span.toX, syllableAlpha)
+    }
+}
+
+/** Future (unlit) regions of a cluster after the active [span]. */
+internal inline fun forEachUnlitPart(
+    span: SyllableSpan,
+    lineCount: Int,
+    part: (line: Int, left: Float, right: Float) -> Unit
+) {
+    val open = Float.POSITIVE_INFINITY
+    if (span.endLine < lineCount) {
+        if (span.rtl) {
+            part(span.endLine, -open, span.toX)
+        } else {
+            part(span.endLine, span.toX, open)
+        }
+    }
+    for (line in (span.endLine + 1) until lineCount) {
+        part(line, -open, open)
     }
 }
 

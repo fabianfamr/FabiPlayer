@@ -128,7 +128,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.compose.ui.platform.LocalView
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -1364,12 +1363,9 @@ fun SyncedLyricsList(
     // Kept as State and read only in effects, derived state and draw blocks: playback never
     // recomposes the list or its lines, only a line change or a new word being sung does.
     val sampledPlaybackPosition = playbackPositionFlow.collectAsStateWithLifecycle()
-    val hasWordTimings = remember(lines) {
-        lines.any { !it.words.isNullOrEmpty() || !it.background?.words.isNullOrEmpty() }
-    }
     val interpolatedPosition = rememberInterpolatedPlaybackPosition(
         sampledPosition = sampledPlaybackPosition,
-        isPlaying = isPlaying && hasWordTimings,
+        isPlaying = isPlaying && lines.isNotEmpty(),
         playbackSpeed = playbackSpeed,
         positionOverrideMs = positionOverrideMs
     )
@@ -1393,12 +1389,7 @@ fun SyncedLyricsList(
     }
     val linesHaveMultipleVoices = remember(lines) { hasMultipleVoices(lines) }
     val useDuetLayout = duetLayoutEnabled && linesHaveMultipleVoices
-    // Reduced motion keeps the highlight a plain per-syllable switch.
-    val effectiveHighlightStyle = if (ValueAnimator.areAnimatorsEnabled()) {
-        wordHighlightStyle
-    } else {
-        LyricsWordHighlightStyle.CLASSIC
-    }
+    val effectiveHighlightStyle = wordHighlightStyle
     var hasAlignedInitialLine by remember(lines) { mutableStateOf(false) }
     var lastAutoScrolledLineIndex by remember(lines) { mutableIntStateOf(-1) }
 
@@ -1590,20 +1581,35 @@ fun LyricLineRow(
 ) {
     val sanitizedLine = remember(line.line) { sanitizeLyricLineText(line.line) }
     val wordClusters = remember(line.words) { buildLyricClusters(line.words) }
+    val lineStartTime = line.time.toLong()
+    val fallbackMainParagraphs = remember(wordClusters, sanitizedLine, lineStartTime, lineEndTimeMs) {
+        if (wordClusters == null && sanitizedLine.isNotBlank()) {
+            buildFallbackLineWordParagraphs(sanitizedLine, lineStartTime, lineEndTimeMs)
+        } else {
+            emptyList()
+        }
+    }
     val background = line.background?.takeIf { showBackgroundVocals }
     val backgroundClusters = remember(background) { buildLyricClusters(background?.words) }
     val backgroundText = remember(background) { background?.text?.let(::sanitizeLyricLineText).orEmpty() }
-    val lineStartTime = line.time.toLong()
+    val fallbackBackgroundParagraphs = remember(backgroundClusters, backgroundText, lineStartTime, lineEndTimeMs) {
+        if (backgroundClusters == null && backgroundText.isNotBlank()) {
+            buildFallbackLineWordParagraphs(backgroundText, lineStartTime, lineEndTimeMs)
+        } else {
+            emptyList()
+        }
+    }
     // Every line being sung keeps full focus, also when it is not the one the list follows.
     val focusDistance = if (isCurrentLine) 0 else distanceFromCurrent.coerceAtLeast(1)
     val decorativeMotionEnabled = useAnimatedLyrics && ValueAnimator.areAnimatorsEnabled()
     val unhighlightedColor = LocalContentColor.current.copy(alpha = 0.45f)
-    // Words not sung yet sit a little dimmer when decorative motion is on.
+    // Words not sung yet on the active line sit a little dimmer when decorative motion is on.
     val unsungWordColor = if (decorativeMotionEnabled) {
         unhighlightedColor.copy(alpha = unhighlightedColor.alpha * 0.55f)
     } else {
         unhighlightedColor
     }
+    val clusterBaseColor = if (isCurrentLine) unsungWordColor else unhighlightedColor
     val lineColor by animateColorAsState(
         targetValue = if (isCurrentLine) accentColor else unhighlightedColor,
         animationSpec = tween(
@@ -1780,12 +1786,58 @@ fun LyricLineRow(
                 fontWeight = if (isCurrentLine) FontWeight.Bold else FontWeight.Normal,
                 reserveBoldWidth = true,
                 highlightedColor = accentColor,
-                unhighlightedColor = unsungWordColor,
+                unhighlightedColor = clusterBaseColor,
                 highlightStyle = wordHighlightStyle,
                 emphasisEnabled = decorativeMotionEnabled,
                 lyricsAlignment = lyricsAlignment,
                 isCurrentLine = isCurrentLine
             )
+        } else if (fallbackMainParagraphs.isNotEmpty()) {
+            val activeRangeEndMs = maxOf(
+                lineEndTimeMs,
+                (fallbackMainParagraphs.lastOrNull()?.lastOrNull()?.words?.lastOrNull()?.endTime?.toLong() ?: lineStartTime) + 1L
+            )
+            if (fallbackMainParagraphs.size == 1) {
+                SyncedWordFlow(
+                    clusters = fallbackMainParagraphs[0],
+                    positionProvider = positionProvider,
+                    rangeStartMs = lineStartTime,
+                    rangeEndMs = activeRangeEndMs,
+                    style = style,
+                    fontWeight = if (isCurrentLine) FontWeight.Bold else FontWeight.Normal,
+                    reserveBoldWidth = true,
+                    highlightedColor = accentColor,
+                    unhighlightedColor = clusterBaseColor,
+                    highlightStyle = wordHighlightStyle,
+                    emphasisEnabled = decorativeMotionEnabled,
+                    lyricsAlignment = lyricsAlignment,
+                    isCurrentLine = isCurrentLine
+                )
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = horizontalAlignment,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    fallbackMainParagraphs.forEach { paragraphClusters ->
+                        SyncedWordFlow(
+                            clusters = paragraphClusters,
+                            positionProvider = positionProvider,
+                            rangeStartMs = lineStartTime,
+                            rangeEndMs = activeRangeEndMs,
+                            style = style,
+                            fontWeight = if (isCurrentLine) FontWeight.Bold else FontWeight.Normal,
+                            reserveBoldWidth = true,
+                            highlightedColor = accentColor,
+                            unhighlightedColor = clusterBaseColor,
+                            highlightStyle = wordHighlightStyle,
+                            emphasisEnabled = decorativeMotionEnabled,
+                            lyricsAlignment = lyricsAlignment,
+                            isCurrentLine = isCurrentLine
+                        )
+                    }
+                }
+            }
         } else if (sanitizedLine.isNotBlank()) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = boxAlignment) {
                 Text(
@@ -1825,13 +1877,43 @@ fun LyricLineRow(
                 fontWeight = FontWeight.Normal,
                 reserveBoldWidth = false,
                 highlightedColor = accentColor.copy(alpha = accentColor.alpha * BACKGROUND_VOCALS_HIGHLIGHT_ALPHA),
-                unhighlightedColor = unsungWordColor,
+                unhighlightedColor = clusterBaseColor,
                 highlightStyle = wordHighlightStyle,
                 emphasisEnabled = false,
                 lyricsAlignment = lyricsAlignment,
                 modifier = Modifier.padding(top = 4.dp),
                 isCurrentLine = isCurrentLine
             )
+        } else if (fallbackBackgroundParagraphs.isNotEmpty()) {
+            val bgRangeEndMs = maxOf(
+                lineEndTimeMs,
+                (fallbackBackgroundParagraphs.lastOrNull()?.lastOrNull()?.words?.lastOrNull()?.endTime?.toLong() ?: lineStartTime) + 1L
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                horizontalAlignment = horizontalAlignment,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                fallbackBackgroundParagraphs.forEach { bgParagraph ->
+                    SyncedWordFlow(
+                        clusters = bgParagraph,
+                        positionProvider = positionProvider,
+                        rangeStartMs = lineStartTime,
+                        rangeEndMs = bgRangeEndMs,
+                        style = backgroundStyle,
+                        fontWeight = FontWeight.Normal,
+                        reserveBoldWidth = false,
+                        highlightedColor = accentColor.copy(alpha = accentColor.alpha * BACKGROUND_VOCALS_HIGHLIGHT_ALPHA),
+                        unhighlightedColor = clusterBaseColor,
+                        highlightStyle = wordHighlightStyle,
+                        emphasisEnabled = false,
+                        lyricsAlignment = lyricsAlignment,
+                        isCurrentLine = isCurrentLine
+                    )
+                }
+            }
         } else if (backgroundText.isNotBlank()) {
             Text(
                 text = backgroundText,
@@ -2083,7 +2165,7 @@ private fun rememberInterpolatedPlaybackPosition(
     positionOverrideMs: Long?
 ): State<Long> {
     val interpolatedPosition = remember {
-        mutableLongStateOf(positionOverrideMs ?: sampledPosition.value)
+        mutableLongStateOf((positionOverrideMs ?: sampledPosition.value).coerceAtLeast(0L))
     }
 
     LaunchedEffect(sampledPosition, isPlaying, playbackSpeed, positionOverrideMs) {
@@ -2093,16 +2175,44 @@ private fun rememberInterpolatedPlaybackPosition(
         }
 
         val safePlaybackSpeed = playbackSpeed.takeIf { it.isFinite() && it > 0f } ?: 1f
-        snapshotFlow { sampledPosition.value }.collectLatest { sampledPositionMs ->
-            val anchorPositionMs = sampledPositionMs.coerceAtLeast(0L)
-            interpolatedPosition.longValue = anchorPositionMs
-            if (!isPlaying) return@collectLatest
+        var anchorPositionMs = sampledPosition.value.coerceAtLeast(0L)
+        var anchorFrameNanos = withFrameNanos { it }
+        interpolatedPosition.longValue = anchorPositionMs
 
-            val anchorFrameNanos = withFrameNanos { it }
-            while (true) {
-                val frameNanos = withFrameNanos { it }
-                val elapsedMs = ((frameNanos - anchorFrameNanos) / 1_000_000L).coerceAtLeast(0L)
-                interpolatedPosition.longValue = anchorPositionMs + (elapsedMs * safePlaybackSpeed).roundToLong()
+        if (!isPlaying) {
+            snapshotFlow { sampledPosition.value }.collect { pos ->
+                interpolatedPosition.longValue = pos.coerceAtLeast(0L)
+            }
+            return@LaunchedEffect
+        }
+
+        var lastObservedSample = anchorPositionMs
+        while (true) {
+            val frameNanos = withFrameNanos { it }
+            val latestSample = sampledPosition.value.coerceAtLeast(0L)
+            val elapsedMs = ((frameNanos - anchorFrameNanos) / 1_000_000L).coerceAtLeast(0L)
+            val projectedMs = anchorPositionMs + (elapsedMs * safePlaybackSpeed).roundToLong()
+
+            if (latestSample != lastObservedSample) {
+                lastObservedSample = latestSample
+                val drift = latestSample - projectedMs
+                if (abs(drift) > 180L) {
+                    anchorPositionMs = latestSample
+                    anchorFrameNanos = frameNanos
+                    interpolatedPosition.longValue = latestSample
+                } else {
+                    val blended = if (drift >= 0L) {
+                        projectedMs + (drift / 2L)
+                    } else {
+                        maxOf(interpolatedPosition.longValue, projectedMs + (drift / 3L))
+                    }
+                    anchorPositionMs = blended
+                    anchorFrameNanos = frameNanos
+                    interpolatedPosition.longValue = blended
+                }
+            } else {
+                val cappedMs = projectedMs.coerceAtMost(lastObservedSample + 1_250L)
+                interpolatedPosition.longValue = maxOf(interpolatedPosition.longValue, cappedMs)
             }
         }
     }

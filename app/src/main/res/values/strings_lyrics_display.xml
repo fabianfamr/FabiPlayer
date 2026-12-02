@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lyrics_highlight_style_title">Word highlight</string>
-    <string name="lyrics_highlight_style_subtitle">How word-synced lyrics light up as they are sung</string>
+    <string name="lyrics_highlight_style_subtitle">How synced lyrics light up word by word as they are sung</string>
     <string name="lyrics_highlight_style_wipe">Gradient sweep</string>
     <string name="lyrics_highlight_style_wipe_desc">A soft edge glides across each word as it is sung</string>
     <string name="lyrics_highlight_style_fade">Fade</string>
