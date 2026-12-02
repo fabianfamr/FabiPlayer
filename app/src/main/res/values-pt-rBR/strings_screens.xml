@@ -325,4 +325,11 @@ Mix</string>
         <item quantity="one">1 momento</item>
         <item quantity="other">%1$d momentos</item>
     </plurals>
+    <string name="tab_library">Library</string>
+    <string name="dash_jellyfin_sync_favorites_title">Sync favourites</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Two-way sync liked songs with Jellyfin favourites</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Favourites synced with Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_failed">Could not sync favourites with Jellyfin</string>
+    <string name="home_recently_added_title">Recently added</string>
+    <string name="home_recently_added_play_cd">Play recently added songs</string>
 </resources>

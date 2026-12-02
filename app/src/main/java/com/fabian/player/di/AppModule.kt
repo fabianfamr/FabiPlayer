@@ -35,6 +35,7 @@ import com.fabian.player.data.preferences.PlaylistPreferencesRepository
 import com.fabian.player.data.preferences.dataStore
 import com.fabian.player.data.media.SongMetadataEditor
 import com.fabian.player.data.network.deezer.DeezerApiService
+import com.fabian.player.data.network.lyrics.LrcLibApiService
 import com.fabian.player.data.repository.ArtistImageRepository
 import com.fabian.player.data.repository.AudioBookmarkRepository
 import com.fabian.player.data.repository.AudioBookmarkRepositoryImpl

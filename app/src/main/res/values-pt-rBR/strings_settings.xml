@@ -377,4 +377,10 @@
     <string name="updates_notification_text">FabiPlayer %1$s está pronto para instalar.</string>
     <string name="updates_notification_confirm_title">Concluir atualização do FabiPlayer</string>
     <string name="updates_notification_confirm_text">Toque para confirmar a instalação.</string>
+    <string name="setcat_group_local_albums_by_title">Group local albums by title</string>
+    <string name="setcat_group_local_albums_by_title_subtitle">Combine local tracks with the same album title, even when their album artists differ. This can also combine unrelated albums with the same title.</string>
+    <string name="tab_home">Home</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb">Bit-perfect USB (experimental)</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_description">Sends each track to a USB DAC unchanged, at its own sample rate. Needs a phone and DAC that support bit-perfect USB output, otherwise the normal path is used. Volume is then set by the DAC, and turning on the equalizer changes the signal.</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_unsupported">Requires Android 14 or newer and PCM_FLOAT output support.</string>
 </resources>

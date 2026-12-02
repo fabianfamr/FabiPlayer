@@ -53,4 +53,8 @@
         <item>2010s</item>
         <item>2020s</item>
     </string-array>
+    <plurals name="mix_matching_songs">
+        <item quantity="one">%1$d matching song · %2$d min</item>
+        <item quantity="other">%1$d matching songs · %2$d min</item>
+    </plurals>
 </resources>

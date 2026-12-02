@@ -135,4 +135,5 @@
     <string name="presentation_batch_f_tab_icon">أيقونة</string>
     <string name="presentation_batch_f_tab_image">صورة</string>
     <string name="presentation_batch_f_unknown_short">\?</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Off</string>
 </resources>

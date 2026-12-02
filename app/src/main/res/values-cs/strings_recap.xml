@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="recap_card_title">Vaše hudební ohlédnutí za rokem %1$d</string>
     <string name="recap_card_title_so_far">Váš rok %1$d zatím</string>
     <string name="recap_card_subtitle">Připomeňte si svůj rok v hudbě</string>
@@ -68,4 +68,32 @@
     <string name="recap_top_songs_queue_name">Nejhranější skladby roku %1$d</string>
     <string name="recap_replay">Přehrát znovu</string>
     <string name="recap_cd_chart_entry">%1$s: %2$s</string>
+    <plurals name="recap_minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <plurals name="recap_minutes_days_equivalent">
+        <item quantity="one">That’s about %d day of nonstop music.</item>
+        <item quantity="other">That’s about %d days of nonstop music.</item>
+    </plurals>
+    <plurals name="recap_minutes_hours_equivalent">
+        <item quantity="one">That’s about %d hour of nonstop music.</item>
+        <item quantity="other">That’s about %d hours of nonstop music.</item>
+    </plurals>
+    <plurals name="recap_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="recap_unique_albums">
+        <item quantity="one">%d album in your rotation</item>
+        <item quantity="other">%d albums in your rotation</item>
+    </plurals>
+    <plurals name="recap_unique_artists">
+        <item quantity="one">You listened to %d artist</item>
+        <item quantity="other">You listened to %d different artists</item>
+    </plurals>
+    <plurals name="recap_unique_songs">
+        <item quantity="one">You played %d song</item>
+        <item quantity="other">You played %d different songs</item>
+    </plurals>
 </resources>

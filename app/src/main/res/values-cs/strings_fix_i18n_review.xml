@@ -10,4 +10,8 @@
     <string name="collage_pattern_sunny_bloom">Slunečný květ</string>
     <string name="collage_pattern_pixel_cookie">Pixelová sušenka</string>
     <string name="collage_pattern_heart_garden">Zahrada srdcí</string>
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Preparing %1$d cloud track for offline playback</item>
+        <item quantity="other">Preparing %1$d cloud tracks for offline playback</item>
+    </plurals>
 </resources>

@@ -368,4 +368,287 @@
     <string name="presentation_batch_g_selection_overflow_count">+%1$d</string>
     <string name="presentation_batch_g_stats_avatar_placeholder">\?</string>
     <string name="presentation_batch_g_stats_em_dash">—</string>
+    <string name="presentation_batch_g_changelog_sec_nuevas_funciones">New Features</string>
+    <string name="presentation_batch_g_changelog_sec_quitar_no_visibles">Streamlined Interface</string>
+    <string name="presentation_batch_g_changelog_sec_incompatibilidades">Compatibility &amp; Migrations</string>
+    <string name="presentation_batch_g_changelog_sec_performance">Performance &amp; Layout</string>
+    <string-array name="presentation_batch_g_changelog_060_whats_new">
+        <item>Recently Played and persistent queue restoration keep your listening session ready.</item>
+        <item>Backup &amp; Restore v3 and account management tools are now included.</item>
+        <item>Lyrics got smarter with manual search fallback and storage improvements.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_060_improvements">
+        <item>Big performance pass across startup, library, queue, and player interactions.</item>
+        <item>Navigation and search flows are more reliable, with safer route handling.</item>
+        <item>Audio playback compatibility improved for more devices and formats.</item>
+        <item>Multi-selection workflows were expanded across songs, albums, and playlists.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_060_fixes">
+        <item>Queue and shuffle behavior is now more stable and predictable.</item>
+        <item>Sleep Timer, Files tab navigation, and album artist crash issues were fixed.</item>
+        <item>Widget loading and service stability were improved to reduce overheating/memory issues.</item>
+        <item>General bug fixes and UI polish across the app.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_highlights">
+        <item>Material 3 Expressive UI Update</item>
+        <item>10-band Equalizer &amp; Effects</item>
+        <item>New Library Sync Flow</item>
+        <item>M3U Playlist Import/Export</item>
+        <item>Deezer Artist Artwork Integration</item>
+        <item>Custom Playlist Covers</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_improvements">
+        <item>Settings Architecture Refactor</item>
+        <item>Queue &amp; Player Animations</item>
+        <item>Baseline Profiles &amp; Performance</item>
+        <item>Better Lyrics System with Sync Offset</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_fixes">
+        <item>Player Sheet Stability</item>
+        <item>General Bug Fixes &amp; Cleanup</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_040_highlights">
+        <item>Major navigation redesign</item>
+        <item>New file explorer for choosing source directories</item>
+        <item>Seamless continuity between remote devices</item>
+        <item>Gapless transition between songs</item>
+        <item>Crossfade control</item>
+        <item>New Custom Transitions feature (only for playlists)</item>
+        <item>Keep playing after closed the app</item>
+        <item>UI Optimizations</item>
+        <item>Improved stats feature</item>
+        <item>Redesigned Queue control with more features</item>
+        <item>Improved different filetypes support for playing and metadata editing</item>
+        <item>Improved permission controller</item>
+        <item>Minor bug fixes</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_whats_new">
+        <item>Introduced a richer listening stats hub with deeper insights into your sessions.</item>
+        <item>Launched a floating quick player to instantly open and preview local files.</item>
+        <item>Added a folders tab with a tree-style navigator and playlist-ready view.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_improvements">
+        <item>Refined the overall Material 3 UI for a cleaner and more cohesive experience.</item>
+        <item>Metadata editing now supports cover art change.</item>
+        <item>Smoothed out animations and transitions across the app for more fluid navigation.</item>
+        <item>Enhanced the artist screen layout with richer details and polish.</item>
+        <item>Upgraded DailyMix and YourMix generation with smarter, more diverse selections.</item>
+        <item>Improved search relevance and presentation for faster discovery.</item>
+        <item>Expanded support for a broader range of audio file formats.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_fixes">
+        <item>Resolved metadata quirks so song details stay accurate everywhere.</item>
+        <item>Restored notification shortcuts so they reliably jump back into playback.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_added">
+        <item>In-app changelog to keep you updated on the latest features.</item>
+        <item>Support for .LRC files, both embedded and external.</item>
+        <item>Offline lyrics support.</item>
+        <item>Synchronized lyrics (synced with the song).</item>
+        <item>New screen to view the full queue.</item>
+        <item>Reorder and remove songs from the queue.</item>
+        <item>Mini-player gestures (swipe down to close).</item>
+        <item>Added more material animations.</item>
+        <item>New settings to customize the look and feel.</item>
+        <item>New settings to clear the cache.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_changed">
+        <item>Complete redesign of the user interface.</item>
+        <item>Complete redesign of the player.</item>
+        <item>Performance improvements in the library.</item>
+        <item>Improved application startup speed.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_fixed">
+        <item>Fixed various bugs in the tag editor.</item>
+        <item>Fixed a bug where the playback notification was not clearing.</item>
+        <item>Fixed several bugs that caused the app to crash.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_whats_new">
+        <item>First public FOSS release of FabiPlayer.</item>
+        <item>Includes local playback, playlists, favorites, lyrics, listening stats, dynamic Material 3 theming, widgets, and backup/restore.</item>
+        <item>Keeps self-hosted Navidrome/Subsonic and Jellyfin support, plus optional LRCLIB lyrics and Deezer artist artwork lookup.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_improvements">
+        <item>Removed Telegram, NetEase, QQ Music, Google Drive, Gemini, Cast, Wear OS, Play Store billing, Firebase, Crashlytics, and Google Play Services runtime dependencies.</item>
+        <item>Removed public Last.fm and ListenBrainz scrobbling; self-hosted Navidrome/Subsonic reporting remains scoped to the user\'s own server.</item>
+        <item>Removed bundled translations and the in-app language selector for this first FOSS release; English resources ship first.</item>
+        <item>Removed release paths that depended on local/private signing artifacts, dummy signing values, or app-store-only assumptions.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_fixes">
+        <item>Added F-Droid metadata, Fastlane store metadata, privacy notes, security notes, dependency/license documentation, and contributor guidance.</item>
+        <item>Release builds stay unsigned when local signing keys are absent.</item>
+        <item>Added fabiplayer.disableReleaseSigning=true for deterministic unsigned verification builds.</item>
+        <item>Documented asset and dependency license trails, including native/binary Maven artifacts and JitPack dependencies.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_added">
+        <item>Loopback cloud streaming now requires a per-session token.</item>
+        <item>Backup restore ignores preference keys owned by dedicated module handlers.</item>
+        <item>Release logging is tightened so HTTP request headers and raw Android logs do not bypass the Timber release filter.</item>
+        <item>Also includes smart playlist persistence, duplicate-track scanning, playback speed control, clearer playback/sync failure messages, and improved accessibility.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v020_whats_new">
+        <item>Material 3 Expressive design pass: a new motion scheme, wavy progress indicators, and shape-morphing animations throughout the app.</item>
+        <item>Jellyfin servers over plain HTTP are now allowed for VPN and local-network hosts.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v020_improvements">
+        <item>Smaller app: leaner code-shrinking rules trim about 1.5 MB off the install size.</item>
+        <item>Faster, smoother startup: Baseline Profiles were regenerated from scratch to match the new UI and code paths.</item>
+        <item>Snappier lists, sheets, and the equalizer thanks to a wide Compose performance pass.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v020_under_the_hood">
+        <item>More reliable cloud playback: cancelled Navidrome/Jellyfin requests are no longer misreported as network errors when skipping tracks quickly.</item>
+        <item>Backup, restore, and setup events can no longer be lost during screen rotation.</item>
+        <item>Spring cleaning: dead code removed, deprecated APIs migrated, and dependencies updated.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v073_whats_new">
+        <item>Removed the redundant side menu from Home for a cleaner, more focused top bar.</item>
+        <item>Updated the initial setup welcome badge from Beta to Stable.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v073_improvements">
+        <item>Fixed app language switching so changing language reliably restarts the screen and replays the entry animation.</item>
+        <item>Updated the in-app changelog with recent releases and fixes.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v072_improvements">
+        <item>Translated lyrics and AI translation preferences now persist reliably across app restarts and track changes.</item>
+        <item>Multi-selection bottom sheets now use proper singular and plural grammar across all 15 supported languages.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
+        <item>Completed string localization across screens, dialogs, and error messages.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_improvements">
+        <item>Songs already written in the configured translation language are now skipped automatically to avoid wasting AI tokens and translation requests.</item>
+        <item>Bilingual and multilingual songs now skip only lines that already match your language while translating foreign and mixed lines normally.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
+        <item>Added script-level and exclusive-marker language filtering across LyricsTranslatorService, LyricsStateHolder, and BatchLyricsManager, and prevented redundant same-language fallback retries and duplicated subtitle output.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_improvements">
+        <item>Moved Animated lyrics out of Experimental into Playback &gt; Lyrics settings for easier access.</item>
+        <item>Optimized animated lyrics scrolling, focus scaling, blur transitions, and instrumental indicators for smooth performance.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v086_under_the_hood">
+        <item>Consolidated lyric row transformations into a single graphics layer, introduced a shared quantized RenderEffect blur cache, removed idle frame observers, and eliminated per-frame Path allocations in BubblesLine.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_improvements">
+        <item>Batch lyrics search now exclusively saves synchronized lyrics and searches for synced replacements on songs that only had static plain text.</item>
+        <item>LRCLIB lookups now prioritize synchronized lyrics over plain text and support flexible LRC timestamp formats.</item>
+        <item>Updated the Home changelog with the complete history from version 0.7.0 through 0.8.5.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v085_under_the_hood">
+        <item>Added strict synced-only filtering across BatchLyricsManager and LyricsRepositoryImpl, unified synced duration tolerance, and aggregated parallel LRCLIB search strategies before ranking.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_improvements">
+        <item>Improved AI and automatic lyrics translation reliability so repeated translations keep working without hitting sudden rate blocks.</item>
+        <item>Bilingual and multilingual songs now translate every language present in the lyrics, both across different lines and within mixed-language lines.</item>
+        <item>Manual "Translate" and "Re-translate" actions now refresh stale cached translations properly.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
+        <item>Added request deduplication, paced retries, Gemini model fallback, and multi-endpoint rotation for lyrics translation.</item>
+        <item>Added script-level segmentation and clause checks to preserve natural phonetics and translate mixed-language lines accurately.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_improvements">
+        <item>Resolved native file descriptor crashes when reading and editing audio tags, album art, and ReplayGain metadata on Android 11+.</item>
+        <item>Removed residual legacy package references across database schemas and configuration files.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v083_under_the_hood">
+        <item>Switched TagLib native calls in AudioMetadataReader, SongMetadataEditor, ReplayGainManager, and LyricsRepositoryImpl to duplicated unowned descriptors (dup().detachFd()).</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_improvements">
+        <item>Fixed critical startup and library scan crashes introduced in 0.8.1 for stable playback and library browsing.</item>
+        <item>Improved resilience when inspecting corrupted or incomplete audio metadata files.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v082_under_the_hood">
+        <item>Hardened media descriptor lifecycle management and error recovery inside AudioMetadataReader and MusicService.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v081_improvements">
+        <item>Updated the Home changelog sheet with the latest releases, tablet improvements, and batch lyrics tools.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_whats_new">
+        <item>Added "Fetch missing lyrics" in Lyrics settings to scan local tags or .lrc files and download missing lyrics from LRCLIB in batch with live progress and cancellation.</item>
+        <item>Added "Translate all lyrics" in Lyrics settings to translate and permanently save all song lyrics so the app remembers them across restarts.</item>
+        <item>Portrait tablets now use a clean phone-style vertical layout instead of stretched wide panes, with larger album cover art in the full player.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v080_under_the_hood">
+        <item>Wrapped lyrics updates and resets in atomic Room database transactions to keep cached and stored lyrics in sync.</item>
+        <item>Added timeout handling for pending notification navigation and size guards when reading cover images during backup export.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_improvements">
+        <item>Fixed resetting lyrics so custom or saved lyrics clear cleanly on the first attempt without having to reset twice.</item>
+        <item>Synchronized all supported app languages and cleaned up localized string formatting.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v079_under_the_hood">
+        <item>Consolidated Room schema exports and resolved Kotlin compilation issues across playback, equalizer, and embedded lyrics components.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_improvements">
+        <item>Persisted MediaStore generation snapshots across launches so reopening the app no longer triggers redundant library rescans.</item>
+        <item>Improved GitHub release asset selection to match universal or device-ABI release APKs reliably.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v071_under_the_hood">
+        <item>Decoupled Navidrome and Jellyfin cover downloads from image decoding threads and added request deduplication.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_whats_new">
+        <item>Completed the rebrand to FabiPlayer (com.fabian.player) with GitHub Releases update channels.</item>
+        <item>Added line-by-line AI lyrics translation and phonetic pronunciation across supported target languages.</item>
+        <item>Enabled smooth app-wide album art theme transitions with configurable duration in Appearance settings.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v070_improvements">
+        <item>Added tablet and large-screen compatibility declarations, universal ABI packaging, and constrained wide-screen lyrics layout.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v0810_improvements">
+        <item>Resolved Kotlin compilation, resource reference, and settings routing issues across the 0.8.9 refactor.</item>
+        <item>Restored clean Playback and About navigation entries in Settings and removed duplicate search registry entries.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v0810_under_the_hood">
+        <item>Added serialization support for DeviceAudioProfile and fixed suspend DataStore reads and theme/lyrics preference resets.</item>
+        <item>Updated Settings and registry unit tests to stay aligned with the simplified category structure.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v089_saneamiento">
+        <item>Consolidated lyrics translation under Playback &gt; Lyrics using free translation services.</item>
+        <item>Updated the About entry in Settings to open the About screen directly.</item>
+        <item>Fixed formatting placeholders, default lyrics blur values, navigation bar corner radius defaults, and initial ViewModel state.</item>
+        <item>Improved backup handling and expanded Settings search coverage across Equalizer and Experimental options.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v089_nuevas_funciones">
+        <item>Added a direct shortcut to Lyrics settings from the Library top bar.</item>
+        <item>Made Immersive Lyrics accessible from both Lyrics settings and the Library flow.</item>
+        <item>Added support for per-device audio profiles (equalizer preset, bass boost, and ReplayGain settings).</item>
+        <item>Added section-level reset actions for Appearance, Lyrics, and Playback settings.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v089_quitar_no_visibles">
+        <item>Removed the unused Audio Bookmarks entry from the main navigation bar while preserving bookmark backup and restore.</item>
+        <item>Simplified redundant settings categories and controls.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v089_incompatibilidades">
+        <item>Added automatic preference migrations for updated theme and palette keys.</item>
+        <item>Aligned UI state defaults with stored user preferences and updated Compose dependencies.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v089_performance">
+        <item>Refined portrait tablet orientation and landscape adaptive layouts for consistent presentation.</item>
+        <item>Improved preference stability and consistency in release builds.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v091_improvements">
+        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
+        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v093_improvements">
+        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
+        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
+        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v093_fixes">
+        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
+        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
+        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
+        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
+        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
+        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v092_improvements">
+        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
+        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
+        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+    </string-array>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
 </resources>

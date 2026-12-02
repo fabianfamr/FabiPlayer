@@ -312,4 +312,16 @@
         <item quantity="many">%1$d momentu</item>
         <item quantity="other">%1$d momentů</item>
     </plurals>
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">Delete this folder?</item>
+        <item quantity="other">Delete %1$d folders?</item>
+    </plurals>
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d saved moment will be permanently removed. This can\'t be undone.</item>
+        <item quantity="other">%1$d saved moments will be permanently removed. This can\'t be undone.</item>
+    </plurals>
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">Delete this moment?</item>
+        <item quantity="other">Delete %1$d moments?</item>
+    </plurals>
 </resources>

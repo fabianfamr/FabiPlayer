@@ -113,8 +113,10 @@ import kotlin.math.roundToInt
 private data class Contributor(
     val id: String,
     val displayName: String,
-    val role: String,
+    val role: String = "",
+    @androidx.annotation.StringRes val roleRes: Int? = null,
     val detail: String? = null,
+    @androidx.annotation.StringRes val detailRes: Int? = null,
     val badge: String? = null,
     val avatarUrl: String? = null,
     @DrawableRes val iconRes: Int? = null,
@@ -126,8 +128,8 @@ private data class Contributor(
 private val FabianMaintainer = Contributor(
     id = "fabianfamr",
     displayName = "@fabianfamr",
-    role = "Maintainer",
-    detail = "Fork author and maintainer of FabiPlayer.",
+    roleRes = R.string.about_maintainer_role,
+    detailRes = R.string.about_maintainer_detail,
     avatarUrl = "https://github.com/fabianfamr.png",
     iconRes = R.drawable.round_developer_board_24,
     githubUrl = "https://github.com/fabianfamr",
@@ -769,7 +771,7 @@ private fun ContributorCard(
                 )
 
                 Text(
-                    text = contributor.role,
+                    text = contributor.roleRes?.let { stringResource(it) } ?: contributor.role,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -777,7 +779,8 @@ private fun ContributorCard(
                     modifier = Modifier.padding(top = 1.dp),
                 )
 
-                contributor.detail?.takeIf { it.isNotBlank() }?.let { detail ->
+                val resolvedDetail = contributor.detailRes?.let { stringResource(it) } ?: contributor.detail
+                resolvedDetail?.takeIf { it.isNotBlank() }?.let { detail ->
                     Text(
                         text = detail,
                         style = MaterialTheme.typography.bodySmall,

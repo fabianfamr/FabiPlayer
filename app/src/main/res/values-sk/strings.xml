@@ -391,4 +391,8 @@
         <item quantity="many">%1$d synchronizovaného playlistu</item>
         <item quantity="other">%1$d synchronizovaných playlistov</item>
     </plurals>
+    <string name="lyrics_cd_open">Open lyrics</string>
+    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
+    <string name="about_maintainer_role">Maintainer</string>
+    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
 </resources>

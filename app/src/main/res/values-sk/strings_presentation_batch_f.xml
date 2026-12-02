@@ -135,4 +135,5 @@
     <string name="presentation_batch_f_status_bullet_step">%1$s • %2$s</string>
     <string name="presentation_batch_f_sync_progress_indeterminate">%1$s…</string>
     <string name="presentation_batch_f_unknown_short">\?</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Off</string>
 </resources>
