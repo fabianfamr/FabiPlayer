@@ -7,6 +7,7 @@ import androidx.annotation.VisibleForTesting
 import com.kyant.taglib.TagLib
 import com.fabian.player.data.diagnostics.PerformanceMetrics
 import com.fabian.player.utils.GenreParser
+import com.fabian.player.utils.LyricsUtils
 import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
 import org.jaudiotagger.tag.flac.FlacTag
@@ -165,8 +166,10 @@ object AudioMetadataReader {
                 val genre = GenreParser.joinValues(propertyMap["GENRE"]?.asIterable() ?: emptyList())
                 val composer = propertyMap["COMPOSER"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                     ?: propertyMap["TCOM"]?.firstOrNull()?.takeIf { it.isNotBlank() }
-                val lyrics = sequenceOf("LYRICS", "SYNCEDLYRICS", "TTML", "UNSYNCEDLYRICS")
-                    .firstNotNullOfOrNull { key -> propertyMap[key]?.firstOrNull { it.isNotBlank() } }
+                val lyrics = selectPreferredLyricsValue(
+                    sequenceOf("LYRICS", "SYNCEDLYRICS", "TTML", "UNSYNCEDLYRICS")
+                        .flatMap { key -> propertyMap[key]?.asSequence().orEmpty() }
+                )
                 val trackString = propertyMap["TRACKNUMBER"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                     ?: propertyMap["TRACK"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                 val trackNumber = trackString?.substringBefore('/')?.toIntOrNull()
@@ -318,7 +321,9 @@ object AudioMetadataReader {
                 tag?.getFirst(FieldKey.GENRE)?.takeIf { it.isNotBlank() }
             }
             val composer = tag?.getFirst(FieldKey.COMPOSER)?.takeIf { it.isNotBlank() }
-            val lyrics = tag?.getFirst(FieldKey.LYRICS)?.takeIf { it.isNotBlank() }
+            val lyrics = selectPreferredLyricsValue(
+                runCatching { tag?.getAll(FieldKey.LYRICS) }.getOrNull().orEmpty().asSequence()
+            ) ?: tag?.getFirst(FieldKey.LYRICS)?.takeIf { it.isNotBlank() }
             val trackNumber = tag?.getFirst(FieldKey.TRACK)?.takeIf { it.isNotBlank() }
                 ?.substringBefore('/')?.toIntOrNull()
             val discNumber = tag?.getFirst(FieldKey.DISC_NO)?.takeIf { it.isNotBlank() }
@@ -413,5 +418,17 @@ object AudioMetadataReader {
             ?.trim()
             ?: return null
         return cleanedValue.toFloatOrNull()
+    }
+
+    private fun selectPreferredLyricsValue(candidates: Sequence<String>): String? {
+        var firstNonBlank: String? = null
+        for (raw in candidates) {
+            if (raw.isBlank()) continue
+            if (firstNonBlank == null) firstNonBlank = raw
+            if (!LyricsUtils.parseLyrics(raw).synced.isNullOrEmpty()) {
+                return raw
+            }
+        }
+        return firstNonBlank
     }
 }

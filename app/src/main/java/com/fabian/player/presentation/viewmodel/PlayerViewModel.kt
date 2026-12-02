@@ -4922,11 +4922,20 @@ class PlayerViewModel @Inject constructor(
     private fun performLyricsSave(song: Song, lyrics: Lyrics, preferSynced: Boolean) {
         viewModelScope.launch(dispatchers.io) {
             val lrcContent = LyricsUtils.toLrcString(lyrics, preferSynced)
+            val hasSynced = !lyrics.synced.isNullOrEmpty()
+            val dbLyricsContent = if (hasSynced) {
+                val hasWords = lyrics.synced?.any {
+                    !it.words.isNullOrEmpty() || !it.background?.words.isNullOrEmpty()
+                } == true
+                LyricsUtils.toEnhancedLrc(lyrics.synced!!, includeWordTimings = hasWords)
+            } else {
+                lrcContent
+            }
             val songIdLong = song.id.toLongOrNull()
             var dbSaved = false
-            if (songIdLong != null) {
+            if (songIdLong != null && dbLyricsContent.isNotBlank()) {
                 try {
-                    musicRepository.updateLyrics(songIdLong, lrcContent)
+                    musicRepository.updateLyrics(songIdLong, dbLyricsContent)
                     dbSaved = true
                 } catch (e: Exception) {
                     Timber.w(e, "Could not update lyrics in repository")

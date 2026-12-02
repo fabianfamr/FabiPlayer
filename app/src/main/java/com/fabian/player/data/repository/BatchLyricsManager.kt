@@ -299,9 +299,10 @@ class BatchLyricsManager @Inject constructor(
             }
 
             var consecutiveFailures = 0
-            songsWithBaseLyrics.forEachIndexed { index, (song, baseLyrics) ->
+            for ((index, entry) in songsWithBaseLyrics.withIndex()) {
+                val (song, baseLyrics) = entry
                 if (!currentCoroutineContext().isActive) throw CancellationException()
-                if (consecutiveFailures >= MAX_CONSECUTIVE_TRANSLATE_FAILURES) return@forEachIndexed
+                if (consecutiveFailures >= MAX_CONSECUTIVE_TRANSLATE_FAILURES) break
 
                 val startingProgress = BatchTranslateLyricsProgress(
                     isRunning = true,

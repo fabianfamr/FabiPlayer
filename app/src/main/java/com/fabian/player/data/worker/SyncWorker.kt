@@ -38,6 +38,7 @@ import com.fabian.player.utils.AlbumArtUtils
 import com.fabian.player.utils.AudioMetaUtils.getAudioMetadata
 import com.fabian.player.utils.DirectoryRuleResolver
 import com.fabian.player.utils.LocalArtworkUri
+import com.fabian.player.utils.LyricsUtils
 import com.fabian.player.utils.buildLocalAudioSelection
 import com.fabian.player.utils.normalizeMetadataTextOrEmpty
 import com.fabian.player.utils.readExternalMediaStoreGenerations
@@ -1136,11 +1137,11 @@ constructor(
                                     } else {
                                         scannedMediaStoreSong.entity.dateAdded
                                     },
-                                    lyrics = if (scannedMediaStoreSong.readEmbeddedTags) {
-                                        scannedMediaStoreSong.entity.lyrics
-                                    } else {
-                                        localSong.lyrics
-                                    },
+                                    lyrics = mergeLyricsPreservingSynced(
+                                        localLyrics = localSong.lyrics,
+                                        scannedLyrics = scannedMediaStoreSong.entity.lyrics,
+                                        readEmbeddedTags = scannedMediaStoreSong.readEmbeddedTags
+                                    ),
                                     title = if (localSong.titleUserEdited) localSong.title else scannedMediaStoreSong.entity.title,
                                     artistName = if (localSong.artistUserEdited) localSong.artistName else scannedMediaStoreSong.entity.artistName,
                                     albumName = if (localSong.albumUserEdited || keepAlbumTags) localSong.albumName else scannedMediaStoreSong.entity.albumName,
@@ -1459,6 +1460,19 @@ constructor(
                 .setConstraints(constraints)
                 .build()
         }
+
+        internal fun mergeLyricsPreservingSynced(
+            localLyrics: String?,
+            scannedLyrics: String?,
+            readEmbeddedTags: Boolean
+        ): String? {
+            if (!readEmbeddedTags) return localLyrics
+            val scannedClean = scannedLyrics?.takeIf { it.isNotBlank() } ?: return localLyrics
+            val localClean = localLyrics?.takeIf { it.isNotBlank() } ?: return scannedClean
+            val localIsSynced = !LyricsUtils.parseLyrics(localClean).synced.isNullOrEmpty()
+            val scannedIsSynced = !LyricsUtils.parseLyrics(scannedClean).synced.isNullOrEmpty()
+            return if (localIsSynced && !scannedIsSynced) localClean else scannedClean
+        }
     }
-    
+
 }

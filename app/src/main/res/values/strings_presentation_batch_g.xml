@@ -644,6 +644,13 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.7 -->
+    <string-array name="presentation_batch_g_changelog_v097_fixes">
+        <item>Preserved cached lyrics translations across app updates, minor timestamp or romanization changes, and media ID shifts so already-translated songs are not re-translated, and stopped batch translation loops cleanly after consecutive network errors.</item>
+        <item>Protected synchronized lyrics from being shadowed or overwritten by static plain-text copies during database saves, cache refreshes, audio tag scans, and library syncs, while resetting the embedded lyrics view toggle per song.</item>
+        <item>Calibrated fallback Gradient Sweep line pacing and playback time interpolation so lines advance smoothly across their full duration without pulling ahead of the audio.</item>
+    </string-array>
+
     <!-- 0.9.6 -->
     <string-array name="presentation_batch_g_changelog_v096_fixes">
         <item>Fixed word-highlight rendering so Gradient Sweep, Fade, and Instant apply reliably to all synced lyrics—even standard line-synced LRC files without per-word tags—and are no longer overridden when system animator scale is off.</item>

@@ -2175,9 +2175,11 @@ private fun rememberInterpolatedPlaybackPosition(
         }
 
         val safePlaybackSpeed = playbackSpeed.takeIf { it.isFinite() && it > 0f } ?: 1f
-        var anchorPositionMs = sampledPosition.value.coerceAtLeast(0L)
-        var anchorFrameNanos = withFrameNanos { it }
-        interpolatedPosition.longValue = anchorPositionMs
+        var anchorPositionMs = sampledPosition.value.coerceAtLeast(0L).toDouble()
+        var lastFrameNanos = withFrameNanos { it }
+        var paceScale = 1.0
+        var lastObservedSample = sampledPosition.value.coerceAtLeast(0L)
+        interpolatedPosition.longValue = lastObservedSample
 
         if (!isPlaying) {
             snapshotFlow { sampledPosition.value }.collect { pos ->
@@ -2186,33 +2188,39 @@ private fun rememberInterpolatedPlaybackPosition(
             return@LaunchedEffect
         }
 
-        var lastObservedSample = anchorPositionMs
         while (true) {
             val frameNanos = withFrameNanos { it }
             val latestSample = sampledPosition.value.coerceAtLeast(0L)
-            val elapsedMs = ((frameNanos - anchorFrameNanos) / 1_000_000L).coerceAtLeast(0L)
-            val projectedMs = anchorPositionMs + (elapsedMs * safePlaybackSpeed).roundToLong()
+            val frameDeltaMs = ((frameNanos - lastFrameNanos) / 1_000_000.0).coerceIn(0.0, 250.0)
+            lastFrameNanos = frameNanos
+
+            val nextProjectedMs = (anchorPositionMs + frameDeltaMs * safePlaybackSpeed * paceScale)
+                .coerceAtMost((lastObservedSample + 450L).toDouble())
 
             if (latestSample != lastObservedSample) {
                 lastObservedSample = latestSample
-                val drift = latestSample - projectedMs
-                if (abs(drift) > 180L) {
-                    anchorPositionMs = latestSample
-                    anchorFrameNanos = frameNanos
+                val drift = latestSample.toDouble() - nextProjectedMs
+                if (abs(drift) > 220.0) {
+                    anchorPositionMs = latestSample.toDouble()
+                    paceScale = 1.0
                     interpolatedPosition.longValue = latestSample
-                } else {
-                    val blended = if (drift >= 0L) {
-                        projectedMs + (drift / 2L)
-                    } else {
-                        maxOf(interpolatedPosition.longValue, projectedMs + (drift / 3L))
-                    }
+                } else if (drift >= 0.0) {
+                    val blended = nextProjectedMs + (drift * 0.5)
                     anchorPositionMs = blended
-                    anchorFrameNanos = frameNanos
-                    interpolatedPosition.longValue = blended
+                    paceScale = 1.0
+                    interpolatedPosition.longValue = blended.roundToLong()
+                } else {
+                    val monotonic = maxOf(interpolatedPosition.longValue.toDouble(), nextProjectedMs)
+                    anchorPositionMs = monotonic
+                    paceScale = (1.0 + (drift / 450.0)).coerceIn(0.60, 1.0)
+                    interpolatedPosition.longValue = monotonic.roundToLong()
                 }
             } else {
-                val cappedMs = projectedMs.coerceAtMost(lastObservedSample + 1_250L)
-                interpolatedPosition.longValue = maxOf(interpolatedPosition.longValue, cappedMs)
+                anchorPositionMs = nextProjectedMs
+                val rounded = nextProjectedMs.roundToLong()
+                if (rounded > interpolatedPosition.longValue) {
+                    interpolatedPosition.longValue = rounded
+                }
             }
         }
     }

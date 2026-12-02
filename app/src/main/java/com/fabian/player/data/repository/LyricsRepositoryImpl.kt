@@ -928,8 +928,12 @@ class LyricsRepositoryImpl @Inject constructor(
      * Save lyrics to JSON disk cache (matching Rhythm)
      */
     private fun saveLocalLyricsJson(song: Song, lyrics: Lyrics) {
+        saveLocalLyricsJsonById(song.id, lyrics)
+    }
+
+    private fun saveLocalLyricsJsonById(songId: String, lyrics: Lyrics) {
         try {
-            val fileName = "${song.id}.json"
+            val fileName = "$songId.json"
             val lyricsDir = File(context.filesDir, "lyrics")
             lyricsDir.mkdirs()
 
@@ -1055,48 +1059,63 @@ class LyricsRepositoryImpl @Inject constructor(
     ): Pair<Lyrics, String>? = withContext(Dispatchers.IO) {
         // Builds before 0.3.0-alpha.19 "repaired" accented text such as Vietnamese into U+FFFD
         // and could save it back. Such a copy is only used when no clean one is stored.
-        var damagedCopy: Pair<Lyrics, String>? = null
-        fun storedCopy(rawLyrics: String): Pair<Lyrics, String>? {
-            val parsed = parseStoredLyrics(rawLyrics) ?: return null
-            if (!rawLyrics.contains(REPLACEMENT_CHARACTER)) return parsed to rawLyrics
-            Timber.tag(TAG).w("Stored lyrics contain U+FFFD replacement characters; looking for a clean copy")
-            if (damagedCopy == null) damagedCopy = parsed to rawLyrics
-            return null
+        var firstCleanSynced: Pair<Lyrics, String>? = null
+        var firstCleanPlain: Pair<Lyrics, String>? = null
+        var firstDamagedSynced: Pair<Lyrics, String>? = null
+        var firstDamagedPlain: Pair<Lyrics, String>? = null
+
+        fun considerCandidate(parsed: Lyrics, rawLyrics: String) {
+            val isSynced = !parsed.synced.isNullOrEmpty()
+            val hasDamage = rawLyrics.contains(REPLACEMENT_CHARACTER)
+            if (!hasDamage) {
+                if (isSynced) {
+                    val existing = firstCleanSynced
+                    if (existing == null ||
+                        (!existing.first.synced.orEmpty().hasWordTimings() && parsed.synced.orEmpty().hasWordTimings())
+                    ) {
+                        firstCleanSynced = parsed to rawLyrics
+                    }
+                } else if (firstCleanPlain == null) {
+                    firstCleanPlain = parsed to rawLyrics
+                }
+            } else {
+                Timber.tag(TAG).w("Stored lyrics contain U+FFFD replacement characters; looking for a clean copy")
+                if (isSynced) {
+                    if (firstDamagedSynced == null) firstDamagedSynced = parsed to rawLyrics
+                } else if (firstDamagedPlain == null) {
+                    firstDamagedPlain = parsed to rawLyrics
+                }
+            }
         }
 
-        song.lyrics
-            ?.trim()
-            ?.takeIf { it.isNotBlank() }
-            ?.let { rawLyrics ->
-                storedCopy(rawLyrics)?.let { return@withContext it }
-            }
+        fun considerRaw(rawLyrics: String?) {
+            val trimmed = rawLyrics?.trim()?.takeIf { it.isNotBlank() } ?: return
+            val parsed = parseStoredLyrics(trimmed) ?: return
+            considerCandidate(parsed, trimmed)
+        }
 
-        song.id.toLongOrNull()
-            ?.let { lyricsDao.getLyrics(it)?.content }
-            ?.trim()
-            ?.takeIf { it.isNotBlank() }
-            ?.let { rawLyrics ->
-                storedCopy(rawLyrics)?.let { return@withContext it }
-            }
+        considerRaw(song.id.toLongOrNull()?.let { lyricsDao.getLyrics(it)?.content })
 
         readLyricsJsonCache(song)
             ?.takeIf { it.hasLyrics() }
             ?.let { data ->
-                val rawLyrics = data.wordByWordLyrics ?: data.syncedLyrics ?: data.plainLyrics
-                if (!rawLyrics.isNullOrBlank()) {
-                    storedCopy(rawLyrics)?.let { return@withContext it }
-                }
+                considerRaw(data.wordByWordLyrics ?: data.syncedLyrics ?: data.plainLyrics)
             }
+
+        considerRaw(song.lyrics)
 
         if (includeMemoryCache) {
             lyricsCache.get(cacheKey)?.let { cached ->
                 lyricsToRawContent(cached)?.let { rawLyrics ->
-                    return@withContext cached to rawLyrics
+                    considerCandidate(cached, rawLyrics)
                 }
             }
         }
 
-        damagedCopy
+        firstCleanSynced
+            ?: firstCleanPlain
+            ?: firstDamagedSynced
+            ?: firstDamagedPlain
     }
 
     /**
@@ -1448,6 +1467,7 @@ class LyricsRepositoryImpl @Inject constructor(
 
         val cacheKey = generateCacheKey(songId.toString())
         lyricsCache.put(cacheKey, parsedLyrics)
+        saveLocalLyricsJsonById(songId.toString(), parsedLyrics)
         LogUtils.d(this@LyricsRepositoryImpl, "Updated and cached lyrics for songId: $songId")
     }
 

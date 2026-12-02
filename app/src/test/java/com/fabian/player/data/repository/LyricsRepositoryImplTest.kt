@@ -775,6 +775,63 @@ class LyricsRepositoryImplTest {
         assertThat(parsed.synced!![1].line).isEqualTo("Whole second")
     }
 
+    @Test
+    fun getLyrics_prefersSyncedDatabaseCopyOverStalePlainSongLyrics() = runTest {
+        val lyricsDao = mockk<LyricsDao>(relaxed = true)
+        coEvery { lyricsDao.getLyrics(140L) } returns LyricsEntity(
+            songId = 140L,
+            content = "[00:02.00]Synced stored line",
+            isSynced = true,
+            source = "manual"
+        )
+        val repository = LyricsRepositoryImpl(
+            context = testContext(),
+            lrcLibApiService = mockk<LrcLibApiService>(relaxed = true),
+            lyricsDao = lyricsDao,
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository(externalLyricsEnabled = false)
+        )
+        val song = testSong(id = "140", title = "Synced Track", artist = "Artist", duration = 180_000L)
+            .copy(lyrics = "Stale static plain lyrics")
+
+        val lyrics = repository.getLyrics(song, LyricsSourcePreference.EMBEDDED_FIRST)
+
+        assertThat(lyrics).isNotNull()
+        assertThat(lyrics!!.synced).hasSize(1)
+        assertThat(lyrics.synced!!.single().line).isEqualTo("Synced stored line")
+    }
+
+    @Test
+    fun updateLyrics_refreshesDiskJsonCacheSoStalePlainCacheIsReplaced() = runTest {
+        val filesDir = Files.createTempDirectory("fabiplayer-lyrics-update").toFile()
+        val lyricsDir = File(filesDir, "lyrics").apply { mkdirs() }
+        File(lyricsDir, "141.json").writeText("""{"plainLyrics":"Old static line","syncedLyrics":null}""")
+
+        val lyricsDao = mockk<LyricsDao>(relaxed = true)
+        coEvery { lyricsDao.getLyrics(141L) } returns null
+        val repository = LyricsRepositoryImpl(
+            context = testContext(filesDir),
+            lrcLibApiService = mockk<LrcLibApiService>(relaxed = true),
+            lyricsDao = lyricsDao,
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository(externalLyricsEnabled = false)
+        )
+
+        repository.updateLyrics(141L, "[00:05.00]Updated synced line")
+
+        val freshRepo = LyricsRepositoryImpl(
+            context = testContext(filesDir),
+            lrcLibApiService = mockk<LrcLibApiService>(relaxed = true),
+            lyricsDao = mockk<LyricsDao>(relaxed = true),
+            okHttpClient = mockk<OkHttpClient>(relaxed = true),
+            userPreferencesRepository = userPreferencesRepository(externalLyricsEnabled = false)
+        )
+        val song = testSong(id = "141", title = "Updated Track", artist = "Artist", duration = 180_000L)
+        val loaded = freshRepo.getLyrics(song, LyricsSourcePreference.EMBEDDED_FIRST)
+
+        assertThat(loaded?.synced?.singleOrNull()?.line).isEqualTo("Updated synced line")
+    }
+
     private fun testContext(filesDir: File = Files.createTempDirectory("fabiplayer-lyrics-test").toFile()): Context {
         return mockk<Context>(relaxed = true) {
             every { this@mockk.filesDir } returns filesDir

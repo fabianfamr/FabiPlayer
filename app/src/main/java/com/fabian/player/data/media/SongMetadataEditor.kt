@@ -1079,6 +1079,8 @@ class SongMetadataEditor(
                 propertyMap.upsertOrRemove("COMPOSER", newComposer)
                 propertyMap.upsertOrRemove("GENRE", newGenre)
                 propertyMap.upsertOrRemove("LYRICS", newLyrics)
+                propertyMap.remove("SYNCEDLYRICS")
+                propertyMap.remove("UNSYNCEDLYRICS")
                 propertyMap["TRACKNUMBER"] = arrayOf(newTrackNumber.toString())
                 if (newDiscNumber != null && newDiscNumber > 0) {
                     propertyMap["DISCNUMBER"] = arrayOf(newDiscNumber.toString())
@@ -1310,6 +1312,8 @@ class SongMetadataEditor(
             tags.replaceSingleComment("ALBUM", newAlbum)
             tags.replaceSingleComment("GENRE", newGenre)
             tags.replaceSingleComment("LYRICS", newLyrics)
+            tags.replaceSingleComment("SYNCEDLYRICS", null)
+            tags.replaceSingleComment("UNSYNCEDLYRICS", null)
             tags.replaceSingleComment("TRACKNUMBER", newTrackNumber.takeIf { it > 0 }?.toString())
             tags.replaceSingleComment("DISCNUMBER", newDiscNumber?.takeIf { it > 0 }?.toString())
             tags.applyReplayGainUpdate(REPLAYGAIN_TRACK_GAIN_KEY, replayGainTrackUpdate)

@@ -304,4 +304,17 @@ class LyricsWordHighlightTest {
             unlit
         )
     }
+
+    @Test
+    fun fallbackWordParagraphs_sweepsAcrossNormalFourSecondLineInsteadOfRushingEarly() {
+        val paragraphs = buildFallbackLineWordParagraphs(
+            text = "Hold me closer now",
+            lineStartMs = 10_000L,
+            lineEndMs = 14_500L
+        )
+
+        val clusters = paragraphs.single()
+        val lastEnd = requireNotNull(clusters.last().words.last().endTime).toLong()
+        assertTrue(lastEnd in 14_200L..14_500L)
+    }
 }

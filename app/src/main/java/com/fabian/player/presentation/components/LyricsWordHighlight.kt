@@ -128,11 +128,12 @@ internal fun buildFallbackLineWordParagraphs(
     if (units.isEmpty()) return emptyList()
 
     val totalWeight = units.sumOf { it.weight.toDouble() }.toFloat().coerceAtLeast(1f)
-    val naturalMs = ((totalWeight * 85f).roundToLong() + units.size * 90L).coerceIn(900L, 7_500L)
-    val activeSpanMs = if (availableSpanMs > (naturalMs * 1.45f).roundToLong()) {
-        naturalMs.coerceAtMost(availableSpanMs)
+    val naturalMs = ((totalWeight * 165f).roundToLong() + units.size * 150L).coerceIn(1_400L, 7_500L)
+    val gapThresholdMs = maxOf((naturalMs * 2.4f).roundToLong(), 8_500L)
+    val activeSpanMs = if (availableSpanMs > gapThresholdMs) {
+        (naturalMs * 1.35f).roundToLong().coerceIn(naturalMs, 7_500L).coerceAtMost(availableSpanMs)
     } else {
-        maxOf(units.size.toLong().coerceAtMost(availableSpanMs), (availableSpanMs * 0.92f).roundToLong())
+        maxOf(units.size.toLong().coerceAtMost(availableSpanMs), (availableSpanMs * 0.98f).roundToLong())
     }
 
     val paragraphBuckets = MutableList(rawSubLines.size) { mutableMapOf<Int, MutableList<SyncedWord>>() }

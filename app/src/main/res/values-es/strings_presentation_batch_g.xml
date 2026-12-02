@@ -641,6 +641,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.7 -->
+    <string-array name="presentation_batch_g_changelog_v097_fixes">
+        <item>Se preservó la caché de letras traducidas tras actualizaciones, cambios menores de marca de tiempo, romanización o identificador multimedia para evitar retraducciones innecesarias, y se corrigió la detención ante fallos consecutivos en la traducción masiva.</item>
+        <item>Se protegió el formato sincronizado de las letras frente a copias estáticas al guardar, actualizar la caché de disco, leer etiquetas incrustadas o sincronizar la biblioteca, reiniciando además el selector de vista al cambiar de canción.</item>
+        <item>Se recalibró el ritmo del barrido degradado y la interpolación de tiempo de reproducción para que cada verso avance de forma uniforme durante toda su duración sin adelantarse al audio.</item>
+    </string-array>
+
     <!-- 0.9.6 -->
     <string-array name="presentation_batch_g_changelog_v096_fixes">
         <item>Se corrigió el resaltado de palabras para que Barrido degradado, Fundido e Instantáneo funcionen en todas las letras sincronizadas —incluidas las letras LRC estándar por línea sin marcas por palabra— y respeten la elección aunque las animaciones del sistema estén desactivadas.</item>

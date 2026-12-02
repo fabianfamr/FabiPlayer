@@ -104,6 +104,7 @@ class LyricsTranslatorService @Inject constructor(
     private var lastFreeRequestAtMs: Long = 0L
 
     private val endpointCooldownUntilMs = ConcurrentHashMap<FreeTranslatorEndpoint, Long>()
+    private val textHashIndexByLang = ConcurrentHashMap<String, ConcurrentHashMap<String, File>>()
 
     private enum class FreeTranslatorEndpoint {
         GOOGLE_G_API,
@@ -221,7 +222,7 @@ class LyricsTranslatorService @Inject constructor(
                     entireLyricsHasKana = entireLyricsHasKana,
                     targetLanguageCode = normalizedLang
                 )
-                writeCachedLyrics(cacheFile, updatedLyrics)
+                writeCachedLyrics(cacheFile, updatedLyrics, normalizedLang)
                 return@withContext Result.success(
                     LyricsTranslationOutcome(
                         lyrics = updatedLyrics,
@@ -253,7 +254,7 @@ class LyricsTranslatorService @Inject constructor(
                         fingerprint = fingerprintLyrics(lyrics, useGemini = false),
                         contentHash = hash
                     )
-                    writeCachedLyrics(freeCache, updatedLyrics)
+                    writeCachedLyrics(freeCache, updatedLyrics, normalizedLang)
                     LyricsTranslationOutcome(
                         lyrics = updatedLyrics,
                         usedGemini = false,
@@ -277,7 +278,7 @@ class LyricsTranslatorService @Inject constructor(
                 entireLyricsHasKana = entireLyricsHasKana,
                 targetLanguageCode = normalizedLang
             )
-            writeCachedLyrics(cacheFile, updatedLyrics)
+            writeCachedLyrics(cacheFile, updatedLyrics, normalizedLang)
             LyricsTranslationOutcome(
                 lyrics = updatedLyrics,
                 usedGemini = false,
@@ -289,15 +290,22 @@ class LyricsTranslatorService @Inject constructor(
     fun clearCacheForSong(songId: String) {
         val prefix = "${safeFilePart(songId)}_"
         cacheDir.listFiles { file -> file.name.startsWith(prefix) }?.forEach { it.delete() }
+        textHashIndexByLang.values.forEach { langIndex ->
+            langIndex.entries.removeIf { (_, file) -> file.name.startsWith(prefix) }
+        }
     }
 
     private fun clearCacheForSong(songId: String, targetLang: String) {
         val prefix = "${safeFilePart(songId)}_${safeFilePart(targetLang)}_"
         cacheDir.listFiles { file -> file.name.startsWith(prefix) }?.forEach { it.delete() }
+        textHashIndexByLang[safeFilePart(targetLang)]?.entries?.removeIf { (_, file) ->
+            file.name.startsWith(prefix)
+        }
     }
 
     fun clearAllCache() {
         cacheDir.listFiles()?.forEach { it.delete() }
+        textHashIndexByLang.clear()
     }
 
     private suspend fun translateAllChunksWithGemini(
@@ -950,34 +958,97 @@ class LyricsTranslatorService @Inject constructor(
             geminiModel = resolvedModel
         )
 
+        val primaryCacheFile = cacheFileFor(songId, normalizedLang, primaryFingerprint, hash)
+
         // 1. Direct match with current model / mode (v4 schema)
-        readCachedLyrics(cacheFileFor(songId, normalizedLang, primaryFingerprint, hash))
-            ?.let { return@withContext backfillPlainFromSynced(it) }
+        readCachedLyrics(primaryCacheFile)?.let { cached ->
+            val projected = reprojectCachedTranslations(cached, lyrics) ?: backfillPlainFromSynced(cached)
+            return@withContext projected
+        }
 
         // 2. Direct match with alternative mode (free vs gemini, v4 schema)
-        readCachedLyrics(cacheFileFor(songId, normalizedLang, altFingerprint, hash))
-            ?.let { return@withContext backfillPlainFromSynced(it) }
+        readCachedLyrics(cacheFileFor(songId, normalizedLang, altFingerprint, hash))?.let { cached ->
+            val projected = reprojectCachedTranslations(cached, lyrics) ?: backfillPlainFromSynced(cached)
+            writeCachedLyrics(primaryCacheFile, projected, normalizedLang)
+            return@withContext projected
+        }
 
-        // 3. Any v4 cached file for this song and targetLang matching current lyrics contentHash
-        val songPrefix = "${safeFilePart(songId)}_${safeFilePart(normalizedLang)}_${CACHE_SCHEMA_TAG}_"
+        val targetTextHash = normalizedTextHash(lyrics)
+        val targetLineTexts = extractNormalizedLineTexts(lyrics)
+
+        // 3. Any cached file for this song and targetLang across schema versions (v1..v4) matching
+        // exact contentHash OR timestamp/format-invariant normalized lyrics text.
+        val songLangPrefix = "${safeFilePart(songId)}_${safeFilePart(normalizedLang)}_"
         val hashSuffix = "_${hash}.json"
-        val candidate = cacheDir.listFiles { file ->
-            file.name.startsWith(songPrefix) && file.name.endsWith(".json")
-        }?.firstNotNullOfOrNull { file ->
+        val songFiles = cacheDir.listFiles { file ->
+            file.name.startsWith(songLangPrefix) && file.name.endsWith(".json")
+        }.orEmpty()
+
+        val exactSongCandidate = songFiles.firstNotNullOfOrNull { file ->
             readCachedLyrics(file)?.takeIf { parsed ->
                 file.name.endsWith(hashSuffix) || contentHash(stripTranslations(parsed)) == hash
             }
         }
-        if (candidate != null) return@withContext backfillPlainFromSynced(candidate)
+        if (exactSongCandidate != null) {
+            val projected = reprojectCachedTranslations(exactSongCandidate, lyrics)
+                ?: backfillPlainFromSynced(exactSongCandidate)
+            writeCachedLyrics(primaryCacheFile, projected, normalizedLang)
+            return@withContext projected
+        }
 
-        // 4. Any v4 cached file for the exact targetLang where contentHash matches (e.g. MediaStore songId change)
-        val langSchemaMarker = "_${safeFilePart(normalizedLang)}_${CACHE_SCHEMA_TAG}_"
-        val fallbackCandidate = cacheDir.listFiles { file ->
-            file.name.contains(langSchemaMarker) && file.name.endsWith(hashSuffix)
+        val textMatchedSongCandidate = songFiles.firstNotNullOfOrNull { file ->
+            readCachedLyrics(file)?.takeIf { parsed ->
+                normalizedTextHash(parsed) == targetTextHash ||
+                    extractNormalizedLineTexts(parsed) == targetLineTexts
+            }
+        }
+        if (textMatchedSongCandidate != null) {
+            reprojectCachedTranslations(textMatchedSongCandidate, lyrics)?.let { projected ->
+                writeCachedLyrics(primaryCacheFile, projected, normalizedLang)
+                return@withContext projected
+            }
+        }
+
+        // 4. Cross-songId fallback for the exact targetLang (e.g. MediaStore songId changed after update/rescan)
+        val langMarker = "_${safeFilePart(normalizedLang)}_"
+        val hashFallbackCandidate = cacheDir.listFiles { file ->
+            file.name.contains(langMarker) && file.name.endsWith(hashSuffix)
         }?.firstNotNullOfOrNull { readCachedLyrics(it) }
-        if (fallbackCandidate != null) return@withContext backfillPlainFromSynced(fallbackCandidate)
+        if (hashFallbackCandidate != null) {
+            val projected = reprojectCachedTranslations(hashFallbackCandidate, lyrics)
+                ?: backfillPlainFromSynced(hashFallbackCandidate)
+            writeCachedLyrics(primaryCacheFile, projected, normalizedLang)
+            return@withContext projected
+        }
+
+        val langIndex = getOrBuildLangTextHashIndex(normalizedLang)
+        val indexedFile = langIndex[targetTextHash]?.takeIf { it.isFile }
+        val textFallbackCandidate = indexedFile?.let { readCachedLyrics(it) }
+        if (textFallbackCandidate != null) {
+            reprojectCachedTranslations(textFallbackCandidate, lyrics)?.let { projected ->
+                writeCachedLyrics(primaryCacheFile, projected, normalizedLang)
+                return@withContext projected
+            }
+        }
 
         null
+    }
+
+    private fun getOrBuildLangTextHashIndex(normalizedLang: String): ConcurrentHashMap<String, File> {
+        val safeLang = safeFilePart(normalizedLang)
+        textHashIndexByLang[safeLang]?.let { return it }
+        val built = ConcurrentHashMap<String, File>()
+        val langMarker = "_${safeLang}_"
+        cacheDir.listFiles { file ->
+            file.name.contains(langMarker) && file.name.endsWith(".json")
+        }?.sortedByDescending { it.lastModified() }?.forEach { file ->
+            val parsed = readCachedLyrics(file) ?: return@forEach
+            val textHash = normalizedTextHash(parsed)
+            if (textHash.isNotEmpty()) {
+                built.putIfAbsent(textHash, file)
+            }
+        }
+        return textHashIndexByLang.putIfAbsent(safeLang, built) ?: built
     }
 
     private fun cacheFileFor(
@@ -1000,7 +1071,7 @@ class LyricsTranslatorService @Inject constructor(
         return if (hasTranslation) parsed else null
     }
 
-    private fun writeCachedLyrics(file: File, lyrics: Lyrics) {
+    private fun writeCachedLyrics(file: File, lyrics: Lyrics, normalizedLang: String? = null) {
         runCatching {
             val encoded = json.encodeToString(lyrics)
             val tmpFile = File(file.parentFile, "${file.name}.tmp")
@@ -1008,6 +1079,13 @@ class LyricsTranslatorService @Inject constructor(
             if (!tmpFile.renameTo(file)) {
                 file.writeText(encoded)
                 tmpFile.delete()
+            }
+            val safeLang = normalizedLang?.let(::safeFilePart)
+            if (safeLang != null) {
+                val textHash = normalizedTextHash(lyrics)
+                if (textHash.isNotEmpty()) {
+                    textHashIndexByLang[safeLang]?.put(textHash, file)
+                }
             }
         }.onFailure { Timber.tag(TAG).w(it, "Failed to persist translated lyrics cache") }
     }
@@ -1723,11 +1801,124 @@ class LyricsTranslatorService @Inject constructor(
 
         fun stripTranslations(lyrics: Lyrics): Lyrics {
             val strippedSynced = lyrics.synced?.map { it.copy(translation = null, romanization = null) }
+            val strippedPlain = if (strippedSynced != null) {
+                lyrics.plain?.map { it.lineSequence().firstOrNull().orEmpty() }
+            } else {
+                lyrics.plain
+            }
             return lyrics.copy(
                 synced = strippedSynced,
+                plain = strippedPlain,
                 plainTranslations = null,
                 plainRomanizations = null
             )
+        }
+
+        private data class CachedLineTranslation(
+            val translation: String?,
+            val romanization: String?
+        )
+
+        private val COLLAPSE_WHITESPACE_REGEX = Regex("""\s+""")
+
+        private fun normalizeLineForCacheMatch(line: String): String =
+            line.trim().replace(COLLAPSE_WHITESPACE_REGEX, " ").lowercase(Locale.ROOT)
+
+        internal fun extractNormalizedLineTexts(lyrics: Lyrics): List<String> =
+            extractTranslatableLines(lyrics)
+                .map { (_, text) -> normalizeLineForCacheMatch(text) }
+                .filter { it.isNotEmpty() }
+
+        internal fun normalizedTextHash(lyrics: Lyrics): String {
+            val lines = extractNormalizedLineTexts(lyrics)
+            if (lines.isEmpty()) return ""
+            val raw = lines.joinToString("\n")
+            val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+            return digest.take(8).joinToString("") { "%02x".format(it) }
+        }
+
+        internal fun reprojectCachedTranslations(cached: Lyrics, targetLyrics: Lyrics): Lyrics? {
+            val hasCachedTranslation = cached.synced?.any { !it.translation.isNullOrBlank() } == true ||
+                cached.plainTranslations?.any { !it.isNullOrBlank() } == true
+            if (!hasCachedTranslation) return null
+
+            val queues = HashMap<String, ArrayDeque<CachedLineTranslation>>()
+            val fallbackByKey = HashMap<String, CachedLineTranslation>()
+
+            fun recordEntry(rawText: String, translation: String?, romanization: String?) {
+                val key = normalizeLineForCacheMatch(rawText)
+                if (key.isEmpty()) return
+                val entry = CachedLineTranslation(
+                    translation = translation?.takeIf { it.isNotBlank() },
+                    romanization = romanization?.takeIf { it.isNotBlank() }
+                )
+                queues.getOrPut(key) { ArrayDeque() }.addLast(entry)
+                if (entry.translation != null || entry.romanization != null) {
+                    fallbackByKey.putIfAbsent(key, entry)
+                }
+            }
+
+            val cachedSynced = cached.synced
+            if (!cachedSynced.isNullOrEmpty()) {
+                cachedSynced.forEach { line ->
+                    recordEntry(line.line, line.translation, line.romanization)
+                }
+            } else {
+                val cachedPlain = cached.plain.orEmpty()
+                cachedPlain.forEachIndexed { idx, raw ->
+                    val primary = raw.lineSequence().firstOrNull().orEmpty()
+                    recordEntry(
+                        rawText = primary,
+                        translation = cached.plainTranslations?.getOrNull(idx),
+                        romanization = cached.plainRomanizations?.getOrNull(idx)
+                    )
+                }
+            }
+
+            if (queues.isEmpty()) return null
+
+            val targetSynced = targetLyrics.synced
+            if (!targetSynced.isNullOrEmpty()) {
+                val updatedSynced = targetSynced.map { line ->
+                    val key = normalizeLineForCacheMatch(line.line)
+                    if (key.isEmpty()) {
+                        line
+                    } else {
+                        val matched = queues[key]?.removeFirstOrNull() ?: fallbackByKey[key]
+                        line.copy(
+                            translation = matched?.translation ?: line.translation,
+                            romanization = matched?.romanization ?: line.romanization
+                        )
+                    }
+                }
+                if (updatedSynced.none { !it.translation.isNullOrBlank() }) return null
+                return backfillPlainFromSynced(targetLyrics.copy(synced = updatedSynced))
+            }
+
+            val targetPlain = targetLyrics.plain
+            if (!targetPlain.isNullOrEmpty()) {
+                val translations = ArrayList<String?>(targetPlain.size)
+                val romanizations = ArrayList<String?>(targetPlain.size)
+                targetPlain.forEachIndexed { idx, raw ->
+                    val primary = raw.lineSequence().firstOrNull().orEmpty()
+                    val key = normalizeLineForCacheMatch(primary)
+                    if (key.isEmpty()) {
+                        translations.add(null)
+                        romanizations.add(null)
+                    } else {
+                        val matched = queues[key]?.removeFirstOrNull() ?: fallbackByKey[key]
+                        translations.add(matched?.translation ?: targetLyrics.plainTranslations?.getOrNull(idx))
+                        romanizations.add(matched?.romanization ?: targetLyrics.plainRomanizations?.getOrNull(idx))
+                    }
+                }
+                if (translations.none { !it.isNullOrBlank() }) return null
+                return targetLyrics.copy(
+                    plainTranslations = translations,
+                    plainRomanizations = romanizations
+                )
+            }
+
+            return null
         }
 
         fun contentHash(lyrics: Lyrics): String {

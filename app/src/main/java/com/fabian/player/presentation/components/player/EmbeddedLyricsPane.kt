@@ -195,7 +195,7 @@ fun EmbeddedLyricsPane(
         hasSynced || hasPlainAi || hasPlain
     }
 
-    var showSyncedLyrics by remember(hasSyncedLyrics, hasPlainLyrics) {
+    var showSyncedLyrics by remember(lyrics) {
         mutableStateOf(hasSyncedLyrics)
     }
 

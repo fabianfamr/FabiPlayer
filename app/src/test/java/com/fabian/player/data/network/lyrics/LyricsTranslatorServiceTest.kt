@@ -1,11 +1,20 @@
 package com.fabian.player.data.network.lyrics
 
+import android.content.Context
 import com.fabian.player.data.model.Lyrics
 import com.fabian.player.data.model.SyncedLine
 import com.fabian.player.utils.MultiLangRomanizer
 import com.google.common.truth.Truth.assertThat
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import okhttp3.OkHttpClient
 import org.json.JSONObject
 import org.junit.jupiter.api.Test
+import java.io.File
+import java.nio.file.Files
 
 class LyricsTranslatorServiceTest {
 
@@ -442,5 +451,75 @@ class LyricsTranslatorServiceTest {
 
         assertThat(updated.synced!![0].translation).isNull()
         assertThat(updated.synced!![1].translation).isEqualTo("Hola mundo")
+    }
+
+    @Test
+    fun `normalizedTextHash ignores timestamp rounding and synced vs plain format`() {
+        val syncedMs = Lyrics(
+            synced = listOf(
+                SyncedLine(time = 12_128, line = "Hello world"),
+                SyncedLine(time = 16_459, line = "Good night")
+            ),
+            plain = listOf("Hello world\nOld rom\nOld trans", "Good night")
+        )
+        val syncedCentis = Lyrics(
+            synced = listOf(
+                SyncedLine(time = 12_120, line = "Hello world"),
+                SyncedLine(time = 16_450, line = "Good night")
+            )
+        )
+        val plainOnly = Lyrics(plain = listOf("Hello world", "Good night"))
+
+        val expected = LyricsTranslatorService.normalizedTextHash(syncedMs)
+        assertThat(expected).isNotEmpty()
+        assertThat(LyricsTranslatorService.normalizedTextHash(syncedCentis)).isEqualTo(expected)
+        assertThat(LyricsTranslatorService.normalizedTextHash(plainOnly)).isEqualTo(expected)
+    }
+
+    @Test
+    fun `findCachedTranslation recovers legacy schema, rounded timestamps, and changed songId`() = runTest {
+        val filesDir = Files.createTempDirectory("fabiplayer-trans-cache").toFile()
+        val cacheDir = File(filesDir, "lyrics_translations").apply { mkdirs() }
+        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val context = mockk<Context>(relaxed = true) {
+            every { this@mockk.filesDir } returns filesDir
+        }
+        val service = LyricsTranslatorService(
+            context = context,
+            baseOkHttpClient = OkHttpClient(),
+            json = json
+        )
+
+        val cachedLegacy = Lyrics(
+            synced = listOf(
+                SyncedLine(time = 12_128, line = "Hello world", translation = "Hola mundo"),
+                SyncedLine(time = 16_459, line = "Good night", translation = "Buenas noches")
+            ),
+            plain = listOf("Hello world", "Good night"),
+            plainTranslations = listOf("Hola mundo", "Buenas noches")
+        )
+        File(cacheDir, "oldSong99_es_v2_legacyfp_deadbeef.json").writeText(
+            json.encodeToString(cachedLegacy)
+        )
+
+        val currentRoundedLyrics = Lyrics(
+            synced = listOf(
+                SyncedLine(time = 12_120, line = "Hello world"),
+                SyncedLine(time = 16_450, line = "Good night")
+            ),
+            plain = listOf("Hello world", "Good night")
+        )
+
+        val recovered = service.findCachedTranslation(
+            songId = "newSong42",
+            targetLanguageCode = "es",
+            lyrics = currentRoundedLyrics
+        )
+
+        assertThat(recovered).isNotNull()
+        assertThat(recovered!!.synced!!.map { it.translation })
+            .containsExactly("Hola mundo", "Buenas noches")
+            .inOrder()
+        assertThat(recovered.synced!!.map { it.time }).containsExactly(12_120, 16_450).inOrder()
     }
 }
