@@ -660,7 +660,7 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
         <item>Se consolidaron los proveedores OkHttp y Retrofit en NetworkModule con una guardia HTTPS unificada para todos los clientes de red.</item>
         <item>Se inyectaron WorkManager, DispatcherProvider y @AppScope en SyncManager e ImageLoader, y se eliminaron archivos muertos de backup, componentes UI sin uso y la pantalla/strings huérfanos de ajustes de IA/Gemini.</item>
-        <item>Se completaron claves faltantes en español, referencias de propiedades en changelogs localizados y nombres de keystore en los workflows de CI.</item>
+        <item>Se sincronizaron y tradujeron los 15 idiomas de la aplicación, se actualizaron las referencias de propiedades en changelogs localizados y se unificó el keystore de CI para FabiPlayer.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
         <item>La búsqueda automática de letras faltantes y la traducción masiva de letras ahora se ejecutan en segundo plano mediante WorkManager para no detenerse al cerrar la aplicación.</item>

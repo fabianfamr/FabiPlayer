@@ -631,28 +631,28 @@ La barra rovesciata (\) può essere usata per l\'escape dei delimitatori di cara
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
-        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
-        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+        <item>Abilitata la rotazione orizzontale (paesaggio) in tutta l\'app.</item>
+        <item>Rimosso il pulsante di collegamento alle impostazioni dei testi accanto a Impostazioni nella barra superiore della libreria.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_improvements">
-        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
-        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
-        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+        <item>Le schermate di accesso Jellyfin e Navidrome ora rispettano la modalità tema dell\'app (Chiaro/Scuro) e il preset selezionato.</item>
+        <item>Unificata la sincronizzazione cloud di Jellyfin e Navidrome in CloudSyncCoordinator affinché entrambi eseguano una sincronizzazione completa quando obsoleti.</item>
+        <item>Aggiornate le pillole Ascoltati di recente per seguire il tema scuro interno, migliorati spaziatura dei brani duplicati, accessibilità in Quick Fill e icone RTL.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_fixes">
-        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
-        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
-        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+        <item>Corretta la gestione di CancellationException in SyncWorker, CloudSyncCoordinator, MusicService e servizi API cloud per evitare falsi errori.</item>
+        <item>Esclusa la cronologia locale dei backup dalle esportazioni, escluso il DataStore smart_mix dall\'Auto Backup e garantita la pulizia dei file temporanei decifrati in caso di errore.</item>
+        <item>Corretta la dichiarazione di pacchetto mancante in DelimiterConfigScreen, localizzati i titoli di accesso nel manifest e rimosso il duplicato Testi immersivi.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
-        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
-        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>Consolidati i provider OkHttp e Retrofit in NetworkModule con una protezione HTTPS unificata per tutti i client di rete.</item>
+        <item>Iniettati WorkManager, DispatcherProvider e @AppScope in SyncManager e ImageLoader, e rimossi file di backup duplicati, componenti UI inutilizzati e stringhe IA/Gemini orfane.</item>
+        <item>Aggiornate le stringhe spagnole, i riferimenti alle proprietà nei changelog localizzati e la denominazione del keystore CI per FabiPlayer.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
-        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
-        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
-        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+        <item>Ricerca dei testi mancanti e traduzione in blocco spostate in worker persistenti in background che continuano anche dopo la chiusura dell\'app.</item>
+        <item>Aggiunto un pulsante Cancella esplicito per eliminare e reimpostare tutti i testi scaricati, importati e tradotti salvati nell\'app.</item>
+        <item>Testi animati e intensità della sfocatura unificati in un unico interruttore e cursore (Disattivato disabilita l\'effetto).</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">Pulizia e correzioni</string>
 </resources>

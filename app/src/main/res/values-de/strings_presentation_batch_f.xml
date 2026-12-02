@@ -135,5 +135,5 @@
     <string name="presentation_batch_f_tab_icon">Icon</string>
     <string name="presentation_batch_f_tab_image">Bild</string>
     <string name="presentation_batch_f_unknown_short">\?</string>
-    <string name="presentation_batch_f_exp_blur_strength_off">Off</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Aus</string>
 </resources>

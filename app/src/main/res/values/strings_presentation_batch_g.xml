@@ -663,7 +663,7 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
         <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
         <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>Synchronized and translated all 15 app languages, updated localized changelog property references, and aligned CI keystore naming for FabiPlayer.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
         <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>

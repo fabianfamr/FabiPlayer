@@ -461,9 +461,9 @@
         <item quantity="one">1 audição na fila</item>
         <item quantity="other">%1$d audições na fila</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
-    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="lyrics_cd_open">Abrir letras</string>
+    <string name="playlist_navigation_failed_toast">Não foi possível abrir esta playlist agora.</string>
+    <string name="about_maintainer_role">Mantenedor</string>
+    <string name="about_maintainer_detail">Autor do fork e mantenedor do FabiPlayer.</string>
 </resources>
 

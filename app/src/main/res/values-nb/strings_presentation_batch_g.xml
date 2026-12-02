@@ -631,28 +631,28 @@ Skråstrek bakover (\) kan brukes til å escape tegndelimitere.</string>
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
-        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
-        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+        <item>Aktiverte horisontal (liggende) skjermrotasjon i hele appen.</item>
+        <item>Fjernet snarveiknappen for sangtekstinnstillinger ved siden av Innstillinger i topplinjen i biblioteket.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_improvements">
-        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
-        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
-        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+        <item>Innloggingsskjermene for Jellyfin og Navidrome følger nå appens temamodus (Lys/Mørk) og valgt temaforhåndsinnstilling.</item>
+        <item>Forent skysynkronisering for Jellyfin og Navidrome i CloudSyncCoordinator slik at begge utfører full serversynkronisering når de er utdaterte.</item>
+        <item>Nylig spilte-piller følger nå appens mørke tema; forbedret avstand i Duplikater, tilgjengelighetsmerking i Quick Fill og RTL-ikoner.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_fixes">
-        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
-        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
-        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+        <item>Rettet håndtering av CancellationException i SyncWorker, CloudSyncCoordinator, MusicService og sky-API-tjenester slik at avbrutte jobber ikke rapporterer falske feil.</item>
+        <item>Ekskludert enhetsspesifikke sikkerhetskopihistorikk-URI-er fra eksport, ekskludert smart_mix DataStore fra Android Auto Backup og ryddet midlertidige dekrypterte filer ved inspeksjonsfeil.</item>
+        <item>Rettet manglende pakkedeklarasjon i DelimiterConfigScreen, lokalisert innloggingsetiketter i manifestet og fjernet duplikatet av Oppslukende sangtekster.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
-        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
-        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>Samlet OkHttp- og Retrofit-tilbydere i NetworkModule med felles HTTPS-beskyttelse for alle nettverksklienter.</item>
+        <item>Injiserte WorkManager, DispatcherProvider og @AppScope i SyncManager og ImageLoader, og fjernet død duplikatsikkerhetskopi, ubrukte UI-komponenter og foreldede AI/Gemini-strenger.</item>
+        <item>Oppdaterte spanske strenger, synkroniserte alle 15 appspråk, lokaliserte endringslogg-egenskaper og CI keystore-navngiving for FabiPlayer.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
-        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
-        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
-        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+        <item>Flyttet søk etter manglende sangtekster og masseoversettelse til vedvarende bakgrunnsarbeidere som fortsetter selv etter at appen lukkes.</item>
+        <item>La til en tydelig Tøm-knapp for å slette og tilbakestille alle nedlastede, importerte og oversatte sangtekster i appen.</item>
+        <item>Samlet Animerte sangtekster og uskarphetsstyrke i én bryter og glidebryter (Av deaktiverer effekten).</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">Opprydding og rettelser</string>
 </resources>

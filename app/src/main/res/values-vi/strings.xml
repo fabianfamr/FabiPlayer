@@ -385,8 +385,8 @@
     <plurals name="accounts_synced_playlists_count">
         <item quantity="other">%1$d danh sách phát đã đồng bộ</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
-    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="lyrics_cd_open">Mở lời bài hát</string>
+    <string name="playlist_navigation_failed_toast">Không thể mở danh sách phát này ngay lúc này.</string>
+    <string name="about_maintainer_role">Người duy trì</string>
+    <string name="about_maintainer_detail">Tác giả nhánh và người duy trì FabiPlayer.</string>
 </resources>

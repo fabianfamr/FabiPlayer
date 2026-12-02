@@ -387,8 +387,8 @@
         <item quantity="one">1 senkronize çalma listesi</item>
         <item quantity="other">%1$d senkronize çalma listesi</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
-    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="lyrics_cd_open">Şarkı sözlerini aç</string>
+    <string name="playlist_navigation_failed_toast">Bu çalma listesi şu anda açılamadı.</string>
+    <string name="about_maintainer_role">Sorumlu Geliştirici</string>
+    <string name="about_maintainer_detail">FabiPlayer çatalının yazarı ve geliştiricisi.</string>
 </resources>

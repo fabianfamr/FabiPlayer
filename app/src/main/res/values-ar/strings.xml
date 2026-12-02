@@ -397,6 +397,6 @@
     </plurals>
     <string name="lyrics_cd_open">Open lyrics</string>
     <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="about_maintainer_role">المشرف</string>
+    <string name="about_maintainer_detail">مؤلف التفرّع والمشرف على FabiPlayer.</string>
 </resources>

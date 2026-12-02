@@ -387,8 +387,8 @@
         <item quantity="one">1 playlist sincronizzata</item>
         <item quantity="other">%1$d playlist sincronizzate</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
-    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="lyrics_cd_open">Apri testi</string>
+    <string name="playlist_navigation_failed_toast">Impossibile aprire questa playlist al momento.</string>
+    <string name="about_maintainer_role">Manutentore</string>
+    <string name="about_maintainer_detail">Autore del fork e manutentore di FabiPlayer.</string>
 </resources>

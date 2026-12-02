@@ -517,10 +517,10 @@
         <item>移除了主页多余的侧边菜单，使顶部栏更加简洁专注。</item>
         <item>将首次设置的欢迎徽章从“测试版”更新为“稳定版”。</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_nuevas_funciones">New Features</string>
-    <string name="presentation_batch_g_changelog_sec_quitar_no_visibles">Streamlined Interface</string>
-    <string name="presentation_batch_g_changelog_sec_incompatibilidades">Compatibility &amp; Migrations</string>
-    <string name="presentation_batch_g_changelog_sec_performance">Performance &amp; Layout</string>
+    <string name="presentation_batch_g_changelog_sec_nuevas_funciones">新功能</string>
+    <string name="presentation_batch_g_changelog_sec_quitar_no_visibles">界面精简</string>
+    <string name="presentation_batch_g_changelog_sec_incompatibilidades">兼容性与迁移</string>
+    <string name="presentation_batch_g_changelog_sec_performance">性能与布局</string>
     <string-array name="presentation_batch_g_changelog_v087_improvements">
         <item>Songs already written in the configured translation language are now skipped automatically to avoid wasting AI tokens and translation requests.</item>
         <item>Bilingual and multilingual songs now skip only lines that already match your language while translating foreign and mixed lines normally.</item>
@@ -633,28 +633,28 @@
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
-        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
-        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+        <item>全应用支持横屏旋转显示。</item>
+        <item>移除了曲库顶部栏中设置旁的歌词设置快捷按钮。</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_improvements">
-        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
-        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
-        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+        <item>Jellyfin 和 Navidrome 登录页面现已遵循应用内主题模式（浅色/深色）和所选主题预设。</item>
+        <item>统一了 CloudSyncCoordinator 中 Jellyfin 和 Navidrome 的云端同步行为，两者在缓存过期时都会执行完整服务器同步。</item>
+        <item>更新“最近播放”胶囊以遵循应用内深色主题状态，优化了“重复歌曲”底部间距、“快速填充”无障碍标签及 RTL 方向图标。</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_fixes">
-        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
-        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
-        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+        <item>修复了 SyncWorker、CloudSyncCoordinator、MusicService 及云端 API 服务中对 CancellationException 的处理，避免已取消的任务误报失败。</item>
+        <item>从导出的备份中排除了设备专属的备份历史 URI，在 Android 自动备份中排除了 smart_mix DataStore，并确保检查失败时清理临时解密文件。</item>
+        <item>修复了 DelimiterConfigScreen 缺失包声明的问题，本地化了清单中的 Jellyfin/Navidrome 登录页标题，并移除了歌词设置中重复的“沉浸式歌词”开关。</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
-        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
-        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>将 OkHttp 与 Retrofit 提供者整合到 NetworkModule，并为所有网络客户端统一了仅限 HTTPS 的安全校验。</item>
+        <item>在 SyncManager 和 ImageLoader 中注入 WorkManager、DispatcherProvider 与 @AppScope，并移除了废弃的重复备份类、未使用的 UI 组件以及孤立的 AI 设置/Gemini 字符串。</item>
+        <item>完善了西班牙语字符串、本地化更新日志属性引用以及 FabiPlayer 的 CI 密钥库命名。</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
-        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
-        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
-        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+        <item>将搜索缺失歌词与批量翻译歌词迁移至持久后台前台工作器，即使关闭应用也会继续运行。</item>
+        <item>新增显式的“清除”按钮，用于删除并重置应用中存储的所有已下载、已导入和已翻译歌词。</item>
+        <item>将“动画歌词”与模糊强度合并为单个开关与滑块（将模糊设为关闭即可禁用效果）。</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">清理与修复</string>
 </resources>

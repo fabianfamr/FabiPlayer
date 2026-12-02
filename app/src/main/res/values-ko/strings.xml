@@ -385,8 +385,8 @@
     <plurals name="accounts_synced_playlists_count">
         <item quantity="other">동기화된 재생목록 %1$d개</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
-    <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
-    <string name="about_maintainer_role">Maintainer</string>
-    <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
+    <string name="lyrics_cd_open">가사 열기</string>
+    <string name="playlist_navigation_failed_toast">지금은 이 재생목록을 열 수 없습니다.</string>
+    <string name="about_maintainer_role">유지보수자</string>
+    <string name="about_maintainer_detail">FabiPlayer 포크 작성자 및 유지보수자.</string>
 </resources>

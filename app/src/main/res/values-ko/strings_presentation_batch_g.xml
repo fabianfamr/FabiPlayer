@@ -631,28 +631,28 @@
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
-        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
-        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+        <item>앱 전체에서 가로(랜드스케이프) 화면 회전을 활성화했습니다.</item>
+        <item>라이브러리 상단 바의 설정 옆에 있던 가사 설정 바로가기 버튼을 제거했습니다.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_improvements">
-        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
-        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
-        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+        <item>Jellyfin 및 Navidrome 로그인 화면이 이제 앱 내 테마 모드(라이트/다크)와 선택한 테마 프리셋을 따릅니다.</item>
+        <item>CloudSyncCoordinator에서 Jellyfin과 Navidrome의 클라우드 동기화 동작을 통합하여 오래된 경우 둘 다 전체 서버 동기화를 수행합니다.</item>
+        <item>최근 재생 알약이 앱 내 다크 테마 상태를 따르도록 수정하고, 중복 곡 여백, 빠른 채우기 접근성 레이블 및 RTL 방향 아이콘을 개선했습니다.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_fixes">
-        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
-        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
-        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+        <item>SyncWorker, CloudSyncCoordinator, MusicService 및 클라우드 API 서비스에서 CancellationException 처리를 수정하여 취소된 작업이 실패로 보고되지 않도록 했습니다.</item>
+        <item>내보낸 백업에서 기기별 백업 기록 URI를 제외하고, Android 자동 백업에서 smart_mix DataStore를 제외하며, 검사 실패 시 암호화된 임시 백업 파일을 정리하도록 했습니다.</item>
+        <item>DelimiterConfigScreen의 누락된 패키지 선언을 수정하고, 매니페스트의 로그인 액티비티 레이블을 현지화하며, 가사 설정의 중복 몰입형 가사 토글을 제거했습니다.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
-        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
-        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>OkHttp 및 Retrofit 제공자를 NetworkModule로 통합하고 모든 네트워크 클라이언트에 공통 HTTPS 전용 보호를 적용했습니다.</item>
+        <item>SyncManager와 ImageLoader에 WorkManager, DispatcherProvider 및 @AppScope를 주입하고, 사용하지 않는 중복 백업, 미사용 UI 컴포넌트 및 고아 AI/Gemini 문자열을 제거했습니다.</item>
+        <item>스페인어 문자열, 현지화된 변경 로그 속성 참조 및 FabiPlayer CI 키스토어 이름을 업데이트했습니다.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
-        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
-        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
-        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+        <item>누락된 가사 검색 및 일괄 가사 번역을 지속형 백그라운드 포그라운드 워커로 이동하여 앱을 닫아도 계속 실행됩니다.</item>
+        <item>앱에 저장된 모든 다운로드, 가져오기 및 번역된 가사를 삭제하고 초기화하는 명시적 지우기 버튼을 추가했습니다.</item>
+        <item>애니메이션 가사와 흐림 강도를 단일 스위치와 슬라이더로 통합했습니다(흐림을 끔으로 설정하면 효과가 비활성화됩니다).</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">정리 및 수정</string>
 </resources>

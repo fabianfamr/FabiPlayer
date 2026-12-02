@@ -628,28 +628,28 @@
         <item>Improved preference stability and consistency in release builds.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
-        <item>Enabled horizontal (landscape) screen rotation across the application.</item>
-        <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+        <item>Povolené vodorovné (na šírku) otáčanie obrazovky v celej aplikácii.</item>
+        <item>Odstránené tlačidlo skratky nastavení textov vedľa Nastavení v hornej lište knižnice.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_improvements">
-        <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
-        <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>
-        <item>Updated Recently Played pills to follow the in-app dark theme state, improved Duplicate Songs padding and Quick Fill accessibility labels, and aligned RTL directional icons.</item>
+        <item>Prihlasovacie obrazovky Jellyfin a Navidrome teraz rešpektujú režim motívu aplikácie (Svetlý/Tmavý) a vybranú predvoľbu.</item>
+        <item>Zjednotená cloudová synchronizácia Jellyfin a Navidrome v CloudSyncCoordinator tak, aby obaja poskytovatelia vykonali úplnú synchronizáciu pri zastaraní.</item>
+        <item>Pilulky Nedávno prehrané teraz sledujú tmavý motív aplikácie; vylepšené odsadenie Duplicitných skladieb, popisy prístupnosti Quick Fill a smerové ikony RTL.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_fixes">
-        <item>Fixed CancellationException handling in SyncWorker, CloudSyncCoordinator, MusicService, and cloud API services so cancelled jobs no longer report false failures.</item>
-        <item>Excluded device-specific backup history URIs from exported backups, excluded smart_mix DataStore from Android Auto Backup, and ensured encrypted temporary backup files are cleaned up if inspection fails.</item>
-        <item>Fixed missing package declaration in DelimiterConfigScreen, localized Jellyfin/Navidrome login activity labels, and removed the duplicate Immersive Lyrics toggle from Lyrics Settings.</item>
+        <item>Opravené spracovanie CancellationException v SyncWorker, CloudSyncCoordinator, MusicService a cloudových API službách, aby zrušené úlohy nehlásili falošné chyby.</item>
+        <item>Vylúčené URI histórie záloh z exportov, vylúčený DataStore smart_mix z Android Auto Backup a zabezpečené vymazanie dočasných dešifrovaných súborov pri chybe kontroly.</item>
+        <item>Opravená chýbajúca deklarácia balíka v DelimiterConfigScreen, lokalizované popisy prihlásenia v manifeste a odstránený duplicitný prepínač Pohlcujúcich textov.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v093_under_the_hood">
-        <item>Consolidated OkHttp and Retrofit providers into NetworkModule with a shared HTTPS-only guard across all network clients.</item>
-        <item>Injected WorkManager, DispatcherProvider, and @AppScope in SyncManager and ImageLoader, and removed dead duplicate backup, unused UI components, and orphaned AI settings/Gemini strings.</item>
-        <item>Updated Spanish strings, localized changelog property references, and CI keystore naming for FabiPlayer.</item>
+        <item>Zlúčení poskytovatelia OkHttp a Retrofit do NetworkModule so zdieľanou ochranou iba HTTPS pre všetkých sieťových klientov.</item>
+        <item>Injektované WorkManager, DispatcherProvider a @AppScope do SyncManager a ImageLoader; odstránená mŕtva duplicitná záloha, nepoužívané UI komponenty a osirotené reťazce AI/Gemini.</item>
+        <item>Aktualizované španielske reťazce, synchronizovaných všetkých 15 jazykov aplikácie, lokalizované odkazy na vlastnosti changelogu a pomenovanie CI keystore pre FabiPlayer.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v092_improvements">
-        <item>Moved missing lyrics search and bulk lyrics translation to persistent background foreground workers so they keep running even after closing the app.</item>
-        <item>Added an explicit Clear button to delete and reset all downloaded, imported, and translated lyrics stored in the app.</item>
-        <item>Consolidated Animated lyrics and blur intensity into a single switch and slider (setting blur to Off disables the effect).</item>
+        <item>Hľadanie chýbajúcich textov a hromadný preklad presunuté do trvalých pracovníkov na pozadí, ktorí bežia aj po zatvorení aplikácie.</item>
+        <item>Pridané tlačidlo Vymazať na vymazanie a resetovanie všetkých stiahnutých, importovaných a preložených textov v aplikácii.</item>
+        <item>Animované texty a intenzita rozmazania zlúčené do jediného prepínača a posuvníka (Vypnuté efekt vypne).</item>
     </string-array>
-    <string name="presentation_batch_g_changelog_sec_saneamiento">Cleanup &amp; Fixes</string>
+    <string name="presentation_batch_g_changelog_sec_saneamiento">Upratovanie a opravy</string>
 </resources>

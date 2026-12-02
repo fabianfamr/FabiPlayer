@@ -135,5 +135,5 @@
     <string name="presentation_batch_f_tab_icon">Icône</string>
     <string name="presentation_batch_f_tab_image">Image</string>
     <string name="presentation_batch_f_unknown_short">\?</string>
-    <string name="presentation_batch_f_exp_blur_strength_off">Off</string>
+    <string name="presentation_batch_f_exp_blur_strength_off">Désactivé</string>
 </resources>
