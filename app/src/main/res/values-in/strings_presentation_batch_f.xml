@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Lepas seret</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Seberapa mengembang panel sebelum komponen yang ditunda menjadi terlihat.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Ambang batas ekspansi</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Menerapkan efek buram depth-of-field pada lirik yang tidak aktif.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Efek Buram Lirik</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Placeholder muncul setelah lipatan %1$d%%</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Tunda kontrol putar/jeda, cari, dan favorit.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Kontrol pemutaran</string>

@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">إفلات السحب</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">مدى التمدد المطلوب للوحة قبل أن تصبح المكونات المؤجلة مرئية.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">عتبة التمدد</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">يطبق تمويهاً لعمق الحقل على الكلمات غير النشطة حالياً.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">تأثير تمويه كلمات الأغاني (Blur)</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">تظهر العناصر النائبة بعد طي بنسبة %1$d%%</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">تأخير أزرار التشغيل/الإيقاف المؤقت، التقديم، وعناصر الإعجاب.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">عناصر التحكم في التشغيل</string>

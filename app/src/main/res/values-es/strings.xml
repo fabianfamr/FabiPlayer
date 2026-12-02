@@ -28,7 +28,6 @@
     <string name="album_id_not_found">ID de álbum no encontrado</string>
     <string name="album_not_found">Álbum no encontrado</string>
     <string name="all_files_access_title">Permiso especial requerido</string>
-    <string name="app_name_change_title">Cambio de nombre de la app</string>
     <string name="artist_id_not_found">ID de artista no encontrado</string>
     <string name="artist_picker_count_multiple">%1$d artistas</string>
     <string name="artist_picker_count_single">1 artista</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Cierre forzado de prueba provocado desde las Opciones de Desarrollador - Esto es intencionado para probar el sistema de informe de errores.</string>
     <string name="disc_number_header">Disco %d</string>
     <string name="dismiss">Descartar</string>
-    <string name="do_not_show_again">No volver a mostrar</string>
     <string name="duplicates_group_count">%1$d copias</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">No se encontraron pistas duplicadas.</string>
@@ -124,7 +122,7 @@
     <string name="player_all_songs_already_in_favorites">Todas las canciones ya están en favoritos</string>
     <string name="player_batch_delete_files_deleted_skipped_format">%1$d archivos eliminados (%2$d omitidos - reproduciéndose)</string>
     <string name="player_batch_delete_partial_format">%1$d de %2$d archivos eliminados</string>
-    <string name="player_batch_genre_updated_all">¡Se han actualizado correctamente %1$d canciones!</string>
+    <string name="player_batch_genre_updated_all">Se han actualizado correctamente %1$d canciones.</string>
     <string name="player_batch_genre_updated_partial">Se han actualizado %1$d canciones. Fallaron: %2$d</string>
     <string name="player_cannot_delete_currently_playing">No se puede eliminar la canción que se está reproduciendo actualmente</string>
     <string name="player_could_not_add_albums_next">No se pudieron añadir los álbumes seleccionados a continuación</string>
@@ -159,7 +157,6 @@
     <string name="player_only_first_n_albums_queued">Solo se han puesto en cola los primeros %1$d álbumes</string>
     <string name="player_permission_denied_edit_files">Permiso denegado – no se pueden editar archivos</string>
     <string name="player_permission_denied_edit_this_file">Permiso denegado – no se puede editar este archivo</string>
-    <string name="player_permission_denied_save_lyrics">Permiso denegado – no se pueden guardar letras</string>
     <string name="player_playback_stopped_eot">Reproducción detenida: %1$s finalizó (fin de pista).</string>
     <string name="player_queue_name_selected_albums">Álbumes seleccionados</string>
     <string name="player_share_zip_failed_format">Error al compartir: %1$s</string>
@@ -185,7 +182,6 @@
     <string name="save_synced_lyrics">Sincronizada (con marcas de tiempo)</string>
     <string name="search">Buscar</string>
     <string name="search_lyrics_online_prompt">¿Te gustaría buscar letras en línea?</string>
-    <string name="searched_for_x_format">Se buscó \"%s\"</string>
     <string name="searching_lyrics">Buscando letras…</string>
     <string name="setcat_find_duplicates_subtitle">Analiza tu biblioteca en busca de pistas que aparecen más de una vez.</string>
     <string name="setcat_find_duplicates_title">Buscar pistas duplicadas</string>
@@ -231,7 +227,6 @@
     <string name="widget_bar_4x1_desc">Barra de reproductor compacta</string>
     <string name="widget_control_4x2_desc">Controles completos con aleatorio y repetición</string>
     <string name="widget_grid_2x2_desc">Reproductor cuadrado minimalista</string>
-    <string name="app_name_change_message">Esta app ahora es FabiPlayer. ¡Sigue escuchando!</string>
     <string name="all_files_access_description">Para editar los metadatos de las canciones (archivos .mp3), FabiPlayer necesita un acceso especial a todos los archivos. Esto nos permite modificar las etiquetas de las pistas directamente. Concede este permiso en la siguiente pantalla para habilitar la edición de metadatos.</string>
     <string name="cloud_download_action">Descargar</string>
     <string name="cloud_download_queued">En cola</string>
@@ -268,7 +263,7 @@
     <string name="cloud_playlist_download">Descargar lista de reproducción</string>
 
     <!-- Importación y traducción de letras -->
-    <string name="lyrics_imported_success">¡Letras importadas con éxito!</string>
+    <string name="lyrics_imported_success">Letras importadas correctamente.</string>
     <string name="lyrics_import_no_song">Ninguna canción seleccionada para importar letras.</string>
     <string name="lyrics_import_read_error">Error al leer el archivo.</string>
     <string name="lyrics_import_error_unsupported_extension">Solo se admiten archivos de letras .lrc y .ttml.</string>
@@ -406,7 +401,6 @@
     <string name="cloud_download_saved_and_exported">Pista guardada sin conexión y exportada</string>
     <string name="cloud_download_saved_export_failed">Pista guardada sin conexión, pero falló la exportación</string>
     <string name="cloud_download_saved_offline">Pista guardada para reproducción sin conexión</string>
-    <string name="lyrics_cd_open">Abrir letras</string>
     <string name="metadata_error_source_not_editable">Esta fuente de canción no admite la edición de metadatos.</string>
     <string name="about_maintainer_role">Mantenedor</string>
     <string name="about_maintainer_detail">Autor del fork y mantenedor de FabiPlayer.</string>

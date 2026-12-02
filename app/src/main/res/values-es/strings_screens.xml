@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">Bibliotecas</string>
     <string name="licenses_tab_fonts">Fuentes</string>
     <string name="licenses_tab_contributors">Colaboradores</string>
-    <string name="navigation_rail_expand">Expandir navegación</string>
-    <string name="navigation_rail_collapse">Contraer navegación</string>
     <string name="licenses_tab_data">Datos</string>
     <string name="licenses_tab_raw_notice">Aviso original</string>
     <string name="licenses_search_placeholder">Buscar bibliotecas o licencias…</string>
@@ -148,7 +146,7 @@
     <string name="crash_report_share_chooser">Compartir informe de error</string>
     <string name="crash_report_stack_preview_label">Pila de llamadas (vista previa):</string>
     <string name="crash_report_subtitle">La app se cerró en la última sesión. Ayúdanos a solucionarlo compartiendo el informe de error.</string>
-    <string name="crash_report_title">¡Vaya! Algo salió mal</string>
+    <string name="crash_report_title">Error inesperado en la aplicación</string>
     <string name="customize_corner_radius">Personalizar radio de esquinas</string>
     <string name="dash_action_disconnect">Desconectar</string>
     <string name="dash_action_sync">Sincronizar</string>
@@ -203,7 +201,7 @@
     <string name="error_share_song_format">No se pudo compartir la canción: %1$s</string>
     <string name="genre_quick_fill">Rellenar género rápido</string>
     <string name="home_empty_placeholder_refresh">Actualizar</string>
-    <string name="home_empty_placeholder_title">Aun no hay datos para mostrar</string>
+    <string name="home_empty_placeholder_title">Aún no hay datos para mostrar</string>
     <string name="home_your_mix_title">Tu\nMix</string>
     <string name="mashup_cd_play_pause">Reproducir/Pausa</string>
     <string name="nav_error_genre_id_missing">Error: falta el ID del género</string>
@@ -221,14 +219,12 @@
     <string name="search_try_different_or_filters">Prueba otro término o revisa los filtros.</string>
     <string name="search_filter_all">Todos</string>
     <string name="setup_all_set_body">Ya puedes disfrutar de tu música.</string>
-    <string name="setup_all_set_title">¡Todo listo!</string>
+    <string name="setup_all_set_title">Configuración completada</string>
     <string name="setup_app_navigation_subtitle">Elige el estilo de la barra inferior.</string>
     <string name="setup_app_navigation_title">Navegación de la app</string>
     <string name="setup_backup_created_format">Creada el %1$s</string>
     <string name="setup_backup_from_version">Copia desde %1$s</string>
     <string name="setup_backup_have_title">¿Tienes una copia de seguridad?</string>
-    <string name="setup_beta_label">Beta</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">Comprobando copia de seguridad…</string>
     <string name="setup_choose_folders_ignore">Elegir carpetas a ignorar</string>
     <string name="setup_compact_mode">Modo compacto</string>
@@ -248,7 +244,7 @@
     <string name="setup_import_backup">Importar copia</string>
     <string name="setup_inspecting_backup">Inspeccionando copia</string>
     <string name="setup_intro_body">Vamos a dejar todo listo para ti.</string>
-    <string name="setup_lets_go">¡Vamos!</string>
+    <string name="setup_lets_go">Comenzar</string>
     <string name="setup_library_layout_footer">Puedes cambiarlo después en Ajustes &gt; Apariencia &gt; Navegación de la biblioteca.</string>
     <string name="setup_library_layout_subtitle">Elige cómo quieres navegar por tu biblioteca.</string>
     <string name="setup_library_layout_title">Disposición de la biblioteca</string>
@@ -265,7 +261,6 @@
     <string name="setup_permission_media_title">Permiso de medios</string>
     <string name="setup_permission_notifications_description">Activa las notificaciones para controlar la música desde la pantalla de bloqueo y el panel.</string>
     <string name="setup_permission_notifications_title">Notificaciones</string>
-    <string name="setup_preview_songs_label">Canciones</string>
     <string name="setup_recommended">Recomendado</string>
     <string name="setup_restore_backup_subtitle">Revisa qué quieres importar antes de terminar la configuración.</string>
     <string name="setup_restore_backup_title">Restaurar copia</string>
@@ -307,7 +302,7 @@
     <string name="word_delimiter_toast_invalid">Ya existe o no es válido</string>
     <string name="word_delimiter_toast_reset">Delimitadores de palabra restablecidos</string>
     <string name="word_delimiters_screen_title">Delimitadores de palabra</string>
-    <string name="easter_egg_thank_you">¡Gracias por usar FabiPlayer!</string>
+    <string name="easter_egg_thank_you">Gracias por usar FabiPlayer.</string>
     <string name="setup_external_services_subtitle">FabiPlayer funciona sin conexión por defecto. Activa solo las búsquedas que quieras.</string>
     <string name="setup_permission_media_description">FabiPlayer necesita acceso a tus archivos de audio para crear tu biblioteca de música.</string>
     <string name="setup_permission_alarms_description">Opcional, pero recomendado si usas el temporizador de apagado y quieres que FabiPlayer detenga la reproducción justo a tiempo.</string>

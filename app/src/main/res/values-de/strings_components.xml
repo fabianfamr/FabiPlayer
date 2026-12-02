@@ -86,7 +86,6 @@
     <string name="error_name_empty">Name darf nicht leer sein</string>
     <string name="folder_state_excluded">Ausgeschlossen</string>
     <string name="folder_state_included">Eingeschlossen</string>
-    <string name="home_option_dj_mashup">DJ Mashup</string>
     <string name="lyrics_more_adjust_sync">Sync anpassen</string>
     <string name="lyrics_more_alignment">Ausrichtung</string>
     <string name="lyrics_more_appearance">Darstellung</string>
@@ -107,7 +106,6 @@
         <item quantity="other">%1$d GENRES</item>
     </plurals>
     <string name="multi_selection_genres_queue_hint">Führe Stapelaktionen für alle Songs in diesen Genres aus.</string>
-    <string name="multi_selection_selected">ausgewählt</string>
     <plurals name="multi_selection_songs_count_upper">
         <item quantity="one">%1$d SONG</item>
         <item quantity="other">%1$d SONGS</item>
@@ -172,11 +170,8 @@
     <string name="song_info_tone_success">\"%1$s\" wurde als %2$s festgelegt</string>
     <string name="widget_album_art">Cover</string>
     <string name="widget_album_art_placeholder">Cover-Platzhalter</string>
-    <string name="widget_preview_artist">Künstler</string>
-    <string name="widget_preview_song_title">Songtitel</string>
     <string name="widget_tap_to_open">Antippen zum Öffnen</string>
     <string name="widget_tap_to_play">Antippen zum Abspielen</string>
-    <string name="widget_wavy_progress_bar_desc">Fortschrittsbalken, %1$d Prozent</string>
     <string name="song_info_tone_picker_body">Wähle aus, wo FabiPlayer diesen Sound installieren soll.</string>
     <string name="song_info_ringtone_permission_prompt">Aktiviere „Systemeinstellungen ändern“ und kehre dann zu FabiPlayer zurück, damit der Vorgang automatisch abgeschlossen wird.</string>
     <string name="edit_song_custom_metadata_heading">Optionale Metadaten</string>

@@ -47,7 +47,7 @@
     <string name="presentation_batch_b_remove_songs">Quitar canciones</string>
     <string name="presentation_batch_b_rename_playlist_dialog_title">Renombrar lista</string>
     <string name="presentation_batch_b_reorder">Reordenar</string>
-    <string name="presentation_batch_b_reorder_song">Reorder canción</string>
+    <string name="presentation_batch_b_reorder_song">Reordenar canción</string>
     <string name="presentation_batch_b_reorder_songs">Reordenar canciones</string>
     <string name="presentation_batch_b_search_songs_label">Buscar canciones</string>
     <string name="presentation_batch_b_select_a_genre">Selecciona un género</string>

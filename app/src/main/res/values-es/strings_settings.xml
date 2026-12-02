@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">Quitar del historial</string>
     <string name="cd_select_all">Seleccionar todo</string>
     <string name="confirm">Confirmar</string>
-    <string name="dialog_cannot_undo">Esta acción no se puede deshacer.</string>
     <string name="dialog_palette_progress_format">%1$d de %2$d completados</string>
     <string name="dialog_palette_regenerate_failed">No se pudo regenerar la paleta para %1$s</string>
     <string name="dialog_palette_regenerated">Paleta regenerada para %1$s</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">Esto borrará la caché de estadísticas y forzará un recálculo a partir del historial de la base de datos.</string>
     <string name="dialog_regenerate_stats_title">¿Regenerar estadísticas?</string>
     <string name="dialog_regenerating_palettes_title">Regenerando paletas de álbum…</string>
-    <string name="dialog_reset_lyrics_title">¿Restablecer letras importadas?</string>
     <string name="import_backup_hint">Selecciona un archivo de copia de seguridad .pxpl para inspeccionarlo. Elegirás qué secciones restaurar en el siguiente paso.</string>
     <string name="import_backup_toolbar_title">Importar copia</string>
     <string name="import_browse_file">Buscar archivo</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">Predeterminado</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Tema de la app</string>
-    <string name="setcat_application">Aplicación</string>
     <string name="setcat_artists_subtitle">Análisis de varios artistas y organización.</string>
     <string name="setcat_group_local_albums_by_title">Agrupar álbumes locales por título</string>
     <string name="setcat_group_local_albums_by_title_subtitle">Combina las pistas locales con el mismo título de álbum, aunque sus artistas del álbum sean distintos. También puede combinar álbumes no relacionados que tengan el mismo título.</string>
@@ -178,7 +175,6 @@
     <string name="setcat_lyrics_font_size_title">Tamaño de las letras</string>
     <string name="setcat_lyrics_font_size_subtitle">Tamaño del texto para letras sincronizadas y sin sincronizar</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Activa Letras animadas arriba para usar este efecto.</string>
     <string name="setcat_maintenance">Mantenimiento</string>
     <string name="setcat_min_song_duration">Duración mínima de canción</string>
     <string name="setcat_min_tracks_per_album">Número mínimo de pistas por álbum</string>
@@ -218,8 +214,6 @@
     <string name="setcat_replaygain_enable_subtitle">Normalizar el volumen usando metadatos ReplayGain de los archivos.</string>
     <string name="setcat_replaygain_enable_title">Activar ReplayGain</string>
     <string name="setcat_replaygain_section">Normalización de volumen (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">Eliminar de la base de datos todas las letras importadas.</string>
-    <string name="setcat_reset_imported_lyrics_title">Restablecer letras importadas</string>
     <string name="setcat_restore_backup_section">Restaurar copia</string>
     <string name="setcat_select_export">Seleccionar y exportar</string>
     <string name="setcat_select_restore">Seleccionar y restaurar</string>
@@ -266,8 +260,6 @@
     <string name="settings_category_device_capabilities_title">Capacidades del dispositivo</string>
     <string name="settings_category_equalizer_subtitle">Ajusta frecuencias y preajustes</string>
     <string name="settings_category_equalizer_title">Ecualizador</string>
-    <string name="cd_show_api_key">Mostrar clave API</string>
-    <string name="cd_hide_api_key">Ocultar clave API</string>
     <string name="settings_category_library_subtitle">Carpetas, actualizar biblioteca y opciones de análisis</string>
     <string name="settings_category_library_title">Gestión de música</string>
     <string name="settings_category_playback_subtitle">Comportamiento de audio, fundido cruzado y reproducción en segundo plano</string>
@@ -290,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">Acerca de FabiPlayer</string>
     <string name="updates_title">Actualizaciones</string>
     <string name="updates_settings_subtitle">Comprobación de versiones y canal de lanzamiento</string>
-    <string name="updates_check_row_title">Buscar actualizaciones</string>
     <string name="updates_installed_version">Instalada: %1$s</string>
     <string name="updates_channel_stable">Estable</string>
     <string name="updates_channel_alpha">Alpha</string>
@@ -334,7 +325,6 @@
     <string name="updates_switch_step_download_alpha">2. Descarga el APK %1$s.</string>
     <string name="updates_switch_step_uninstall">3. Desinstala esta app, instala la nueva compilación y restaura tu copia de seguridad.</string>
     <string name="updates_switch_action_backup">Crear copia</string>
-    <string name="updates_switch_action_open_fdroid">Abrir página de GitHub</string>
     <string name="updates_switch_action_download">Descargar APK</string>
     <string name="updates_switch_action_uninstall">Desinstalar</string>
     <string name="updates_switch_action_close">Cerrar</string>

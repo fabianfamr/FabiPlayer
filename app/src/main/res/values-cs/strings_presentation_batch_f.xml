@@ -84,8 +84,6 @@
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">Nastavení načítání rozhraní přehrávače</string>
     <string name="presentation_batch_f_exp_animated_lyrics_title">Animované texty skladeb</string>
     <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Přidává plynulé pružné posouvání, přiblížení aktivního řádku a efekty hloubky pro synchronizované texty.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Rozostření textu skladby</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Rozostří neaktivní řádky textu.</string>
     <string name="presentation_batch_f_exp_blur_strength">Síla rozostření</string>
     <string name="presentation_batch_f_exp_blur_strength_subtitle">Upravte intenzitu rozostření.</string>
     <string name="presentation_batch_f_exp_blur_strength_value">%1$.1f×</string>

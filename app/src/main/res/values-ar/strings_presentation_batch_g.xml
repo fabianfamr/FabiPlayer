@@ -69,10 +69,6 @@
     <string name="presentation_batch_g_album_sel_limit">الحد الأقصى: %1$d ألبومات لكل تحديد.</string>
     <string name="presentation_batch_g_album_sel_queue_hint">ميزة (إضافة للقائمة وتشغيل) تحترم ترتيب تحديدك تماماً.</string>
     <string name="presentation_batch_g_album_sel_selected">محدد</string>
-    <string name="presentation_batch_g_app_tagline">مشغل موسيقى</string>
-    <string name="sidebar_edit_shortcuts">تعديل الاختصارات</string>
-    <string name="sidebar_shortcuts_dialog_title">اختصارات الشريط الجانبي</string>
-    <string name="sidebar_open">فتح القائمة</string>
     <string name="presentation_batch_g_artist_cd_configure">تكوين</string>
     <string name="presentation_batch_g_artist_ex_1_in">\"Artist1/Artist2\"</string>
     <string name="presentation_batch_g_artist_ex_1_out">Artist1، Artist2</string>
@@ -359,7 +355,6 @@
     <string name="presentation_batch_g_streaming_subtitle">بث الموسيقى مباشرة من حساباتك السحابية</string>
     <string name="presentation_batch_g_streaming_title">البث السحابي</string>
     <string name="presentation_batch_g_sync_percent">%1$d%%</string>
-    <string name="presentation_batch_g_topbar_build_debug">تصحيح</string>
     <string name="presentation_batch_g_topbar_build_stable">مستقر</string>
     <string name="presentation_batch_g_topbar_cd_changelog">سجل التغييرات</string>
     <string name="presentation_batch_g_yes">نعم</string>

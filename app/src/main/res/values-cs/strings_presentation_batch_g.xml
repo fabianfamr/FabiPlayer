@@ -169,7 +169,6 @@
     <string name="presentation_batch_g_artist_rescan_scanning">Prohledávání…</string>
     <string name="presentation_batch_g_artist_rescan">Znovu prohledat</string>
     <string name="presentation_batch_g_topbar_build_stable">Stabilní</string>
-    <string name="presentation_batch_g_topbar_build_debug">Ladicí verze</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Přehled změn</string>
     <string name="presentation_batch_g_lyrics_mode_synced">Synchronizovaný</string>
     <string name="presentation_batch_g_lyrics_mode_static">Statický</string>
@@ -306,10 +305,6 @@
     <string name="presentation_batch_g_album_sel_selected">vybráno</string>
     <string name="presentation_batch_g_album_sel_queue_hint">Přehrávání i zařazení do fronty se řídí pořadím výběru.</string>
     <string name="presentation_batch_g_album_sel_limit">Limit na výběr: %1$d</string>
-    <string name="presentation_batch_g_app_tagline">Hudební přehrávač</string>
-    <string name="sidebar_edit_shortcuts">Upravit zkratky</string>
-    <string name="sidebar_shortcuts_dialog_title">Zkratky v postranní liště</string>
-    <string name="sidebar_open">Otevřít nabídku</string>
     <string name="presentation_batch_g_brick_high">REKORD %1$d</string>
     <string name="presentation_batch_g_brick_cd_close">Zavřít</string>
     <string name="presentation_batch_g_brick_stat_score">SKÓRE</string>

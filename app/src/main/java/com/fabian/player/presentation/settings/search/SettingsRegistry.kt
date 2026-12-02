@@ -327,7 +327,7 @@ object SettingsRegistry {
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,
-                keywordsStatic = listOf("ai", "translate", "translation", "gemini", "romanization", "japanese", "traducción", "ia"),
+                keywordsStatic = listOf("translate", "translation", "romanization", "japanese", "traducción"),
                 getValue = { it.autoTranslateLyricsEnabled },
                 onToggle = { viewModel, checked -> viewModel.setAutoTranslateLyricsEnabled(checked) }
             ),
@@ -373,7 +373,7 @@ object SettingsRegistry {
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras", "ia")
+                keywordsStatic = listOf("translate all", "batch translate", "traducir todas", "letras")
             ),
             SettingSpec(
                 id = "lyrics_source_priority",

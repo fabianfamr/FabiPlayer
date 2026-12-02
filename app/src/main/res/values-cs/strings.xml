@@ -1,8 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_change_title">Změna názvu aplikace</string>
-    <string name="app_name_change_message">Aplikace se teď jmenuje FabiPlayer. Příjemný poslech!</string>
-    <string name="do_not_show_again">Znovu nezobrazovat</string>
     <string name="dismiss">Zavřít</string>
     <string name="all_files_access_title">Je potřeba zvláštní oprávnění</string>
     <string name="all_files_access_description">K úpravě metadat skladeb v souborech MP3 potřebuje FabiPlayer přístup ke všem souborům. Díky tomu může zapisovat metadata přímo do skladeb. Povolte přístup na další obrazovce.</string>
@@ -45,7 +42,6 @@
     <string name="lyrics_server_error">Chyba serveru (kód %d). Zkuste to později.</string>
     <string name="lyrics_remote_disabled">Online texty skladeb jsou v nastavení vypnuté.</string>
     <string name="found_n_matches_format">Počet nalezených shod: %d</string>
-    <string name="searched_for_x_format">Hledaný výraz: „%s“</string>
     <string name="searching_lyrics">Vyhledávání textu skladby…</string>
     <string name="lyrics_already_available">Text je už k dispozici. Vyhledávání na internetu bylo přeskočeno.</string>
     <string name="lyrics_embedded_already_available">Skladba už obsahuje vložený text. Vyhledávání na internetu bylo přeskočeno.</string>
@@ -165,7 +161,6 @@
     <string name="player_delete_file_not_found">Soubor se nepodařilo najít nebo smazat</string>
     <string name="player_deletion_cancelled">Mazání bylo zrušeno</string>
     <string name="player_permission_denied_edit_files">Soubory nelze upravit bez oprávnění</string>
-    <string name="player_permission_denied_save_lyrics">Text skladby nelze uložit bez oprávnění</string>
     <string name="player_permission_denied_edit_this_file">Tento soubor nelze upravit bez oprávnění</string>
     <string name="metadata_updated_successfully">Metadata byla aktualizována</string>
     <string name="metadata_edit_write_interrupted">Ukládání bylo přerušeno. Úplná kopie zůstala zachována a skladba se obnoví později.</string>
@@ -391,7 +386,6 @@
         <item quantity="many">%1$d synchronizovaného playlistu</item>
         <item quantity="other">%1$d synchronizovaných playlistů</item>
     </plurals>
-    <string name="lyrics_cd_open">Otevřít text</string>
     <string name="playlist_navigation_failed_toast">Tento playlist se teď nepodařilo otevřít.</string>
     <string name="about_maintainer_role">Správce</string>
     <string name="about_maintainer_detail">Autor forku a správce FabiPlayeru.</string>

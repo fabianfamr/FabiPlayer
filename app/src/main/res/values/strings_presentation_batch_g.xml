@@ -186,7 +186,6 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string name="presentation_batch_g_artist_rescan_scanning">Scanning…</string>
     <string name="presentation_batch_g_artist_rescan">Rescan</string>
     <string name="presentation_batch_g_topbar_build_stable">Stable</string>
-    <string name="presentation_batch_g_topbar_build_debug">Debug</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Changelog</string>
     <string name="presentation_batch_g_lyrics_mode_synced">Synced</string>
     <string name="presentation_batch_g_lyrics_mode_static">Static</string>
@@ -327,10 +326,6 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string name="presentation_batch_g_album_sel_queue_hint">Queue + play respects your selection order.</string>
     <string name="presentation_batch_g_album_sel_limit">Limit: %1$d albums per selection.</string>
     <string name="presentation_batch_g_app_name" translatable="false">FabiPlayer</string>
-    <string name="presentation_batch_g_app_tagline">Music Player</string>
-    <string name="sidebar_edit_shortcuts">Edit shortcuts</string>
-    <string name="sidebar_shortcuts_dialog_title">Sidebar shortcuts</string>
-    <string name="sidebar_open">Open menu</string>
     <string name="presentation_batch_g_brick_high">HIGH %1$d</string>
     <string name="presentation_batch_g_brick_cd_close">Close</string>
     <string name="presentation_batch_g_brick_stat_score">SCORE</string>
@@ -512,14 +507,14 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Updated the in-app changelog with recent releases and fixes.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v072_improvements">
-        <item>Translated lyrics and AI translation preferences now persist reliably across app restarts and track changes.</item>
+        <item>Translated lyrics and translation preferences now persist reliably across app restarts and track changes.</item>
         <item>Multi-selection bottom sheets now use proper singular and plural grammar across all 15 supported languages.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Completed string localization across screens, dialogs, and error messages.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v087_improvements">
-        <item>Songs already written in the configured translation language are now skipped automatically to avoid wasting AI tokens and translation requests.</item>
+        <item>Songs already written in the configured translation language are now skipped automatically to avoid unnecessary translation requests.</item>
         <item>Bilingual and multilingual songs now skip only lines that already match your language while translating foreign and mixed lines normally.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
@@ -541,12 +536,12 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Added strict synced-only filtering across BatchLyricsManager and LyricsRepositoryImpl, unified synced duration tolerance, and aggregated parallel LRCLIB search strategies before ranking.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v084_improvements">
-        <item>Improved AI and automatic lyrics translation reliability so repeated translations keep working without hitting sudden rate blocks.</item>
+        <item>Improved automatic lyrics translation reliability so repeated translations keep working without hitting sudden rate blocks.</item>
         <item>Bilingual and multilingual songs now translate every language present in the lyrics, both across different lines and within mixed-language lines.</item>
         <item>Manual "Translate" and "Re-translate" actions now refresh stale cached translations properly.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
-        <item>Added request deduplication, paced retries, Gemini model fallback, and multi-endpoint rotation for lyrics translation.</item>
+        <item>Added request deduplication, paced retries, and multi-endpoint rotation for lyrics translation.</item>
         <item>Added script-level segmentation and clause checks to preserve natural phonetics and translate mixed-language lines accurately.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v083_improvements">
@@ -591,7 +586,7 @@ Backslash (\) can be used to escape character delimiters.</string>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v070_whats_new">
         <item>Completed the rebrand to FabiPlayer (com.fabian.player) with GitHub Releases update channels.</item>
-        <item>Added line-by-line AI lyrics translation and phonetic pronunciation across supported target languages.</item>
+        <item>Added line-by-line lyrics translation and phonetic pronunciation across supported target languages.</item>
         <item>Enabled smooth app-wide album art theme transitions with configurable duration in Appearance settings.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v070_improvements">
@@ -649,7 +644,17 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
-    <!-- 0.9.2 -->
+    <!-- 0.9.4 -->
+    <string-array name="presentation_batch_g_changelog_v094_improvements">
+        <item>Mixed-language lyrics now translate full lines in context before segment fallback, preventing fragmented translations and untranslated phrases.</item>
+        <item>Cleaned up unused and obsolete AI strings and refined wording across English and Spanish resources for clarity and consistency.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v094_fixes">
+        <item>Fixed spacing, mid-line capitalization, conjunctive particle attachment (such as shite), and Spanish semivowel over-conversion in mixed-script Japanese and Korean romanization.</item>
+        <item>Corrected Spanish typos and untranslated entries across screens and settings.</item>
+    </string-array>
+
+    <!-- 0.9.3 -->
     <string-array name="presentation_batch_g_changelog_v093_improvements">
         <item>Jellyfin and Navidrome login screens now respect the in-app theme mode (Light/Dark) and selected theme preset.</item>
         <item>Unified Jellyfin and Navidrome cloud sync behavior in CloudSyncCoordinator so both providers perform full server syncs when stale.</item>

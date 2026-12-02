@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">إزالة من السجل</string>
     <string name="cd_select_all">تحديد الكل</string>
     <string name="confirm">تأكيد</string>
-    <string name="dialog_cannot_undo">لا يمكن التراجع عن هذا الإجراء لاحقاً.</string>
     <string name="dialog_palette_progress_format">اكتمل %1$d من أصل %2$d</string>
     <string name="dialog_palette_regenerate_failed">تعذر إعادة توليد لوحة الألوان لـ %1$s</string>
     <string name="dialog_palette_regenerated">تم إعادة توليد لوحة الألوان لـ %1$s</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">سيؤدي هذا إلى مسح ذاكرة التخزين المؤقت للإحصاءات وفرض إعادة الحساب من سجل قاعدة البيانات.</string>
     <string name="dialog_regenerate_stats_title">إعادة توليد الإحصائيات؟</string>
     <string name="dialog_regenerating_palettes_title">جاري إعادة توليد لوحات ألوان الألبومات…</string>
-    <string name="dialog_reset_lyrics_title">إعادة تعيين كلمات الأغاني المستوردة؟</string>
     <string name="import_backup_hint">اختر ملف نسخة احتياطية بصيغة .pxpl لفحصه. ستتمكن من اختيار الأقسام المراد استعادتها في الخطوة التالية.</string>
     <string name="import_backup_toolbar_title">استيراد نسخة احتياطية</string>
     <string name="import_browse_file">تصفح لاختيار الملف</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">الافتراضي</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">مظهر التطبيق</string>
-    <string name="setcat_application">التطبيق</string>
     <string name="setcat_artists_subtitle">خيارات تنظيم وتحليل البيانات للفنانين المتعددين.</string>
     <string name="setcat_group_local_albums_by_title">تجميع الألبومات المحلية حسب العنوان</string>
     <string name="setcat_group_local_albums_by_title_subtitle">دمج المقاطع المحلية التي تحمل عنوان الألبوم نفسه حتى إذا اختلف فنانو الألبوم. قد يؤدي هذا أيضًا إلى دمج ألبومات غير مرتبطة تحمل العنوان نفسه.</string>
@@ -215,15 +212,12 @@
     <string name="setcat_replaygain_enable_subtitle">تثبيت وموازنة مستويات الصوت تلقائياً باستخدام بيانات ReplayGain الوصفية المرفقة بالملفات.</string>
     <string name="setcat_replaygain_enable_title">تفعيل ميزة ReplayGain</string>
     <string name="setcat_replaygain_section">موازنة مستوى الصوت (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">حذف جميع كلمات الأغاني المستوردة من قاعدة البيانات.</string>
     <string name="setcat_lyrics_title">كلمات الأغاني</string>
     <string name="setcat_lyrics_subtitle">حجم النص والتمويه ومصادر كلمات الأغاني</string>
     <string name="setcat_lyrics_readability_section">سهولة القراءة والحركة</string>
     <string name="setcat_lyrics_font_size_title">حجم كلمات الأغاني</string>
     <string name="setcat_lyrics_font_size_subtitle">حجم النص للكلمات المتزامنة والعادية</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">فعّل كلمات الأغاني المتحركة أعلاه لاستخدام هذا التأثير.</string>
-    <string name="setcat_reset_imported_lyrics_title">إعادة تعيين الكلمات المستوردة</string>
     <string name="setcat_restore_backup_section">استعادة النسخة الاحتياطية</string>
     <string name="setcat_select_export">تحديد وتصدير</string>
     <string name="setcat_select_restore">تحديد واستعادة</string>
@@ -288,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">حول FabiPlayer</string>
     <string name="updates_title">التحديثات</string>
     <string name="updates_settings_subtitle">فحص الإصدارات وقناة الإصدار</string>
-    <string name="updates_check_row_title">التحقق من وجود تحديثات</string>
     <string name="updates_installed_version">المثبّت: %1$s</string>
     <string name="updates_channel_stable">مستقر</string>
     <string name="updates_channel_alpha">ألفا</string>
@@ -363,8 +356,6 @@
     <string name="playback_speed_custom_supporting">من %1$s× إلى %2$s×، بحد أقصى منزلتين عشريتين</string>
     <string name="playback_speed_custom_error">أدخل سرعة من %1$s× إلى %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="cd_hide_api_key">إخفاء مفتاح API</string>
-    <string name="cd_show_api_key">إظهار مفتاح API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">الانتظار قبل التغيير</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay_desc">ينتظر المدة المحددة قبل تطبيق الألوان الجديدة، وهو مثالي عند تخطي المقاطع بسرعة.</string>
     <string name="setcat_global_now_playing_theme_transition_mode_desc">اختر ما إذا كانت ألوان التطبيق تتغير تدريجيًا خلال الوقت المحدد أو تنتظر حتى ينقضي.</string>
@@ -380,7 +371,6 @@
     <string name="setcat_system_font_title">استخدام خط النظام</string>
     <string name="updates_channel_stable_description">إصدارات مختبرة منشورة على GitHub.</string>
     <string name="updates_channel_stable_source">مستقر · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">فتح صفحة GitHub</string>
     <string name="updates_switch_dialog_body">تأتي الإصدارات المستقرة وalpha من GitHub Releases. إذا كانت موقّعة بمفاتيح مختلفة، فلن يتمكن Android من تحديث أحدهما بالآخر. يؤدي إلغاء التثبيت إلى حذف بيانات التطبيق، لذا أنشئ نسخة احتياطية أولًا.</string>
     <string name="updates_switch_step_download_stable">2. نزّل ملف APK المستقر من GitHub Releases.</string>
 </resources>

@@ -86,7 +86,6 @@
     <string name="error_name_empty">이름은 비워둘 수 없습니다</string>
     <string name="folder_state_excluded">제외됨</string>
     <string name="folder_state_included">포함됨</string>
-    <string name="home_option_dj_mashup">DJ 매시업</string>
     <string name="lyrics_more_adjust_sync">동기화 조정</string>
     <string name="lyrics_more_alignment">정렬</string>
     <string name="lyrics_more_appearance">디자인</string>
@@ -105,7 +104,6 @@
         <item quantity="other">장르 %1$d개</item>
     </plurals>
     <string name="multi_selection_genres_queue_hint">이 장르에 속한 모든 곡에 대해 일괄 작업을 수행합니다.</string>
-    <string name="multi_selection_selected">선택됨</string>
     <plurals name="multi_selection_songs_count_upper">
         <item quantity="other">곡 %1$d개</item>
     </plurals>
@@ -169,11 +167,8 @@
     <string name="song_info_tone_success">\"%1$s\"을(를) %2$s(으)로 설정했습니다</string>
     <string name="widget_album_art">앨범 아트</string>
     <string name="widget_album_art_placeholder">앨범 아트 플레이스홀더</string>
-    <string name="widget_preview_artist">아티스트</string>
-    <string name="widget_preview_song_title">곡 제목</string>
     <string name="widget_tap_to_open">탭하여 열기</string>
     <string name="widget_tap_to_play">탭하여 재생</string>
-    <string name="widget_wavy_progress_bar_desc">진행 바, %1$d 퍼센트</string>
     <string name="song_info_tone_picker_body">FabiPlayer가 이 소리를 설정할 위치를 선택하세요.</string>
     <string name="song_info_ringtone_permission_prompt">시스템 설정 수정을 활성화한 다음 FabiPlayer로 돌아오면 자동으로 완료됩니다.</string>
     <string name="edit_song_custom_metadata_heading">선택 메타데이터</string>

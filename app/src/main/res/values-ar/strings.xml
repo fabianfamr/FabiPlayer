@@ -28,7 +28,6 @@
     <string name="album_id_not_found">لم يتم العثور على معرف الألبوم</string>
     <string name="album_not_found">لم يتم العثور على الألبوم</string>
     <string name="all_files_access_title">مطلوب إذن خاص</string>
-    <string name="app_name_change_title">تغيير اسم التطبيق</string>
     <string name="artist_id_not_found">لم يتم العثور على معرف الفنان</string>
     <string name="artist_picker_count_multiple">%1$d فنانين</string>
     <string name="artist_picker_count_single">فنان واحد</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">تم إطلاق تعطل تجريبي من خيارات المطور - هذا الإجراء مقصود لاختبار نظام تقارير الأعطال</string>
     <string name="disc_number_header">القرص %d</string>
     <string name="dismiss">تجاهل</string>
-    <string name="do_not_show_again">لا تظهره مرة أخرى</string>
     <string name="duplicates_group_count">عدد النسخ: %1$d</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">لم يتم العثور على مسارات مكررة.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">تم إدراج أول %1$d ألبومات فقط في قائمة الانتظار</string>
     <string name="player_permission_denied_edit_files">تم رفض الإذن - لا يمكن تعديل الملفات</string>
     <string name="player_permission_denied_edit_this_file">تم رفض الإذن - لا يمكن تعديل هذا الملف</string>
-    <string name="player_permission_denied_save_lyrics">تم رفض الإذن - لا يمكن حفظ كلمات الأغنية</string>
     <string name="player_playback_stopped_eot">توقف التشغيل: انتهى %1$s (نهاية المسار).</string>
     <string name="player_queue_name_selected_albums">الألبومات المحددة</string>
     <string name="player_share_zip_failed_format">فشلت المشاركة: %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">مزامنة (مع الطوابع الزمنية)</string>
     <string name="search">بحث</string>
     <string name="search_lyrics_online_prompt">هل تود البحث عن كلمات الأغنية عبر الإنترنت؟</string>
-    <string name="searched_for_x_format">تم البحث عن \"%s\"</string>
     <string name="searching_lyrics">جاري البحث عن كلمات الأغنية…</string>
     <string name="setcat_find_duplicates_subtitle">افحص مكتبتك بحثاً عن المسارات التي تظهر أكثر من مرة.</string>
     <string name="setcat_find_duplicates_title">البحث عن المسارات المكررة</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">شريط مشغل مضغوط</string>
     <string name="widget_control_4x2_desc">عناصر تحكم كاملة مع التشغيل العشوائي والتكرار</string>
     <string name="widget_grid_2x2_desc">مشغل مربع بسيط</string>
-    <string name="app_name_change_message">هذا التطبيق أصبح الآن FabiPlayer. واصل الاستماع!</string>
     <string name="all_files_access_description">لتعديل البيانات الوصفية للأغاني (ملفات .mp3)، يحتاج FabiPlayer إلى إذن خاص للوصول إلى جميع الملفات. يتيح لنا ذلك تعديل وسوم المسارات مباشرةً. يرجى منح هذا الإذن في الشاشة التالية لتمكين تعديل البيانات الوصفية.</string>
     <string name="cloud_download_action">تنزيل</string>
     <string name="cloud_download_queued">في قائمة الانتظار</string>
@@ -395,7 +390,6 @@
         <item quantity="many">%1$d قائمة تشغيل متزامنة</item>
         <item quantity="other">%1$d قائمة تشغيل متزامنة</item>
     </plurals>
-    <string name="lyrics_cd_open">Open lyrics</string>
     <string name="playlist_navigation_failed_toast">Couldn\'t open this playlist right now.</string>
     <string name="about_maintainer_role">المشرف</string>
     <string name="about_maintainer_detail">مؤلف التفرّع والمشرف على FabiPlayer.</string>

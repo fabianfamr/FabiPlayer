@@ -28,7 +28,6 @@
     <string name="album_id_not_found">Album-ID nicht gefunden</string>
     <string name="album_not_found">Album nicht gefunden</string>
     <string name="all_files_access_title">Berechtigung erforderlich</string>
-    <string name="app_name_change_title">Neuer App-Name</string>
     <string name="artist_id_not_found">Künstler-ID nicht gefunden</string>
     <string name="artist_picker_count_multiple">%1$d Künstler</string>
     <string name="artist_picker_count_single">1 Künstler</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Testabsturz aus den Entwickleroptionen ausgelöst – Dies ist für das Testen des Absturzberichtsystems vorgesehen</string>
     <string name="disc_number_header">Disc %d</string>
     <string name="dismiss">Schließen</string>
-    <string name="do_not_show_again">Nicht mehr anzeigen</string>
     <string name="duplicates_group_count">%1$d Kopien</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">Keine doppelten Titel gefunden.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">Nur die ersten %1$d Alben wurden hinzugefügt</string>
     <string name="player_permission_denied_edit_files">Keine Berechtigung – Dateien können nicht bearbeitet werden</string>
     <string name="player_permission_denied_edit_this_file">Keine Berechtigung – Datei kann nicht bearbeitet werden</string>
-    <string name="player_permission_denied_save_lyrics">Keine Berechtigung – Lyrics können nicht gespeichert werden</string>
     <string name="player_playback_stopped_eot">Wiedergabe beendet: %1$s abgeschlossen.</string>
     <string name="player_queue_name_selected_albums">Ausgewählte Alben</string>
     <string name="player_share_zip_failed_format">Teilen fehlgeschlagen: %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">Synchronisiert (mit Timestamps)</string>
     <string name="search">Suchen</string>
     <string name="search_lyrics_online_prompt">Online nach Lyrics suchen?</string>
-    <string name="searched_for_x_format">Gesucht nach \"%s\"</string>
     <string name="searching_lyrics">Lyrics suchen…</string>
     <string name="setcat_find_duplicates_subtitle">Durchsuche deine Bibliothek nach Titeln, die mehrfach vorkommen.</string>
     <string name="setcat_find_duplicates_title">Doppelte Titel finden</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">Kompakte Player-Leiste</string>
     <string name="widget_control_4x2_desc">Volle Steuerung mit Shuffle und Repeat</string>
     <string name="widget_grid_2x2_desc">Minimalistischer quadratischer Player</string>
-    <string name="app_name_change_message">Diese App heißt jetzt FabiPlayer. Die Musik spielt weiter!</string>
     <string name="all_files_access_description">Um Song-Metadaten (.mp3-Dateien) zu bearbeiten, benötigt FabiPlayer einen speziellen Zugriff auf alle Dateien. So können wir die Tags der Titel direkt ändern. Erteile diese Berechtigung auf dem nächsten Bildschirm, um die Metadatenbearbeitung zu aktivieren.</string>
     <string name="cloud_download_action">Herunterladen</string>
     <string name="cloud_download_queued">In Warteschlange</string>
@@ -387,7 +382,6 @@
         <item quantity="one">1 synchronisierte Playlist</item>
         <item quantity="other">%1$d synchronisierte Playlists</item>
     </plurals>
-    <string name="lyrics_cd_open">Liedtext öffnen</string>
     <string name="playlist_navigation_failed_toast">Diese Playlist kann derzeit nicht geöffnet werden.</string>
     <string name="about_maintainer_role">Betreuer</string>
     <string name="about_maintainer_detail">Fork-Autor und Betreuer von FabiPlayer.</string>

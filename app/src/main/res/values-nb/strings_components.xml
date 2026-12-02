@@ -86,7 +86,6 @@
     <string name="error_name_empty">Navnet kan ikke være tomt</string>
     <string name="folder_state_excluded">Ekskludert</string>
     <string name="folder_state_included">Inkludert</string>
-    <string name="home_option_dj_mashup">DJ Mashup</string>
     <string name="lyrics_more_adjust_sync">Juster synkronisering</string>
     <string name="lyrics_more_alignment">Justering</string>
     <string name="lyrics_more_appearance">Utseende</string>
@@ -107,7 +106,6 @@
         <item quantity="other">%1$d SJANGERE</item>
     </plurals>
     <string name="multi_selection_genres_queue_hint">Utfør gruppehandlinger på alle sanger i disse sjangerne.</string>
-    <string name="multi_selection_selected">valgt</string>
     <plurals name="multi_selection_songs_count_upper">
         <item quantity="one">%1$d SANG</item>
         <item quantity="other">%1$d SANGER</item>
@@ -172,11 +170,8 @@
     <string name="song_info_tone_success">Angitt \"%1$s\" som din %2$s</string>
     <string name="widget_album_art">Albumkunst</string>
     <string name="widget_album_art_placeholder">Plassholder for albumkunst</string>
-    <string name="widget_preview_artist">Artist</string>
-    <string name="widget_preview_song_title">Sangtittel</string>
     <string name="widget_tap_to_open">Trykk for å åpne</string>
     <string name="widget_tap_to_play">Trykk for å spille</string>
-    <string name="widget_wavy_progress_bar_desc">Fremdriftslinje, %1$d prosent</string>
     <string name="song_info_tone_picker_body">Velg hvor FabiPlayer skal installere denne lyden.</string>
     <string name="song_info_ringtone_permission_prompt">Slå på «Endre systeminnstillinger», og gå deretter tilbake til FabiPlayer for å fullføre automatisk.</string>
     <string name="edit_song_custom_metadata_heading">Valgfri metadata</string>

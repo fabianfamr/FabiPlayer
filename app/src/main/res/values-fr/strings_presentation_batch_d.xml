@@ -6,7 +6,6 @@
     <string name="presentation_batch_d_cd_expand_title">Développer %1$s</string>
     <string name="presentation_batch_d_cd_folder">Dossier</string>
     <string name="presentation_batch_d_cd_play_title">Lire %1$s</string>
-    <string name="presentation_batch_d_cd_shuffle_play_artist">Lecture aléatoire de l\'artiste</string>
     <string name="presentation_batch_d_change_photo">Changer la photo</string>
     <string name="presentation_batch_d_cloud_only">Uniquement Cloud</string>
     <string name="presentation_batch_d_cloud_sources_heading">Cloud</string>

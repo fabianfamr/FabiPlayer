@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Rilascio trascinamento</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Quanto deve essere espanso il foglio prima che i componenti ritardati diventino visibili.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Soglia espansione</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Applica una sfocatura profondità di campo ai testi inattivi.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Effetto sfocatura testi</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Placeholder visibili dopo %1$d%% di chiusura</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Ritarda play/pausa, ricerca e controlli preferiti.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Controlli riproduzione</string>

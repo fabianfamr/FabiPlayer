@@ -134,6 +134,13 @@ class LyricsTranslatorServiceTest {
 
         assertThat(adapted).isEqualTo("Jorosho iest ia liubliu")
         assertThat(MultiLangRomanizer.adaptRomanizationForTargetLanguage("Privet", "en")).isEqualTo("Privet")
+        assertThat(
+            MultiLangRomanizer.adaptRomanizationForTargetLanguage(
+                romanized = "Shisou to yokubou",
+                targetLanguageCode = "es",
+                skipSemivowelShift = true
+            )
+        ).isEqualTo("Shisou to yokubou")
     }
 
     @Test
@@ -241,7 +248,7 @@ class LyricsTranslatorServiceTest {
     }
 
     @Test
-    fun `romanizeMixedAware leaves Latin words untouched in mixed-script lines`() {
+    fun `romanizeMixedAware leaves Latin words untouched and inserts natural spacing`() {
         val rom = LyricsTranslatorService.romanizeMixedAware(
             text = "さようなら you",
             entireLyricsHasKana = true,
@@ -250,6 +257,14 @@ class LyricsTranslatorServiceTest {
 
         assertThat(rom).isNotNull()
         assertThat(rom).endsWith("you")
+        assertThat(rom).doesNotContain("Sai")
+
+        val mixedKorean = LyricsTranslatorService.romanizeMixedAware(
+            text = "Check사랑해Baby",
+            entireLyricsHasKana = false,
+            targetLanguageCode = "es"
+        )
+        assertThat(mixedKorean).isEqualTo("Check saranghae Baby")
     }
 
     @Test

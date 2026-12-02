@@ -206,9 +206,12 @@ object MultiLangRomanizer {
             readings.forEachIndexed { idx, (kata, pos1, pos2) ->
                 val prevKata = readings.getOrNull(idx - 1)?.first ?: ""
                 val prevEndsWithSokuon = prevKata.endsWith("ッ") || prevKata.endsWith("っ")
+                val isAttachedConjunctiveParticle =
+                    pos1 == "助詞" && pos2 == "接続助詞" && kata in CONJUNCTIVE_ATTACHED_KATA
                 val noSpace = idx == 0
                     || prevEndsWithSokuon
                     || pos1 == "助動詞"
+                    || isAttachedConjunctiveParticle
                     || pos2 == "接尾"
                     || pos1 == "記号"
                     || pos2 == "非自立"
@@ -629,19 +632,30 @@ object MultiLangRomanizer {
         return romajiBuilder.toString()
     }
 
+    private val CONJUNCTIVE_ATTACHED_KATA = setOf("テ", "デ", "バ", "チャ", "ジャ", "ツツ")
+
     /**
      * Adapts English-style romanized phonetics for non-Latin scripts (e.g. Cyrillic, Japanese,
      * Korean) to sound natural for readers of [targetLanguageCode] (such as Spanish).
+     * When [skipSemivowelShift] is true (Japanese/Korean), keeps standard y-glide spellings
+     * (`ya`, `ye`, `yo`, `yu`) so words like `yokubou` or `sayounara` remain legible.
      */
-    fun adaptRomanizationForTargetLanguage(romanized: String, targetLanguageCode: String): String {
+    fun adaptRomanizationForTargetLanguage(
+        romanized: String,
+        targetLanguageCode: String,
+        skipSemivowelShift: Boolean = false
+    ): String {
         val lang = targetLanguageCode.lowercase(Locale.ROOT).substringBefore('-')
         if (lang != "es") return romanized
 
-        return romanized
+        val baseAdapted = romanized
             .replace(Regex("(?i)\\bkh")) { if (it.value[0].isUpperCase()) "J" else "j" }
             .replace(Regex("(?i)kh")) { if (it.value[0].isUpperCase()) "J" else "j" }
             .replace(Regex("(?i)zh")) { if (it.value[0].isUpperCase()) "Y" else "y" }
             .replace(Regex("(?i)ts")) { if (it.value[0].isUpperCase()) "Ts" else "ts" }
+        if (skipSemivowelShift) return baseAdapted
+
+        return baseAdapted
             .replace(Regex("(?i)ye")) { if (it.value[0].isUpperCase()) "Ie" else "ie" }
             .replace(Regex("(?i)yu")) { if (it.value[0].isUpperCase()) "Iu" else "iu" }
             .replace(Regex("(?i)ya")) { if (it.value[0].isUpperCase()) "Ia" else "ia" }

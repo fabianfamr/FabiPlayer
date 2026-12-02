@@ -571,7 +571,7 @@ class LyricsTranslatorService @Inject constructor(
         }
 
         // Mixed-script lines (e.g. Japanese + English or Korean + English in the same line)
-        // are segmented by script and translated segment-by-segment.
+        // are first translated as a full sentence to preserve grammar, falling back to segment-by-segment only if needed.
         for ((index, originalText) in mixedLines) {
             val finalTranslation = translateSingleLineMultilingual(
                 line = originalText,
@@ -605,7 +605,22 @@ class LyricsTranslatorService @Inject constructor(
         val targetBase = normalizeBaseLanguage(targetLanguageCode)
         if (isSegmentAlreadyInTargetLanguage(clean, targetLanguageCode)) return null
 
-        if (classifyScriptBucket(clean) == ScriptBucket.MIXED) {
+        val scriptBucket = classifyScriptBucket(clean)
+
+        // Translate the full line in context first so mixed-script phrases (e.g. English words
+        // inside Japanese or Korean grammar) keep natural sentence order and meaning.
+        val wholeResult = translateSegmentCached(clean, targetLanguageCode, segmentCache)
+        val wholeText = wholeResult.text.trim()
+        val wholeLooksComplete = wholeText.isNotEmpty() &&
+            !isEffectivelyUnchanged(clean, wholeText) &&
+            !containsUntranslatedForeignScript(wholeText, targetLanguageCode) &&
+            (scriptBucket != ScriptBucket.MIXED ||
+                !hasVerbatimUntranslatedLatinPhrase(clean, wholeText, targetLanguageCode))
+        if (wholeLooksComplete) {
+            return normalizeTranslationSentenceStart(wholeText, clean)
+        }
+
+        if (scriptBucket == ScriptBucket.MIXED) {
             val segments = splitIntoScriptSegments(clean)
             if (segments.size > 1) {
                 val rebuilt = StringBuilder()
@@ -621,7 +636,7 @@ class LyricsTranslatorService @Inject constructor(
                     }
                     val leadingSpace = segment.text.takeWhile { it.isWhitespace() }
                     val trailingSpace = segment.text.takeLastWhile { it.isWhitespace() }
-                    val translatedSeg = when {
+                    val rawTranslatedSeg = when {
                         segment.bucket == ScriptBucket.LATIN -> {
                             if (isSegmentAlreadyInTargetLanguage(trimmedSeg, targetLanguageCode)) {
                                 trimmedSeg
@@ -631,7 +646,19 @@ class LyricsTranslatorService @Inject constructor(
                         }
                         isScriptAlreadyInTargetLanguage(trimmedSeg, segment.bucket, targetLanguageCode) -> trimmedSeg
                         else -> translateSegmentCached(trimmedSeg, targetLanguageCode, segmentCache).text
+                    }.trim()
+
+                    val shouldLowercaseMidSentence = rebuilt.any { it.isLetter() } &&
+                        rebuilt.trimEnd().lastOrNull() !in setOf('.', '!', '?') &&
+                        rawTranslatedSeg.length > 1 &&
+                        rawTranslatedSeg[0].isUpperCase() &&
+                        rawTranslatedSeg[1].isLowerCase()
+                    val translatedSeg = if (shouldLowercaseMidSentence) {
+                        rawTranslatedSeg.replaceFirstChar { it.lowercase(Locale.ROOT) }
+                    } else {
+                        rawTranslatedSeg
                     }
+
                     if (leadingSpace.isNotEmpty()) {
                         rebuilt.append(leadingSpace)
                     } else if (rebuilt.isNotEmpty() && !rebuilt.last().isWhitespace() &&
@@ -640,21 +667,23 @@ class LyricsTranslatorService @Inject constructor(
                     ) {
                         rebuilt.append(' ')
                     }
-                    rebuilt.append(translatedSeg.trim())
+                    rebuilt.append(translatedSeg)
                     if (trailingSpace.isNotEmpty()) {
                         rebuilt.append(trailingSpace)
                     }
                 }
                 val assembled = rebuilt.toString().replace(Regex(" {2,}"), " ").trim()
-                if (assembled.isNotEmpty()) return assembled
+                if (assembled.isNotEmpty() && !containsUntranslatedForeignScript(assembled, targetLanguageCode)) {
+                    return normalizeTranslationSentenceStart(assembled, clean)
+                }
             }
         }
 
-        val wholeResult = translateSegmentCached(clean, targetLanguageCode, segmentCache)
-        if (!isEffectivelyUnchanged(clean, wholeResult.text) &&
-            !containsUntranslatedForeignScript(wholeResult.text, targetLanguageCode)
+        if (wholeText.isNotEmpty() &&
+            !isEffectivelyUnchanged(clean, wholeText) &&
+            !containsUntranslatedForeignScript(wholeText, targetLanguageCode)
         ) {
-            return wholeResult.text.trim()
+            return normalizeTranslationSentenceStart(wholeText, clean)
         }
 
         // If the line came back unchanged AND the translator thinks it's already in targetBase,
@@ -663,11 +692,11 @@ class LyricsTranslatorService @Inject constructor(
         if (detected == null || detected == targetBase) {
             val clauseTranslated = translateLatinClauseOrLine(clean, targetLanguageCode, segmentCache)
             if (!isEffectivelyUnchanged(clean, clauseTranslated)) {
-                return clauseTranslated
+                return normalizeTranslationSentenceStart(clauseTranslated, clean)
             }
         }
 
-        return wholeResult.text.trim().ifEmpty { clean }
+        return wholeText.ifEmpty { clean }
     }
 
     private suspend fun translateLatinClauseOrLine(
@@ -1387,24 +1416,89 @@ class LyricsTranslatorService @Inject constructor(
             targetLanguageCode: String
         ): String? {
             if (!MultiLangRomanizer.isScriptThatNeedsRomanization(text)) return null
-            if (classifyScriptBucket(text) != ScriptBucket.MIXED) {
+            val bucket = classifyScriptBucket(text)
+            if (bucket != ScriptBucket.MIXED) {
+                val skipSemivowelShift = bucket == ScriptBucket.JAPANESE || bucket == ScriptBucket.KOREAN
                 return MultiLangRomanizer.romanizeLine(text, entireLyricsHasKana)?.let {
-                    MultiLangRomanizer.adaptRomanizationForTargetLanguage(it, targetLanguageCode)
+                    MultiLangRomanizer.adaptRomanizationForTargetLanguage(
+                        romanized = it,
+                        targetLanguageCode = targetLanguageCode,
+                        skipSemivowelShift = skipSemivowelShift
+                    )
                 }
             }
             val segments = splitIntoScriptSegments(text)
             val rebuilt = StringBuilder()
             for (segment in segments) {
                 if (!segment.isTranslatable || segment.bucket == ScriptBucket.LATIN || segment.bucket == ScriptBucket.OTHER) {
-                    rebuilt.append(segment.text)
+                    val segText = segment.text
+                    val segTrimmedStart = segText.trimStart()
+                    if (segText.firstOrNull()?.isWhitespace() != true &&
+                        rebuilt.isNotEmpty() &&
+                        !rebuilt.last().isWhitespace() &&
+                        rebuilt.last().isLetterOrDigit() &&
+                        segTrimmedStart.firstOrNull()?.isLetterOrDigit() == true
+                    ) {
+                        rebuilt.append(' ')
+                    }
+                    rebuilt.append(segText)
                 } else {
-                    val rom = MultiLangRomanizer.romanizeLine(segment.text, entireLyricsHasKana)?.let {
-                        MultiLangRomanizer.adaptRomanizationForTargetLanguage(it, targetLanguageCode)
+                    val skipSemivowelShift = segment.bucket == ScriptBucket.JAPANESE || segment.bucket == ScriptBucket.KOREAN
+                    val rawRom = MultiLangRomanizer.romanizeLine(segment.text, entireLyricsHasKana)?.let {
+                        MultiLangRomanizer.adaptRomanizationForTargetLanguage(
+                            romanized = it,
+                            targetLanguageCode = targetLanguageCode,
+                            skipSemivowelShift = skipSemivowelShift
+                        )
                     } ?: segment.text
-                    rebuilt.append(rom)
+                    val normalizedRom = if (rebuilt.any { it.isLetter() }) {
+                        rawRom.replaceFirstChar { ch ->
+                            if (ch.isUpperCase()) ch.lowercase(Locale.ROOT) else ch.toString()
+                        }
+                    } else {
+                        rawRom
+                    }
+                    if (rebuilt.isNotEmpty() &&
+                        !rebuilt.last().isWhitespace() &&
+                        rebuilt.last().isLetterOrDigit() &&
+                        normalizedRom.firstOrNull()?.isLetterOrDigit() == true
+                    ) {
+                        rebuilt.append(' ')
+                    }
+                    rebuilt.append(normalizedRom)
                 }
             }
             return rebuilt.toString().replace(Regex(" {2,}"), " ").trim().takeIf { it.isNotEmpty() }
+        }
+
+        private fun hasVerbatimUntranslatedLatinPhrase(
+            original: String,
+            translated: String,
+            targetLanguageCode: String
+        ): Boolean {
+            return splitIntoScriptSegments(original).any { seg ->
+                if (!seg.isTranslatable || seg.bucket != ScriptBucket.LATIN) return@any false
+                val phrase = seg.text.trim()
+                if (!phrase.contains(' ') || isSegmentAlreadyInTargetLanguage(phrase, targetLanguageCode)) {
+                    return@any false
+                }
+                Regex("(?:^|[^\\p{L}\\p{N}])${Regex.escape(phrase)}(?:$|[^\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(translated)
+            }
+        }
+
+        private fun normalizeTranslationSentenceStart(translated: String, original: String): String {
+            val trimmed = translated.trim()
+            if (trimmed.isEmpty()) return trimmed
+            val firstOrigLetter = original.firstOrNull { it.isLetter() }
+            val shouldCapitalize = firstOrigLetter == null ||
+                !isLatinChar(firstOrigLetter) ||
+                firstOrigLetter.isUpperCase()
+            return if (shouldCapitalize && trimmed[0].isLowerCase()) {
+                trimmed.replaceFirstChar { it.titlecase(Locale.ROOT) }
+            } else {
+                trimmed
+            }
         }
 
         private fun charScriptBucket(ch: Char): ScriptBucket {
@@ -1652,9 +1746,9 @@ class LyricsTranslatorService @Inject constructor(
         ): String {
             val raw = buildString {
                 if (useGemini) {
-                    append("g4:").append(sanitizeModelId(geminiModel)).append(':')
+                    append("g5:").append(sanitizeModelId(geminiModel)).append(':')
                 } else {
-                    append("f4:")
+                    append("f5:")
                 }
                 lyrics.synced?.forEach { append(it.time).append(':').append(it.line).append('\n') }
                 lyrics.plain?.forEach { append(it).append('\n') }

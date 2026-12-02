@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">라이브러리</string>
     <string name="licenses_tab_fonts">글꼴</string>
     <string name="licenses_tab_contributors">기여자</string>
-    <string name="navigation_rail_expand">탐색 펼치기</string>
-    <string name="navigation_rail_collapse">탐색 접기</string>
     <string name="licenses_tab_data">데이터</string>
     <string name="licenses_tab_raw_notice">원문 고지</string>
     <string name="licenses_search_placeholder">라이브러리 또는 라이선스 검색…</string>
@@ -194,8 +192,6 @@
     <string name="setup_backup_created_format">생성일: %1$s</string>
     <string name="setup_backup_from_version">버전 %1$s의 백업</string>
     <string name="setup_backup_have_title">백업 파일이 있나요?</string>
-    <string name="setup_beta_label">베타</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">백업 패키지 확인 중…</string>
     <string name="setup_choose_folders_ignore">무시할 폴더 선택</string>
     <string name="setup_compact_mode">컴팩트 모드</string>
@@ -232,7 +228,6 @@
     <string name="setup_permission_media_title">미디어 권한</string>
     <string name="setup_permission_notifications_description">잠금 화면 및 알림창에서 음악을 제어하려면 알림을 활성화하세요.</string>
     <string name="setup_permission_notifications_title">알림</string>
-    <string name="setup_preview_songs_label">곡</string>
     <string name="setup_recommended">권장</string>
     <string name="setup_restore_backup_subtitle">설정을 마치기 전에 가져올 항목을 검토하세요.</string>
     <string name="setup_restore_backup_title">백업 복구</string>

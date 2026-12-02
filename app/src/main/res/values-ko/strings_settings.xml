@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">기록에서 제거</string>
     <string name="cd_select_all">모두 선택</string>
     <string name="confirm">확인</string>
-    <string name="dialog_cannot_undo">이 작업은 취소할 수 없습니다.</string>
     <string name="dialog_palette_progress_format">%2$d개 중 %1$d개 완료</string>
     <string name="dialog_palette_regenerate_failed">%1$s의 팔레트를 재생성할 수 없습니다</string>
     <string name="dialog_palette_regenerated">%1$s의 팔레트가 재생성되었습니다</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">통계 캐시를 지우고 데이터베이스 기록에서 다시 계산하도록 합니다.</string>
     <string name="dialog_regenerate_stats_title">통계를 재생성하시겠습니까?</string>
     <string name="dialog_regenerating_palettes_title">앨범 팔레트 재생성 중…</string>
-    <string name="dialog_reset_lyrics_title">가져온 가사를 초기화하시겠습니까?</string>
     <string name="import_backup_hint">검사할 .pxpl 백업 파일을 선택하세요. 다음 단계에서 복구할 섹션을 선택하게 됩니다.</string>
     <string name="import_backup_toolbar_title">백업 가져오기</string>
     <string name="import_browse_file">파일 찾아보기</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">기본</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">앱 테마</string>
-    <string name="setcat_application">애플리케이션</string>
     <string name="setcat_artists_subtitle">멀티 아티스트 파싱 및 구성 옵션.</string>
     <string name="setcat_group_local_albums_by_title">로컬 앨범을 제목으로 묶기</string>
     <string name="setcat_group_local_albums_by_title_subtitle">앨범 아티스트가 달라도 앨범 제목이 같은 로컬 트랙을 하나로 묶습니다. 제목이 같은 관련 없는 앨범도 함께 묶일 수 있습니다.</string>
@@ -215,15 +212,12 @@
     <string name="setcat_replaygain_enable_subtitle">오디오 파일의 ReplayGain 메타데이터를 사용하여 볼륨 수준을 정규화합니다.</string>
     <string name="setcat_replaygain_enable_title">ReplayGain 활성화</string>
     <string name="setcat_replaygain_section">볼륨 정규화 (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">데이터베이스에서 가져온 모든 가사를 삭제합니다.</string>
     <string name="setcat_lyrics_title">가사</string>
     <string name="setcat_lyrics_subtitle">글자 크기, 블러 및 가사 소스</string>
     <string name="setcat_lyrics_readability_section">가독성 및 모션</string>
     <string name="setcat_lyrics_font_size_title">가사 크기</string>
     <string name="setcat_lyrics_font_size_subtitle">싱크 가사와 일반 가사의 글자 크기</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">이 효과를 사용하려면 위에서 애니메이션 가사를 켜세요.</string>
-    <string name="setcat_reset_imported_lyrics_title">가져온 가사 초기화</string>
     <string name="setcat_restore_backup_section">백업 복구</string>
     <string name="setcat_select_export">선택 및 내보내기</string>
     <string name="setcat_select_restore">선택 및 복구</string>
@@ -288,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">FabiPlayer 정보</string>
     <string name="updates_title">업데이트</string>
     <string name="updates_settings_subtitle">버전 확인 및 릴리스 채널</string>
-    <string name="updates_check_row_title">업데이트 확인</string>
     <string name="updates_installed_version">설치된 버전: %1$s</string>
     <string name="updates_channel_stable">안정</string>
     <string name="updates_channel_alpha">알파</string>
@@ -363,8 +356,6 @@
     <string name="playback_speed_custom_supporting">%1$s×부터 %2$s×까지, 소수점 둘째 자리까지</string>
     <string name="playback_speed_custom_error">%1$s×에서 %2$s× 사이의 속도를 입력하세요</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="cd_hide_api_key">API 키 숨기기</string>
-    <string name="cd_show_api_key">API 키 표시</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">변경 전 대기</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay_desc">새 색상을 적용하기 전에 설정된 시간만큼 기다립니다. 트랙을 빠르게 건너뛸 때 적합합니다.</string>
     <string name="setcat_global_now_playing_theme_transition_mode_desc">선택한 시간 동안 앱 색상이 점진적으로 변할지, 시간이 지난 후 한 번에 바뀔지 선택합니다.</string>
@@ -380,7 +371,6 @@
     <string name="setcat_system_font_title">시스템 글꼴 사용</string>
     <string name="updates_channel_stable_description">GitHub에 게시된 검증된 릴리스입니다.</string>
     <string name="updates_channel_stable_source">안정판 · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">GitHub 페이지 열기</string>
     <string name="updates_switch_dialog_body">안정판과 알파 빌드는 GitHub Releases에서 제공됩니다. 서로 다른 키로 서명된 경우 Android에서 한 빌드를 다른 빌드로 직접 업데이트할 수 없습니다. 앱을 제거하면 데이터가 삭제되므로 먼저 백업하세요.</string>
     <string name="updates_switch_step_download_stable">2. GitHub Releases에서 안정판 APK를 다운로드하세요.</string>
 </resources>

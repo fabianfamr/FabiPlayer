@@ -78,14 +78,11 @@
     <string name="setcat_lyrics_embedded_first">Nejprve vložené texty</string>
     <string name="setcat_lyrics_online_first">Nejprve online zdroje</string>
     <string name="setcat_lyrics_local_first">Nejprve místní soubory (.lrc)</string>
-    <string name="setcat_reset_imported_lyrics_title">Odstranit importované texty skladeb</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">Odstraní všechny importované texty skladeb z databáze.</string>
     <string name="setcat_lyrics_title">Texty skladeb</string>
     <string name="setcat_lyrics_subtitle">Velikost a rozostření textu a zdroje</string>
     <string name="setcat_lyrics_readability_section">Čitelnost a animace</string>
     <string name="setcat_lyrics_font_size_title">Velikost textu skladby</string>
     <string name="setcat_lyrics_font_size_subtitle">Velikost písma u synchronizovaného i prostého textu</string>
-    <string name="setcat_lyrics_blur_requires_animated">Pro tento efekt zapněte animované texty výše.</string>
     <string name="setcat_global_theme">Motiv aplikace</string>
     <string name="setcat_app_language_label">Jazyk aplikace</string>
     <string name="setcat_app_language_desc">Vyberte jazyk uživatelského rozhraní.</string>
@@ -237,7 +234,6 @@
     <string name="setcat_diagnostics">Diagnostika</string>
     <string name="setcat_trigger_crash_title">Vyvolat zkušební pád</string>
     <string name="setcat_trigger_crash_subtitle">Simuluje pád aplikace a umožní otestovat systém hlášení chyb.</string>
-    <string name="setcat_application">Aplikace</string>
     <string name="setcat_about_fabiplayer_title">O aplikaci FabiPlayer</string>
     <string name="setcat_about_fabiplayer_subtitle">Verze aplikace, poděkování a další informace.</string>
     <string name="backup_summary_none">Nejsou vybrány žádné sekce.</string>
@@ -276,8 +272,6 @@
     <string name="dialog_regenerate">Vytvořit znovu</string>
     <string name="toast_regenerated_palettes_all">Obnovené palety obalů alb: %1$d</string>
     <string name="toast_regenerated_palettes_partial">Obnovené palety obalů alb: %1$d z %2$d</string>
-    <string name="dialog_reset_lyrics_title">Odstranit importované texty skladeb?</string>
-    <string name="dialog_cannot_undo">Tuto akci nelze vrátit zpět.</string>
     <string name="confirm">Potvrdit</string>
     <string name="dialog_rebuild_database_title">Sestavit databázi znovu?</string>
     <string name="dialog_rebuild_database_message">Místní soubory se načtou znovu z MediaStore. Jejich importované texty, označení oblíbených a vlastní metadata se odstraní. Skladby z Navidrome a Jellyfinu zůstanou zachovány. Tuto akci nelze vrátit zpět.</string>
@@ -316,7 +310,6 @@
     <string name="backup_history_modules_line">Modulů: %1$d · v%2$s · schéma v%3$d</string>
     <string name="updates_title">Aktualizace</string>
     <string name="updates_settings_subtitle">Kontrola verzí a kanál vydání</string>
-    <string name="updates_check_row_title">Zkontrolovat aktualizace</string>
     <string name="updates_installed_version">Nainstalováno: %1$s</string>
     <string name="updates_channel_stable">Stabilní</string>
     <string name="updates_channel_alpha">Alfa</string>
@@ -364,8 +357,6 @@
     <string name="updates_notification_text">FabiPlayer %1$s je připraven k instalaci.</string>
     <string name="updates_notification_confirm_title">Dokončete aktualizaci FabiPlayer</string>
     <string name="updates_notification_confirm_text">Klepnutím potvrďte instalaci.</string>
-    <string name="cd_hide_api_key">Skrýt klíč API</string>
-    <string name="cd_show_api_key">Zobrazit klíč API</string>
     <string name="playback_speed_multiplier_suffix">×</string>
     <string name="playback_speed_value">%1$s×</string>
     <string name="setcat_gain_mode_album">Album</string>
@@ -380,7 +371,6 @@
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="updates_channel_stable_description">Otestovaná vydání publikovaná na GitHubu.</string>
     <string name="updates_channel_stable_source">Stabilní · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">Otevřít stránku na GitHubu</string>
     <string name="updates_switch_dialog_body">Stabilní i alfa verze pocházejí z GitHub Releases. Pokud jsou podepsány různými klíči, Android je nemůže vzájemně aktualizovat. Odinstalace smaže data aplikace, proto si nejprve vytvořte zálohu.</string>
     <string name="updates_switch_step_download_stable">2. Stáhněte si stabilní APK z GitHub Releases.</string>
 </resources>

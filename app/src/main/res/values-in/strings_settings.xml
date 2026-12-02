@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">Hapus dari riwayat</string>
     <string name="cd_select_all">Pilih semua</string>
     <string name="confirm">Konfirmasi</string>
-    <string name="dialog_cannot_undo">Tindakan ini tidak dapat dibatalkan.</string>
     <string name="dialog_palette_progress_format">%1$d dari %2$d selesai</string>
     <string name="dialog_palette_regenerate_failed">Tidak dapat meregenerasi palet untuk %1$s</string>
     <string name="dialog_palette_regenerated">Palet diregenerasi untuk %1$s</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">Ini akan menghapus cache statistik dan memaksa perhitungan ulang dari riwayat database.</string>
     <string name="dialog_regenerate_stats_title">Regenerasi Statistik?</string>
     <string name="dialog_regenerating_palettes_title">Meregenerasi palet album…</string>
-    <string name="dialog_reset_lyrics_title">Reset lirik yang diimpor?</string>
     <string name="import_backup_hint">Pilih file cadangan .pxpl untuk diperiksa. Anda akan memilih bagian mana yang ingin dipulihkan pada langkah berikutnya.</string>
     <string name="import_backup_toolbar_title">Impor Cadangan</string>
     <string name="import_browse_file">Telusuri file</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">Default</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Tema Aplikasi</string>
-    <string name="setcat_application">Aplikasi</string>
     <string name="setcat_artists_subtitle">Opsi penguraian dan pengorganisasian multi-artis.</string>
     <string name="setcat_group_local_albums_by_title">Kelompokkan album lokal berdasarkan judul</string>
     <string name="setcat_group_local_albums_by_title_subtitle">Gabungkan lagu lokal dengan judul album yang sama, meskipun artis albumnya berbeda. Ini juga dapat menggabungkan album lain yang tidak terkait tetapi berjudul sama.</string>
@@ -215,15 +212,12 @@
     <string name="setcat_replaygain_enable_subtitle">Normalkan tingkat volume menggunakan metadata ReplayGain dari file audio.</string>
     <string name="setcat_replaygain_enable_title">Aktifkan ReplayGain</string>
     <string name="setcat_replaygain_section">Normalisasi Volume (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">Hapus semua lirik yang diimpor dari database.</string>
     <string name="setcat_lyrics_title">Lirik</string>
     <string name="setcat_lyrics_subtitle">Ukuran teks, buram, dan sumber lirik</string>
     <string name="setcat_lyrics_readability_section">Keterbacaan dan gerakan</string>
     <string name="setcat_lyrics_font_size_title">Ukuran lirik</string>
     <string name="setcat_lyrics_font_size_subtitle">Ukuran teks untuk lirik tersinkron dan biasa</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Aktifkan Lirik Animasi di atas untuk menggunakan efek ini.</string>
-    <string name="setcat_reset_imported_lyrics_title">Reset Lirik yang Diimpor</string>
     <string name="setcat_restore_backup_section">Pulihkan Cadangan</string>
     <string name="setcat_select_export">Pilih &amp; Ekspor</string>
     <string name="setcat_select_restore">Pilih &amp; Pulihkan</string>
@@ -288,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">Tentang FabiPlayer</string>
     <string name="updates_title">Pembaruan</string>
     <string name="updates_settings_subtitle">Pemeriksaan versi dan saluran rilis</string>
-    <string name="updates_check_row_title">Periksa pembaruan</string>
     <string name="updates_installed_version">Terpasang: %1$s</string>
     <string name="updates_channel_stable">Stabil</string>
     <string name="updates_channel_alpha">Alpha</string>
@@ -363,8 +356,6 @@
     <string name="playback_speed_custom_supporting">Dari %1$s× hingga %2$s×, maksimal dua desimal</string>
     <string name="playback_speed_custom_error">Masukkan kecepatan dari %1$s× hingga %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="cd_hide_api_key">Sembunyikan kunci API</string>
-    <string name="cd_show_api_key">Tampilkan kunci API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Tunggu sebelum berubah</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay_desc">Menunggu durasi yang diatur sebelum menerapkan warna baru, ideal saat melewati lagu dengan cepat.</string>
     <string name="setcat_global_now_playing_theme_transition_mode_desc">Pilih apakah warna aplikasi berubah secara bertahap selama waktu yang dipilih atau menunggu hingga waktu habis.</string>
@@ -380,7 +371,6 @@
     <string name="setcat_system_font_title">Gunakan font sistem</string>
     <string name="updates_channel_stable_description">Rilis teruji yang dipublikasikan di GitHub.</string>
     <string name="updates_channel_stable_source">Stabil · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">Buka halaman GitHub</string>
     <string name="updates_switch_dialog_body">Build stabil dan alpha berasal dari GitHub Releases. Jika ditandatangani dengan kunci yang berbeda, Android tidak dapat memperbarui satu sama lain. Mencopot pemasangan akan menghapus data aplikasi, jadi buat cadangan terlebih dahulu.</string>
     <string name="updates_switch_step_download_stable">2. Unduh APK stabil dari GitHub Releases.</string>
 </resources>

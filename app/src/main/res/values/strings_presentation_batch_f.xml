@@ -35,7 +35,7 @@
     <string name="presentation_batch_f_change">Change</string>
     <string name="presentation_batch_f_remove">Remove</string>
     <string name="presentation_batch_f_playlist_name_label">Playlist Name</string>
-    <string name="presentation_batch_f_playlist_name_placeholder">My awesome mix</string>
+    <string name="presentation_batch_f_playlist_name_placeholder">My Mix</string>
     <string name="presentation_batch_f_edit_cover_title">Edit Cover</string>
     <string name="presentation_batch_f_adjust_cover_title">Adjust your cover art</string>
     <string name="presentation_batch_f_adjust_cover_hint">Use pinch and drag gestures to find the perfect framing</string>
@@ -71,7 +71,7 @@
     <string name="presentation_batch_f_palette_style_tonal_spot_desc">Balanced and calm.</string>
     <string name="presentation_batch_f_palette_style_vibrant_desc">High saturation accents.</string>
     <string name="presentation_batch_f_palette_style_expressive_desc">Bold hue shifts and contrast.</string>
-    <string name="presentation_batch_f_palette_style_fruit_salad_desc">Playful rotated accents.</string>
+    <string name="presentation_batch_f_palette_style_fruit_salad_desc">Dynamic rotated color accents.</string>
     <string name="presentation_batch_f_palette_label_tonal_spot">Tonal Spot</string>
     <string name="presentation_batch_f_palette_label_vibrant">Vibrant</string>
     <string name="presentation_batch_f_palette_label_expressive">Expressive</string>
@@ -88,8 +88,6 @@
     <string name="presentation_batch_f_exp_player_ui_tweaks_section">PlayerUI loading tweaks</string>
     <string name="presentation_batch_f_exp_animated_lyrics_title">Animated lyrics</string>
     <string name="presentation_batch_f_exp_animated_lyrics_subtitle">Adds smooth spring scrolling, focus scaling, and inactive line depth blur to synced lyrics.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Lyric Blur Effect</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Applies a depth-of-field blur to inactive lyrics.</string>
     <string name="presentation_batch_f_exp_blur_strength">Blur Strength</string>
     <string name="presentation_batch_f_exp_blur_strength_subtitle">Adjust inactive line blur intensity (0.0 disables blur).</string>
     <string name="presentation_batch_f_exp_blur_strength_value">%1$.1fx</string>

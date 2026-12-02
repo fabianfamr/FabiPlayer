@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">Pustaka</string>
     <string name="licenses_tab_fonts">Font</string>
     <string name="licenses_tab_contributors">Kontributor</string>
-    <string name="navigation_rail_expand">Luaskan navigasi</string>
-    <string name="navigation_rail_collapse">Ciutkan navigasi</string>
     <string name="licenses_tab_data">Data</string>
     <string name="licenses_tab_raw_notice">Teks asli</string>
     <string name="licenses_search_placeholder">Cari pustaka atau lisensi…</string>
@@ -197,8 +195,6 @@
     <string name="setup_backup_created_format">Dibuat %1$s</string>
     <string name="setup_backup_from_version">Cadangan dari %1$s</string>
     <string name="setup_backup_have_title">Apakah Anda memiliki cadangan?</string>
-    <string name="setup_beta_label">Beta</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">Memeriksa paket cadangan…</string>
     <string name="setup_choose_folders_ignore">Pilih folder untuk diabaikan</string>
     <string name="setup_compact_mode">Mode Ringkas</string>
@@ -235,7 +231,6 @@
     <string name="setup_permission_media_title">Izin Media</string>
     <string name="setup_permission_notifications_description">Aktifkan notifikasi untuk mengontrol musik Anda dari layar kunci dan panel notifikasi.</string>
     <string name="setup_permission_notifications_title">Notifikasi</string>
-    <string name="setup_preview_songs_label">Lagu</string>
     <string name="setup_recommended">Direkomendasikan</string>
     <string name="setup_restore_backup_subtitle">Tinjau apa yang ingin Anda impor sebelum menyelesaikan penyiapan.</string>
     <string name="setup_restore_backup_title">Pulihkan Cadangan</string>

@@ -28,7 +28,6 @@
     <string name="album_id_not_found">ID d\'album non trouvé</string>
     <string name="album_not_found">Album non trouvé</string>
     <string name="all_files_access_title">Autorisation spéciale requise</string>
-    <string name="app_name_change_title">Changement de nom de l\'application</string>
     <string name="artist_id_not_found">ID d\'artiste non trouvé</string>
     <string name="artist_picker_count_multiple">%1$d artistes</string>
     <string name="artist_picker_count_single">1 artiste</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Crash de test déclenché depuis les options développeur - Ceci est intentionnel pour tester le système de rapport de crash</string>
     <string name="disc_number_header">Disque %d</string>
     <string name="dismiss">Ignorer</string>
-    <string name="do_not_show_again">Ne plus afficher</string>
     <string name="duplicates_group_count">%1$d copies</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">Aucune piste en double trouvée.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">Seuls les %1$d premiers albums ont été mis en file d\'attente</string>
     <string name="player_permission_denied_edit_files">Autorisation refusée – impossible de modifier les fichiers</string>
     <string name="player_permission_denied_edit_this_file">Autorisation refusée – impossible de modifier ce fichier</string>
-    <string name="player_permission_denied_save_lyrics">Autorisation refusée – impossible d\'enregistrer les paroles</string>
     <string name="player_playback_stopped_eot">Lecture arrêtée : %1$s terminée (Fin de piste).</string>
     <string name="player_queue_name_selected_albums">Albums sélectionnés</string>
     <string name="player_share_zip_failed_format">Échec du partage : %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">Synchronisées (avec repères temporels)</string>
     <string name="search">Rechercher</string>
     <string name="search_lyrics_online_prompt">Souhaitez-vous rechercher des paroles en ligne ?</string>
-    <string name="searched_for_x_format">Recherche de \"%s\"</string>
     <string name="searching_lyrics">Recherche des paroles…</string>
     <string name="setcat_find_duplicates_subtitle">Analysez votre bibliothèque pour trouver les pistes présentes plusieurs fois.</string>
     <string name="setcat_find_duplicates_title">Trouver les pistes en double</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">Barre de lecture compacte</string>
     <string name="widget_control_4x2_desc">Contrôles complets avec mode aléatoire et répétition</string>
     <string name="widget_grid_2x2_desc">Lecteur carré minimaliste</string>
-    <string name="app_name_change_message">Cette application s\'appelle désormais FabiPlayer. Bonne écoute !</string>
     <string name="all_files_access_description">Pour modifier les métadonnées des chansons (fichiers .mp3), FabiPlayer a besoin d\'un accès spécial à tous les fichiers. Cela nous permet de modifier directement les balises des pistes. Veuillez accorder cette autorisation sur l\'écran suivant pour activer la modification des métadonnées.</string>
     <string name="cloud_download_action">Télécharger</string>
     <string name="cloud_download_queued">En attente</string>
@@ -387,7 +382,6 @@
         <item quantity="one">1 playlist synchronisée</item>
         <item quantity="other">%1$d playlists synchronisées</item>
     </plurals>
-    <string name="lyrics_cd_open">Ouvrir les paroles</string>
     <string name="playlist_navigation_failed_toast">Impossible d\'ouvrir cette playlist pour le moment.</string>
     <string name="about_maintainer_role">Mainteneur</string>
     <string name="about_maintainer_detail">Auteur du fork et mainteneur de FabiPlayer.</string>

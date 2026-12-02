@@ -122,7 +122,6 @@
     <string name="setup_theme_follow_description">Přizpůsobí se aktuálnímu vzhledu telefonu.</string>
     <string name="setup_compact_mode_pill_hint">Kompaktní plovoucí navigace</string>
     <string name="setup_compact_mode_tab_hint">Standardní řádek karet</string>
-    <string name="setup_preview_songs_label">Skladby</string>
     <string name="setup_nav_floating_pill_description">Plovoucí lišta se zaoblenými rohy</string>
     <string name="setup_nav_full_width_description">Standardní lišta přes celou šířku</string>
     <string name="dialog_delete_song_title">Smazat skladbu?</string>
@@ -193,8 +192,6 @@
     <string name="licenses_tab_libraries">Knihovny</string>
     <string name="licenses_tab_fonts">Písma</string>
     <string name="licenses_tab_contributors">Přispěvatelé</string>
-    <string name="navigation_rail_expand">Rozbalit navigaci</string>
-    <string name="navigation_rail_collapse">Sbalit navigaci</string>
     <string name="licenses_tab_raw_notice">Plné znění</string>
     <string name="licenses_search_placeholder">Hledat knihovny nebo licence…</string>
     <string name="licenses_cd_clear_search">Vymazat hledání</string>
@@ -304,8 +301,6 @@
     <string name="detail_hero_duration_minutes">%1$d min</string>
     <string name="licenses_tab_data">Data</string>
     <string name="screen_subsonic_dashboard_title">Subsonic</string>
-    <string name="setup_beta_label">Beta</string>
-    <string name="setup_beta_symbol">β</string>
     <plurals name="audio_bookmarks_moments_count">
         <item quantity="one">1 moment</item>
         <item quantity="few">%1$d momenty</item>

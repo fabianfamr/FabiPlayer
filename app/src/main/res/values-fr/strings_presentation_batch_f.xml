@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Relâchement du glissement</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Niveau de développement requis pour que les composants retardés deviennent visibles.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Seuil de développement</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Applique un flou de profondeur de champ aux paroles inactives.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Effet de flou des paroles</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Les espaces réservés apparaissent après %1$d%% de réduction</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Retarder les commandes de lecture, de recherche et de favoris.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Commandes de lecture</string>

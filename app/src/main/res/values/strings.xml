@@ -1,8 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">FabiPlayer</string>
-    <string name="app_name_change_title">App Name Change</string>
-    <string name="app_name_change_message">This app is now FabiPlayer. Keep playing!</string>
-    <string name="do_not_show_again">Do not show again</string>
     <string name="dismiss">Dismiss</string>
     <string name="all_files_access_title">Special Permission Required</string>
     <string name="all_files_access_description">To edit song metadata (.mp3 files), FabiPlayer needs special access to all files. This allows us to modify track tags directly. Please grant this permission on the next screen to enable metadata editing.</string>
@@ -37,7 +34,6 @@
     <string name="search">Search</string>
 
     <string name="lyrics">Lyrics</string>
-    <string name="lyrics_cd_open">Open lyrics</string>
     <string name="loading_lyrics">Loading lyrics…</string>
     <string name="lyrics_provided_by">Lyrics provided by</string>
     <string name="lrclib_uri" translatable="false">https://lrclib.net/</string>
@@ -51,7 +47,6 @@
     <string name="lyrics_server_error">Server error (code %d). Please try again later.</string>
     <string name="lyrics_remote_disabled">Online lyrics are disabled in settings.</string>
     <string name="found_n_matches_format">Found %d match(es)</string>
-    <string name="searched_for_x_format">Searched for \"%s\"</string>
     <string name="searching_lyrics">Searching for lyrics…</string>
     <string name="lyrics_already_available">Lyrics already available. Online fetch skipped.</string>
     <string name="lyrics_embedded_already_available">Embedded lyrics already found. Online fetch skipped.</string>
@@ -198,7 +193,6 @@
     <string name="player_delete_file_not_found">Can\'t delete the file or file not found</string>
     <string name="player_deletion_cancelled">Deletion cancelled</string>
     <string name="player_permission_denied_edit_files">Permission denied – cannot edit files</string>
-    <string name="player_permission_denied_save_lyrics">Permission denied – cannot save lyrics</string>
     <string name="player_permission_denied_edit_this_file">Permission denied – cannot edit this file</string>
     <string name="metadata_updated_successfully">Metadata updated successfully</string>
     <string name="metadata_edit_write_interrupted">Save interrupted. A full copy was kept and the song will be restored later.</string>
@@ -208,7 +202,7 @@
     <string name="metadata_restore_incomplete">Some songs could not be restored yet. The app will try again later.</string>
     <string name="metadata_restore_permission_denied">Songs not restored. The app will ask again later or when you edit one.</string>
     <string name="player_updating_n_songs">Updating %1$d songs…</string>
-    <string name="player_batch_genre_updated_all">Successfully updated %1$d songs!</string>
+    <string name="player_batch_genre_updated_all">Successfully updated %1$d songs.</string>
     <string name="player_batch_genre_updated_partial">Updated %1$d songs. Failed: %2$d</string>
     <string name="playlist_restored_toast">Playlist restored</string>
     <string name="delete_songs_permanent_message">These songs will be permanently deleted from your device and cannot be recovered.</string>
@@ -327,7 +321,7 @@
     <string name="musicbrainz_applied">MusicBrainz identifiers saved. Missing year and placeholder names were enriched.</string>
 
     <!-- Lyrics Import & Translation -->
-    <string name="lyrics_imported_success">Lyrics imported successfully!</string>
+    <string name="lyrics_imported_success">Lyrics imported successfully.</string>
     <string name="lyrics_import_no_song">No song selected for lyrics import.</string>
     <string name="lyrics_import_read_error">Error reading file.</string>
     <string name="lyrics_import_error_unsupported_extension">Only .lrc and .ttml lyrics files are supported.</string>

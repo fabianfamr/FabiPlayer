@@ -69,10 +69,6 @@
     <string name="presentation_batch_g_album_sel_limit">Batas: %1$d album per pilihan.</string>
     <string name="presentation_batch_g_album_sel_queue_hint">Antrekan + putar menghormati urutan pilihan Anda.</string>
     <string name="presentation_batch_g_album_sel_selected">terpilih</string>
-    <string name="presentation_batch_g_app_tagline">Pemutar Musik</string>
-    <string name="sidebar_edit_shortcuts">Edit pintasan</string>
-    <string name="sidebar_shortcuts_dialog_title">Pintasan bilah sisi</string>
-    <string name="sidebar_open">Buka menu</string>
     <string name="presentation_batch_g_artist_cd_configure">Konfigurasikan</string>
     <string name="presentation_batch_g_artist_ex_1_in">\"Artis1/Artis2\"</string>
     <string name="presentation_batch_g_artist_ex_1_out">Artis1, Artis2</string>
@@ -359,7 +355,6 @@
     <string name="presentation_batch_g_streaming_subtitle">Alirkan musik dari akun cloud Anda</string>
     <string name="presentation_batch_g_streaming_title">Cloud Streaming</string>
     <string name="presentation_batch_g_sync_percent">%1$d%%</string>
-    <string name="presentation_batch_g_topbar_build_debug">Debug</string>
     <string name="presentation_batch_g_topbar_build_stable">Stabil</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Log Perubahan</string>
     <string name="presentation_batch_g_yes">Ya</string>

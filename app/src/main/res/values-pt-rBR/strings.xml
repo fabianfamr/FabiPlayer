@@ -1,8 +1,5 @@
 ﻿<resources>
     <string name="app_name" translatable="false">FabiPlayer</string>
-    <string name="app_name_change_title">Alterar nome do aplicativo</string>
-    <string name="app_name_change_message">Este aplicativo agora é o FabiPlayer. Continue ouvindo!</string>
-    <string name="do_not_show_again">Não mostrar novamente</string>
     <string name="dismiss">Dispensar</string>
     <string name="all_files_access_title">Permissão especial necessária</string>
     <string name="all_files_access_description">Para editar os metadados das músicas (arquivos .mp3), o FabiPlayer precisa de acesso especial a todos os arquivos. Isso permite modificar diretamente as tags das faixas. Conceda essa permissão na próxima tela para ativar a edição de metadados.</string>
@@ -50,7 +47,6 @@
     <string name="lyrics_server_error">Erro no servidor (código %d). Tente novamente mais tarde.</string>
     <string name="lyrics_remote_disabled">A busca de letras na internet está desativada nas configurações.</string>
     <string name="found_n_matches_format">Resultados encontrados: %d</string>
-    <string name="searched_for_x_format">Pesquisa por \"%s\"</string>
     <string name="searching_lyrics">Pesquisando letras…</string>
     <string name="lyrics_already_available">As letras já estão disponíveis. A busca online foi ignorada.</string>
     <string name="lyrics_embedded_already_available">Já foram encontradas letras incorporadas ao arquivo. A busca online foi ignorada.</string>
@@ -184,7 +180,6 @@
     <string name="player_delete_file_not_found">Não é possível excluir o arquivo ou ele não foi encontrado</string>
     <string name="player_deletion_cancelled">Exclusão cancelada</string>
     <string name="player_permission_denied_edit_files">Permissão negada: não é possível editar arquivos</string>
-    <string name="player_permission_denied_save_lyrics">Permissão negada: não é possível salvar letras</string>
     <string name="player_permission_denied_edit_this_file">Permissão negada: não é possível editar este arquivo</string>
     <string name="metadata_updated_successfully">Metadados atualizados com sucesso</string>
     <string name="metadata_edit_write_interrupted">Salvamento interrompido. Uma cópia completa foi preservada, e a música será restaurada mais tarde.</string>
@@ -414,7 +409,6 @@
         <item quantity="one">1 audição na fila</item>
         <item quantity="other">%1$d audições na fila</item>
     </plurals>
-    <string name="lyrics_cd_open">Abrir letras</string>
     <string name="playlist_navigation_failed_toast">Não foi possível abrir esta playlist agora.</string>
     <string name="about_maintainer_role">Mantenedor</string>
     <string name="about_maintainer_detail">Autor do fork e mantenedor do FabiPlayer.</string>

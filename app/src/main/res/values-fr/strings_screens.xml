@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">Bibliothèques</string>
     <string name="licenses_tab_fonts">Polices</string>
     <string name="licenses_tab_contributors">Contributeurs</string>
-    <string name="navigation_rail_expand">Développer la navigation</string>
-    <string name="navigation_rail_collapse">Réduire la navigation</string>
     <string name="licenses_tab_data">Données</string>
     <string name="licenses_tab_raw_notice">Avis brut</string>
     <string name="licenses_search_placeholder">Rechercher des bibliothèques ou des licences…</string>
@@ -197,8 +195,6 @@
     <string name="setup_backup_created_format">Créé le %1$s</string>
     <string name="setup_backup_from_version">Sauvegarde de la version %1$s</string>
     <string name="setup_backup_have_title">Avez-vous une sauvegarde ?</string>
-    <string name="setup_beta_label">Bêta</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">Vérification du paquet de sauvegarde…</string>
     <string name="setup_choose_folders_ignore">Choisir les dossiers à ignorer</string>
     <string name="setup_compact_mode">Mode compact</string>
@@ -235,7 +231,6 @@
     <string name="setup_permission_media_title">Autorisation média</string>
     <string name="setup_permission_notifications_description">Activez les notifications pour contrôler votre musique depuis l\'écran de verrouillage et le volet de notification.</string>
     <string name="setup_permission_notifications_title">Notifications</string>
-    <string name="setup_preview_songs_label">Chansons</string>
     <string name="setup_recommended">Recommandé</string>
     <string name="setup_restore_backup_subtitle">Vérifiez ce que vous voulez importer avant de terminer la configuration.</string>
     <string name="setup_restore_backup_title">Restaurer une sauvegarde</string>

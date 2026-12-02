@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">Rimuovi dalla cronologia</string>
     <string name="cd_select_all">Seleziona tutti</string>
     <string name="confirm">Conferma</string>
-    <string name="dialog_cannot_undo">Questa azione non può essere annullata.</string>
     <string name="dialog_palette_progress_format">%1$d di %2$d completati</string>
     <string name="dialog_palette_regenerate_failed">Impossibile rigenerare la palette per %1$s</string>
     <string name="dialog_palette_regenerated">Palette rigenerata per %1$s</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">Questo cancellerà la cache statistiche e forzerà un ricalcolo dalla cronologia del database.</string>
     <string name="dialog_regenerate_stats_title">Rigenerare statistiche?</string>
     <string name="dialog_regenerating_palettes_title">Rigenerazione palette album…</string>
-    <string name="dialog_reset_lyrics_title">Reimpostare testi importati?</string>
     <string name="import_backup_hint">Seleziona un file .pxpl da ispezionare. Sceglierai quali sezioni ripristinare nel passaggio successivo.</string>
     <string name="import_backup_toolbar_title">Importa backup</string>
     <string name="import_browse_file">Sfoglia file</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">Predefinito</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Tema app</string>
-    <string name="setcat_application">Applicazione</string>
     <string name="setcat_artists_subtitle">Opzioni parsing multi-artista e organizzazione.</string>
     <string name="setcat_group_local_albums_by_title">Raggruppa gli album locali per titolo</string>
     <string name="setcat_group_local_albums_by_title_subtitle">Unisce i brani locali con lo stesso titolo dell\'album, anche se gli artisti dell\'album sono diversi. Può unire anche album non correlati con lo stesso titolo.</string>
@@ -215,15 +212,12 @@
     <string name="setcat_replaygain_enable_subtitle">Normalizza i livelli di volume usando i metadati ReplayGain dai file audio.</string>
     <string name="setcat_replaygain_enable_title">Abilita ReplayGain</string>
     <string name="setcat_replaygain_section">Normalizzazione volume (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">Rimuovi tutti i testi importati dal database.</string>
     <string name="setcat_lyrics_title">Testi</string>
     <string name="setcat_lyrics_subtitle">Dimensione del testo, sfocatura e fonti dei testi</string>
     <string name="setcat_lyrics_readability_section">Leggibilità e movimento</string>
     <string name="setcat_lyrics_font_size_title">Dimensione testi</string>
     <string name="setcat_lyrics_font_size_subtitle">Dimensione del testo per testi sincronizzati e semplici</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Attiva Testi animati qui sopra per usare questo effetto.</string>
-    <string name="setcat_reset_imported_lyrics_title">Reimposta testi importati</string>
     <string name="setcat_restore_backup_section">Ripristina backup</string>
     <string name="setcat_select_export">Seleziona ed esporta</string>
     <string name="setcat_select_restore">Seleziona e ripristina</string>
@@ -288,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">Informazioni su FabiPlayer</string>
     <string name="updates_title">Aggiornamenti</string>
     <string name="updates_settings_subtitle">Controllo versioni e canale di rilascio</string>
-    <string name="updates_check_row_title">Cerca aggiornamenti</string>
     <string name="updates_installed_version">Installata: %1$s</string>
     <string name="updates_channel_stable">Stabile</string>
     <string name="updates_channel_alpha">Alpha</string>
@@ -363,8 +356,6 @@
     <string name="playback_speed_custom_supporting">Da %1$s× a %2$s×, fino a due decimali</string>
     <string name="playback_speed_custom_error">Inserisci una velocità da %1$s× a %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="cd_hide_api_key">Nascondi chiave API</string>
-    <string name="cd_show_api_key">Mostra chiave API</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Attendi prima di cambiare</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay_desc">Attende la durata configurata prima di applicare i nuovi colori, ideale quando si saltano i brani rapidamente.</string>
     <string name="setcat_global_now_playing_theme_transition_mode_desc">Scegli se i colori dell\'app cambiano progressivamente durante il tempo selezionato o attendono la fine del ritardo.</string>
@@ -380,7 +371,6 @@
     <string name="setcat_system_font_title">Usa carattere di sistema</string>
     <string name="updates_channel_stable_description">Versioni testate pubblicate su GitHub.</string>
     <string name="updates_channel_stable_source">Stabile · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">Apri pagina GitHub</string>
     <string name="updates_switch_dialog_body">Le build stabili e alpha provengono da GitHub Releases. Se firmate con chiavi diverse, Android non può aggiornare una con l\'altra. La disinstallazione elimina i dati dell\'app, quindi fai prima un backup.</string>
     <string name="updates_switch_step_download_stable">2. Scarica l\'APK stabile da GitHub Releases.</string>
 </resources>

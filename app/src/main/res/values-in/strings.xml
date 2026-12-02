@@ -28,7 +28,6 @@
     <string name="album_id_not_found">ID album tidak ditemukan</string>
     <string name="album_not_found">Album tidak ditemukan</string>
     <string name="all_files_access_title">Izin Khusus Diperlukan</string>
-    <string name="app_name_change_title">Perubahan Nama Aplikasi</string>
     <string name="artist_id_not_found">ID artis tidak ditemukan</string>
     <string name="artist_picker_count_multiple">%1$d artis</string>
     <string name="artist_picker_count_single">1 artis</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Crash uji coba dipicu dari Opsi Pengembang - Ini disengaja untuk menguji sistem pelaporan crash</string>
     <string name="disc_number_header">Disc %d</string>
     <string name="dismiss">Tutup</string>
-    <string name="do_not_show_again">Jangan tampilkan lagi</string>
     <string name="duplicates_group_count">%1$d salinan</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">Tidak ada trek duplikat ditemukan.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">Hanya %1$d album pertama yang dimasukkan ke antrean</string>
     <string name="player_permission_denied_edit_files">Izin ditolak – tidak dapat mengedit file</string>
     <string name="player_permission_denied_edit_this_file">Izin ditolak – tidak dapat mengedit file ini</string>
-    <string name="player_permission_denied_save_lyrics">Izin ditolak – tidak dapat menyimpan lirik</string>
     <string name="player_playback_stopped_eot">Pemutaran berhenti: %1$s selesai (Akhir Trek).</string>
     <string name="player_queue_name_selected_albums">Album Terpilih</string>
     <string name="player_share_zip_failed_format">Gagal berbagi: %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">Synced (dengan timestamp)</string>
     <string name="search">Cari</string>
     <string name="search_lyrics_online_prompt">Apakah Anda ingin mencari lirik secara online?</string>
-    <string name="searched_for_x_format">Mencari \"%s\"</string>
     <string name="searching_lyrics">Mencari lirik…</string>
     <string name="setcat_find_duplicates_subtitle">Pindai pustaka Anda untuk mencari trek yang muncul lebih dari sekali.</string>
     <string name="setcat_find_duplicates_title">Temukan trek duplikat</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">Bilah pemutar ringkas</string>
     <string name="widget_control_4x2_desc">Kontrol penuh dengan acak dan ulangi</string>
     <string name="widget_grid_2x2_desc">Pemutar kotak minimalis</string>
-    <string name="app_name_change_message">Aplikasi ini sekarang bernama FabiPlayer. Selamat mendengarkan!</string>
     <string name="all_files_access_description">Untuk mengedit metadata lagu (file .mp3), FabiPlayer memerlukan akses khusus ke semua file. Ini memungkinkan kami mengubah tag trek secara langsung. Harap berikan izin ini di layar berikutnya untuk mengaktifkan pengeditan metadata.</string>
     <string name="cloud_download_action">Unduh</string>
     <string name="cloud_download_queued">Dalam antrean</string>
@@ -387,7 +382,6 @@
         <item quantity="one">1 daftar putar disinkronkan</item>
         <item quantity="other">%1$d daftar putar disinkronkan</item>
     </plurals>
-    <string name="lyrics_cd_open">Buka lirik</string>
     <string name="playlist_navigation_failed_toast">Tidak dapat membuka daftar putar ini saat ini.</string>
     <string name="about_maintainer_role">Pengelola</string>
     <string name="about_maintainer_detail">Penulis fork dan pengelola FabiPlayer.</string>

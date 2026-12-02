@@ -86,7 +86,6 @@
     <string name="error_name_empty">Nama tidak boleh kosong</string>
     <string name="folder_state_excluded">Dikecualikan</string>
     <string name="folder_state_included">Disertakan</string>
-    <string name="home_option_dj_mashup">DJ Mashup</string>
     <string name="lyrics_more_adjust_sync">Sesuaikan sinkronisasi</string>
     <string name="lyrics_more_alignment">Perataan</string>
     <string name="lyrics_more_appearance">Tampilan</string>
@@ -105,7 +104,6 @@
         <item quantity="other">%1$d GENRE</item>
     </plurals>
     <string name="multi_selection_genres_queue_hint">Lakukan operasi batch pada semua lagu dalam genre ini.</string>
-    <string name="multi_selection_selected">terpilih</string>
     <plurals name="multi_selection_songs_count_upper">
         <item quantity="other">%1$d LAGU</item>
     </plurals>
@@ -169,11 +167,8 @@
     <string name="song_info_tone_success">"%1$s" ditetapkan sebagai %2$s</string>
     <string name="widget_album_art">Sampul album</string>
     <string name="widget_album_art_placeholder">Placeholder sampul album</string>
-    <string name="widget_preview_artist">Artis</string>
-    <string name="widget_preview_song_title">Judul lagu</string>
     <string name="widget_tap_to_open">Ketuk untuk membuka</string>
     <string name="widget_tap_to_play">Ketuk untuk memutar</string>
-    <string name="widget_wavy_progress_bar_desc">Bilah progres, %1$d persen</string>
     <string name="song_info_tone_picker_body">Pilih tempat FabiPlayer harus memasang suara ini.</string>
     <string name="song_info_ringtone_permission_prompt">Aktifkan Ubah setelan sistem, lalu kembali ke FabiPlayer untuk menyelesaikannya secara otomatis.</string>
     <string name="edit_song_custom_metadata_heading">Metadata opsional</string>

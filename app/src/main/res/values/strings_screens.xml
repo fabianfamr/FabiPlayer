@@ -55,7 +55,7 @@
     <string name="audio_bookmarks_rename_title">Rename bookmark</string>
     <string name="audio_bookmarks_rename_subtitle">Update the label for this saved cue.</string>
     <string name="audio_bookmarks_unknown_audio">Unknown audio</string>
-    <string name="easter_egg_thank_you">Thank you for using FabiPlayer!</string>
+    <string name="easter_egg_thank_you">Thank you for using FabiPlayer.</string>
 
     <string name="word_delimiter_section_title">Current Word Delimiters</string>
     <string name="word_delimiter_section_subtitle">These keywords split artist names when surrounded by spaces. Matched case-insensitively. Tap to remove.</string>
@@ -90,8 +90,6 @@
     <string name="accounts_unable_open_screen">Unable to open this screen right now.</string>
 
     <string name="setup_welcome_prefix">Welcome to </string>
-    <string name="setup_beta_symbol">β</string>
-    <string name="setup_beta_label">Beta</string>
     <string name="setup_intro_body">Let\'s get everything set up for you.</string>
     <string name="setup_checking_backup">Checking backup package…</string>
     <string name="setup_theme_title">App Theme</string>
@@ -113,7 +111,7 @@
     <string name="tab_songs">SONGS</string>
     <string name="tab_albums">ALBUMS</string>
     <string name="tab_artists">ARTISTS</string>
-    <string name="setup_all_set_title">All Set!</string>
+    <string name="setup_all_set_title">Setup complete</string>
     <string name="setup_all_set_body">You\'re ready to enjoy your music.</string>
     <string name="setup_restore_backup_title">Restore Backup</string>
     <string name="setup_restore_backup_subtitle">Review what you want to import before finishing setup.</string>
@@ -121,7 +119,7 @@
     <string name="setup_backup_created_format">Created %1$s</string>
     <string name="setup_backup_from_version">Backup from %1$s</string>
     <string name="unknown_version">Unknown version</string>
-    <string name="setup_lets_go">Let\'s Go!</string>
+    <string name="setup_lets_go">Get started</string>
     <string name="setup_step_format">Step %1$d of %2$d</string>
     <string name="setup_app_navigation_title">App Navigation</string>
     <string name="setup_app_navigation_subtitle">Choose the style of the bottom navigation bar.</string>
@@ -173,7 +171,6 @@
     <string name="setup_theme_follow_description">Match your phone\'s current appearance setting.</string>
     <string name="setup_compact_mode_pill_hint">Using minimal pill navigation</string>
     <string name="setup_compact_mode_tab_hint">Using standard tab row</string>
-    <string name="setup_preview_songs_label">Songs</string>
     <string name="setup_nav_floating_pill_description">Floating pill with rounded corners</string>
     <string name="setup_nav_full_width_description">Standard full-width bar</string>
 
@@ -208,7 +205,7 @@
     <string name="mashup_cd_play_pause">Play/Pause</string>
     <string name="cd_song_cover">Song cover</string>
 
-    <string name="crash_report_title">Oops! Something went wrong</string>
+    <string name="crash_report_title">Unexpected application error</string>
     <string name="crash_report_subtitle">The app crashed during your last session. Help us fix this by sharing the crash report.</string>
     <string name="crash_report_date_line">Date: %1$s</string>
     <string name="crash_report_error_label">Error:</string>
@@ -255,8 +252,6 @@
     <string name="licenses_tab_libraries">Libraries</string>
     <string name="licenses_tab_fonts">Fonts</string>
     <string name="licenses_tab_contributors">Contributors</string>
-    <string name="navigation_rail_expand">Expand navigation</string>
-    <string name="navigation_rail_collapse">Collapse navigation</string>
     <string name="licenses_tab_data">Data</string>
     <string name="licenses_tab_raw_notice">Raw notice</string>
     <string name="licenses_search_placeholder">Search libraries or licenses…</string>

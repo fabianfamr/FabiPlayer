@@ -13,7 +13,7 @@
     <string name="lyrics_background_vocals_title">Background vocals</string>
     <string name="lyrics_background_vocals_subtitle">Show backing vocals in smaller text under the main line</string>
 
-    <!-- AI Lyrics Translation & Pronunciation -->
+    <!-- Lyrics Translation & Pronunciation -->
     <string name="setcat_lyrics_translation_section">Translation &amp; Pronunciation</string>
     <string name="lyrics_auto_translate_title">Auto-translate lyrics</string>
     <string name="lyrics_auto_translate_subtitle">Automatically translate lyrics and show pronunciation when opening a song</string>
@@ -56,7 +56,7 @@
     <string name="lyrics_batch_fetch_preparing">Checking library for songs without synced lyrics…</string>
     <string name="lyrics_batch_fetch_progress">Searching %1$d / %2$d · %3$s</string>
     <string name="lyrics_batch_fetch_stats">Found: %1$d · Not found: %2$d</string>
-    <string name="lyrics_batch_fetch_none_missing">All songs already have synchronized lyrics!</string>
+    <string name="lyrics_batch_fetch_none_missing">All songs already have synchronized lyrics.</string>
     <string name="lyrics_batch_fetch_complete">Lyrics search finished: %1$d synced found, %2$d not found</string>
     <string name="lyrics_batch_fetch_cancelled">Lyrics search cancelled (%1$d found)</string>
     <string name="lyrics_batch_fetch_failed">Couldn\'t complete missing lyrics search</string>

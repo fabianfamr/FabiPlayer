@@ -28,7 +28,6 @@
     <string name="album_id_not_found">ID album non trovato</string>
     <string name="album_not_found">Album non trovato</string>
     <string name="all_files_access_title">Autorizzazione speciale richiesta</string>
-    <string name="app_name_change_title">Cambio nome app</string>
     <string name="artist_id_not_found">ID artista non trovato</string>
     <string name="artist_picker_count_multiple">%1$d artisti</string>
     <string name="artist_picker_count_single">1 artista</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Crash di test attivato dalle Opzioni sviluppatore - Questo è intenzionale per testare il sistema di segnalazione crash</string>
     <string name="disc_number_header">Disco %d</string>
     <string name="dismiss">Ignora</string>
-    <string name="do_not_show_again">Non mostrare più</string>
     <string name="duplicates_group_count">%1$d copie</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">Nessuna traccia duplicata trovata.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">Solo i primi %1$d album sono stati aggiunti alla coda</string>
     <string name="player_permission_denied_edit_files">Permesso negato – impossibile modificare i file</string>
     <string name="player_permission_denied_edit_this_file">Permesso negato – impossibile modificare questo file</string>
-    <string name="player_permission_denied_save_lyrics">Permesso negato – impossibile salvare il testo</string>
     <string name="player_playback_stopped_eot">Riproduzione interrotta: %1$s terminato (Fine traccia).</string>
     <string name="player_queue_name_selected_albums">Album selezionati</string>
     <string name="player_share_zip_failed_format">Condivisione non riuscita: %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">Sincronizzati (con timestamp)</string>
     <string name="search">Cerca</string>
     <string name="search_lyrics_online_prompt">Vuoi cercare i testi online?</string>
-    <string name="searched_for_x_format">Ricerca di \"%s\"</string>
     <string name="searching_lyrics">Ricerca testi…</string>
     <string name="setcat_find_duplicates_subtitle">Cerca nella tua libreria le tracce che compaiono più di una volta.</string>
     <string name="setcat_find_duplicates_title">Trova tracce duplicate</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">Barra di riproduzione compatta</string>
     <string name="widget_control_4x2_desc">Controlli completi con modalità casuale e ripetizione</string>
     <string name="widget_grid_2x2_desc">Lettore quadrato minimalista</string>
-    <string name="app_name_change_message">Questa app ora si chiama FabiPlayer. Continua ad ascoltare!</string>
     <string name="all_files_access_description">Per modificare i metadati dei brani (file .mp3), FabiPlayer ha bisogno di un accesso speciale a tutti i file. Questo ci permette di modificare direttamente i tag delle tracce. Concedi questo permesso nella schermata successiva per abilitare la modifica dei metadati.</string>
     <string name="cloud_download_action">Scarica</string>
     <string name="cloud_download_queued">In coda</string>
@@ -387,7 +382,6 @@
         <item quantity="one">1 playlist sincronizzata</item>
         <item quantity="other">%1$d playlist sincronizzate</item>
     </plurals>
-    <string name="lyrics_cd_open">Apri testi</string>
     <string name="playlist_navigation_failed_toast">Impossibile aprire questa playlist al momento.</string>
     <string name="about_maintainer_role">Manutentore</string>
     <string name="about_maintainer_detail">Autore del fork e manutentore di FabiPlayer.</string>

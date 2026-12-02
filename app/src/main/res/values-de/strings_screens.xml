@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">Bibliotheken</string>
     <string name="licenses_tab_fonts">Schriftarten</string>
     <string name="licenses_tab_contributors">Mitwirkende</string>
-    <string name="navigation_rail_expand">Navigation ausklappen</string>
-    <string name="navigation_rail_collapse">Navigation einklappen</string>
     <string name="licenses_tab_data">Daten</string>
     <string name="licenses_tab_raw_notice">Originaltext</string>
     <string name="licenses_search_placeholder">Bibliotheken oder Lizenzen suchen…</string>
@@ -197,8 +195,6 @@
     <string name="setup_backup_created_format">Erstellt %1$s</string>
     <string name="setup_backup_from_version">Backup von %1$s</string>
     <string name="setup_backup_have_title">Hast du ein Backup?</string>
-    <string name="setup_beta_label">Beta</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">Backup wird geprüft…</string>
     <string name="setup_choose_folders_ignore">Zu ignorierende Ordner wählen</string>
     <string name="setup_compact_mode">Kompaktmodus</string>
@@ -235,7 +231,6 @@
     <string name="setup_permission_media_title">Medienberechtigung</string>
     <string name="setup_permission_notifications_description">Musik vom Sperrbildschirm und der Benachrichtigungsleiste steuern.</string>
     <string name="setup_permission_notifications_title">Benachrichtigungen</string>
-    <string name="setup_preview_songs_label">Songs</string>
     <string name="setup_recommended">Empfohlen</string>
     <string name="setup_restore_backup_subtitle">Vor dem Abschluss prüfen, was importiert werden soll.</string>
     <string name="setup_restore_backup_title">Backup wiederherstellen</string>

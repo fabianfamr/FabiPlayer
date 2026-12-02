@@ -28,7 +28,6 @@
     <string name="album_id_not_found">Album-ID ikke funnet</string>
     <string name="album_not_found">Album ikke funnet</string>
     <string name="all_files_access_title">Spesiell tillatelse kreves</string>
-    <string name="app_name_change_title">Endring av app-navn</string>
     <string name="artist_id_not_found">Artist-ID ikke funnet</string>
     <string name="artist_picker_count_multiple">%1$d artister</string>
     <string name="artist_picker_count_single">1 artist</string>
@@ -65,7 +64,6 @@
     <string name="dev_test_crash_message">Test-krasj utløst fra Utvikleralternativer – Dette er med hensikt for å teste rapporteringssystemet</string>
     <string name="disc_number_header">Disk %d</string>
     <string name="dismiss">Lukk</string>
-    <string name="do_not_show_again">Ikke vis igjen</string>
     <string name="duplicates_group_count">%1$d kopier</string>
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="duplicates_none">Ingen duplikatspor funnet.</string>
@@ -158,7 +156,6 @@
     <string name="player_only_first_n_albums_queued">Bare de første %1$d albumene ble lagt i kø</string>
     <string name="player_permission_denied_edit_files">Tilgang nektet – kan ikke redigere filer</string>
     <string name="player_permission_denied_edit_this_file">Tilgang nektet – kan ikke redigere denne filen</string>
-    <string name="player_permission_denied_save_lyrics">Tilgang nektet – kan ikke lagre sangtekster</string>
     <string name="player_playback_stopped_eot">Avspilling stoppet: %1$s fullført (slutt på spor).</string>
     <string name="player_queue_name_selected_albums">Valgte album</string>
     <string name="player_share_zip_failed_format">Deling mislyktes: %1$s</string>
@@ -184,7 +181,6 @@
     <string name="save_synced_lyrics">Synkronisert (med tidsstempler)</string>
     <string name="search">Søk</string>
     <string name="search_lyrics_online_prompt">Vil du søke etter sangtekster på nettet?</string>
-    <string name="searched_for_x_format">Søkte etter \"%s\"</string>
     <string name="searching_lyrics">Søker etter sangtekster…</string>
     <string name="setcat_find_duplicates_subtitle">Skann biblioteket ditt etter spor som finnes mer enn én gang.</string>
     <string name="setcat_find_duplicates_title">Finn duplikatspor</string>
@@ -229,7 +225,6 @@
     <string name="widget_bar_4x1_desc">Kompakt spillerlinje</string>
     <string name="widget_control_4x2_desc">Full kontroll med blanding og repetisjon</string>
     <string name="widget_grid_2x2_desc">Minimalistisk kvadratisk spiller</string>
-    <string name="app_name_change_message">Denne appen heter nå FabiPlayer. Fortsett å lytte!</string>
     <string name="all_files_access_description">For å redigere sangmetadata (.mp3-filer) trenger FabiPlayer spesiell tilgang til alle filer. Dette lar oss endre sporenes tagger direkte. Gi denne tillatelsen på neste skjerm for å aktivere redigering av metadata.</string>
     <string name="cloud_download_action">Last ned</string>
     <string name="cloud_download_queued">I kø</string>
@@ -387,7 +382,6 @@
         <item quantity="one">1 synkronisert spilleliste</item>
         <item quantity="other">%1$d synkroniserte spillelister</item>
     </plurals>
-    <string name="lyrics_cd_open">Åpne sangtekst</string>
     <string name="playlist_navigation_failed_toast">Kunne ikke åpne denne spillelisten akkurat nå.</string>
     <string name="about_maintainer_role">Vedlikeholder</string>
     <string name="about_maintainer_detail">Fork-forfatter og vedlikeholder av FabiPlayer.</string>

@@ -56,8 +56,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Soltar arrastre</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Qué tan expandido debe estar el panel antes de que los componentes retrasados sean visibles.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Umbral de expansión</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Aplica un desenfoque de profundidad de campo a las letras inactivas.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Efecto de desenfoque de letras</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Los marcadores de posición aparecen después del %1$d%% de colapso</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Retrasar los controles de reproducción/pausa, búsqueda y favoritos.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Controles de reproducción</string>
@@ -89,7 +87,7 @@
     <string name="presentation_batch_f_palette_label_tonal_spot">Tonal Spot</string>
     <string name="presentation_batch_f_palette_label_vibrant">Vibrante</string>
     <string name="presentation_batch_f_palette_style_expressive_desc">Cambios de tono y contraste marcados.</string>
-    <string name="presentation_batch_f_palette_style_fruit_salad_desc">Acentos juguetones y rotados.</string>
+    <string name="presentation_batch_f_palette_style_fruit_salad_desc">Acentos de color dinámicos y rotados.</string>
     <string name="presentation_batch_f_palette_style_heading">Estilo de paleta</string>
     <string name="presentation_batch_f_palette_style_subtitle">Elige los colores del álbum para la interfaz del reproductor.</string>
     <string name="presentation_batch_f_palette_style_tonal_spot_desc">Equilibrado y calmado.</string>
@@ -97,8 +95,8 @@
     <string name="presentation_batch_f_percent">%1$d%%</string>
     <string name="presentation_batch_f_pick_image">Elegir imagen</string>
     <string name="presentation_batch_f_playlist_name_label">Nombre de la lista</string>
-    <string name="presentation_batch_f_playlist_name_placeholder">Mi mezcla genial</string>
-    <string name="presentation_batch_f_rebuild_database">Rebuild base de datos</string>
+    <string name="presentation_batch_f_playlist_name_placeholder">Mi mezcla</string>
+    <string name="presentation_batch_f_rebuild_database">Reconstruir base de datos</string>
     <string name="presentation_batch_f_refresh_library_subtitle">Buscar en toda la biblioteca archivos nuevos y modificados.</string>
     <string name="presentation_batch_f_refresh_library_title">Actualizar biblioteca</string>
     <string name="presentation_batch_f_refresh_lyrics_processing">Procesando %1$d de %2$d canciones</string>

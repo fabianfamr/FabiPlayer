@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">Biblioteker</string>
     <string name="licenses_tab_fonts">Skrifttyper</string>
     <string name="licenses_tab_contributors">Bidragsytere</string>
-    <string name="navigation_rail_expand">Vis navigasjon</string>
-    <string name="navigation_rail_collapse">Skjul navigasjon</string>
     <string name="licenses_tab_data">Data</string>
     <string name="licenses_tab_raw_notice">Rå merknad</string>
     <string name="licenses_search_placeholder">Søk i biblioteker eller lisenser…</string>
@@ -197,8 +195,6 @@
     <string name="setup_backup_created_format">Opprettet %1$s</string>
     <string name="setup_backup_from_version">Sikkerhetskopi fra %1$s</string>
     <string name="setup_backup_have_title">Har du en sikkerhetskopi?</string>
-    <string name="setup_beta_label">Beta</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">Sjekker sikkerhetskopi…</string>
     <string name="setup_choose_folders_ignore">Velg mapper som skal ignoreres</string>
     <string name="setup_compact_mode">Kompakt modus</string>
@@ -235,7 +231,6 @@
     <string name="setup_permission_media_title">Medietilgang</string>
     <string name="setup_permission_notifications_description">Aktiver varslinger for å styre musikken fra låst skjerm.</string>
     <string name="setup_permission_notifications_title">Varslinger</string>
-    <string name="setup_preview_songs_label">Sanger</string>
     <string name="setup_recommended">Anbefalt</string>
     <string name="setup_restore_backup_subtitle">Se gjennom hva du vil importere før du fullfører oppsettet.</string>
     <string name="setup_restore_backup_title">Gjenopprett sikkerhetskopi</string>

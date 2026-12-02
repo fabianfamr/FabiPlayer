@@ -69,10 +69,6 @@
     <string name="presentation_batch_g_album_sel_limit">Limite: %1$d album per selezione.</string>
     <string name="presentation_batch_g_album_sel_queue_hint">Coda + riproduzione rispetta l\'ordine della tua selezione.</string>
     <string name="presentation_batch_g_album_sel_selected">selezionati</string>
-    <string name="presentation_batch_g_app_tagline">Lettore musicale</string>
-    <string name="sidebar_edit_shortcuts">Modifica scorciatoie</string>
-    <string name="sidebar_shortcuts_dialog_title">Scorciatoie della barra laterale</string>
-    <string name="sidebar_open">Apri menu</string>
     <string name="presentation_batch_g_artist_cd_configure">Configura</string>
     <string name="presentation_batch_g_artist_ex_1_in">\"Artista1/Artista2\"</string>
     <string name="presentation_batch_g_artist_ex_1_out">Artista1, Artista2</string>
@@ -359,7 +355,6 @@
     <string name="presentation_batch_g_streaming_subtitle">Riproduci in streaming la musica dai tuoi account cloud</string>
     <string name="presentation_batch_g_streaming_title">Streaming cloud</string>
     <string name="presentation_batch_g_sync_percent">%1$d%%</string>
-    <string name="presentation_batch_g_topbar_build_debug">Debug</string>
     <string name="presentation_batch_g_topbar_build_stable">Stabile</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Changelog</string>
     <string name="presentation_batch_g_yes">Sì</string>

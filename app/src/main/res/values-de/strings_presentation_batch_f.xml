@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Drag-Release</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Wie weit das Sheet aufgeklappt sein muss, bevor verzögerte Komponenten sichtbar werden.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Aufklapp-Schwelle</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Inaktive Lyrics mit Tiefenschärfe-Blur versehen.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Lyrics-Blur-Effekt</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Platzhalter erscheinen nach %1$d%% Einklappung</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Play/Pause, Suche und Favoriten-Steuerung verzögern.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Wiedergabe-Steuerung</string>

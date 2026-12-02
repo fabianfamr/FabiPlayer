@@ -8,8 +8,6 @@
     <string name="licenses_tab_libraries">المكتبات</string>
     <string name="licenses_tab_fonts">الخطوط</string>
     <string name="licenses_tab_contributors">المساهمون</string>
-    <string name="navigation_rail_expand">توسيع التنقل</string>
-    <string name="navigation_rail_collapse">طي التنقل</string>
     <string name="licenses_tab_data">البيانات</string>
     <string name="licenses_tab_raw_notice">الإشعار الأصلي</string>
     <string name="licenses_search_placeholder">البحث في المكتبات أو التراخيص…</string>
@@ -209,8 +207,6 @@
     <string name="setup_backup_created_format">تم الإنشاء في %1$s</string>
     <string name="setup_backup_from_version">نسخة احتياطية من الإصدار %1$s</string>
     <string name="setup_backup_have_title">هل لديك نسخة احتياطية؟</string>
-    <string name="setup_beta_label">تجريبي (Beta)</string>
-    <string name="setup_beta_symbol">β</string>
     <string name="setup_checking_backup">جاري التحقق من حزمة النسخة الاحتياطية…</string>
     <string name="setup_choose_folders_ignore">اختر المجلدات لتجاهلها</string>
     <string name="setup_compact_mode">الوضع المدمج</string>
@@ -247,7 +243,6 @@
     <string name="setup_permission_media_title">إذن الوصول إلى الوسائط</string>
     <string name="setup_permission_notifications_description">قم بتمكين الإشعارات للتحكم في موسيقاك من شاشة القفل ولوحة الإشعارات.</string>
     <string name="setup_permission_notifications_title">الإشعارات</string>
-    <string name="setup_preview_songs_label">الأغاني</string>
     <string name="setup_recommended">موصى به</string>
     <string name="setup_restore_backup_subtitle">راجع ما تريد استيراده قبل إنهاء الإعداد.</string>
     <string name="setup_restore_backup_title">استعادة النسخة الاحتياطية</string>

@@ -69,10 +69,6 @@
     <string name="presentation_batch_g_album_sel_limit">Límite: %1$d álbumes por selección.</string>
     <string name="presentation_batch_g_album_sel_queue_hint">La cola y reproducción respetan el orden de selección.</string>
     <string name="presentation_batch_g_album_sel_selected">seleccionados</string>
-    <string name="presentation_batch_g_app_tagline">Reproductor de música</string>
-    <string name="sidebar_edit_shortcuts">Editar accesos directos</string>
-    <string name="sidebar_shortcuts_dialog_title">Accesos directos de la barra lateral</string>
-    <string name="sidebar_open">Abrir menú</string>
     <string name="presentation_batch_g_artist_cd_configure">Configurar</string>
     <string name="presentation_batch_g_artist_ex_1_in">\"Artista1/Artista2\"</string>
     <string name="presentation_batch_g_artist_ex_1_out">Artista1, Artista2</string>
@@ -147,7 +143,7 @@
     <string name="presentation_batch_g_beta_sheet_expect_title">Qué esperar</string>
     <string name="presentation_batch_g_beta_sheet_feature_alternatives">Alternativas consideradas: ¿Algún otro enfoque?</string>
     <string name="presentation_batch_g_beta_sheet_feature_mockup">Maqueta o imagen de referencia si está disponible.</string>
-    <string name="presentation_batch_g_beta_sheet_feature_problem">Probleman statement: ¿Qué problema estás intentando resolver?</string>
+    <string name="presentation_batch_g_beta_sheet_feature_problem">Descripción del problema: ¿Qué problema intentas resolver?</string>
     <string name="presentation_batch_g_beta_sheet_feature_scope">Ámbito: ¿Qué pantallas o flujos se ven afectados?</string>
     <string name="presentation_batch_g_beta_sheet_feature_solution">Solución propuesta: ¿Cómo debería funcionar?</string>
     <string name="presentation_batch_g_beta_sheet_feature_summary">Copia estos campos cuando quieras una nueva función o mejora.</string>
@@ -202,7 +198,7 @@
     <string name="presentation_batch_g_changelog_sec_release_readiness">Preparación de la versión</string>
     <string name="presentation_batch_g_changelog_sec_removed_for_foss">Eliminado por ser FOSS</string>
     <string name="presentation_batch_g_changelog_sec_security_privacy">Seguridad y privacidad</string>
-    <string name="presentation_batch_g_changelog_sec_under_the_hood">Por dentro</string>
+    <string name="presentation_batch_g_changelog_sec_under_the_hood">Detalles técnicos</string>
     <string name="presentation_batch_g_changelog_sec_whats_new">Novedades</string>
     <string name="presentation_batch_g_changelog_title">Registro de cambios</string>
     <string name="presentation_batch_g_changelog_view_github">Ver en GitHub</string>
@@ -211,13 +207,13 @@
     <string name="presentation_batch_g_daily_mix_queue_name">Mix Diario</string>
     <string name="presentation_batch_g_daily_mix_see_all">Ver todo el Mix Diario</string>
     <string name="presentation_batch_g_device_info_title">Información del dispositivo</string>
-    <string name="presentation_batch_g_device_key_android_version">Android Version</string>
+    <string name="presentation_batch_g_device_key_android_version">Versión de Android</string>
     <string name="presentation_batch_g_device_key_brand">Marca</string>
     <string name="presentation_batch_g_device_key_device">Dispositivo</string>
     <string name="presentation_batch_g_device_key_hardware">Hardware</string>
     <string name="presentation_batch_g_device_key_manufacturer">Fabricante</string>
     <string name="presentation_batch_g_device_key_model">Modelo</string>
-    <string name="presentation_batch_g_device_key_sdk_version">SDK Version</string>
+    <string name="presentation_batch_g_device_key_sdk_version">Versión de SDK</string>
     <string name="presentation_batch_g_device_label_low_latency">Soporte de baja latencia</string>
     <string name="presentation_batch_g_device_label_pro_audio">Soporte de audio profesional</string>
     <string name="presentation_batch_g_device_label_sample_rate">Frecuencia de muestreo</string>
@@ -230,7 +226,7 @@
     <string name="presentation_batch_g_file_explorer_cd_refresh">Actualizar</string>
     <string name="presentation_batch_g_file_explorer_done">Hecho</string>
     <string name="presentation_batch_g_file_explorer_empty_folders">No hay subcarpetas aquí</string>
-    <string name="presentation_batch_g_file_explorer_hint">Everything is allowed by default. Tap a folder to mark it as excluded from scans.</string>
+    <string name="presentation_batch_g_file_explorer_hint">Todo se incluye de forma predeterminada. Excluye una carpeta para omitirla o abre una carpeta excluida e incluye una subcarpeta como excepción.</string>
     <string name="presentation_batch_g_file_explorer_mode_folders">Carpetas</string>
     <string name="presentation_batch_g_file_explorer_mode_all_subfolders">Todas las subcarpetas</string>
     <string name="presentation_batch_g_file_explorer_loading_all_subfolders">Reuniendo todas las carpetas de música…</string>
@@ -359,7 +355,6 @@
     <string name="presentation_batch_g_streaming_subtitle">Transmite música desde tus cuentas en la nube</string>
     <string name="presentation_batch_g_streaming_title">Transmisión en la nube</string>
     <string name="presentation_batch_g_sync_percent">%1$d%%</string>
-    <string name="presentation_batch_g_topbar_build_debug">Depuración</string>
     <string name="presentation_batch_g_topbar_build_stable">Estable</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Registro de cambios</string>
     <string name="presentation_batch_g_yes">Sí</string>
@@ -508,14 +503,14 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se actualizó el registro de cambios dentro de la app con las novedades y correcciones recientes.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v072_improvements">
-        <item>Las letras traducidas y los ajustes de traducción con IA ahora se conservan de forma fiable entre reinicios y cambios de canción.</item>
+        <item>Las letras traducidas y los ajustes de traducción ahora se conservan de forma fiable entre reinicios y cambios de canción.</item>
         <item>Las hojas de selección múltiple ahora muestran el singular y plural correctos en los 15 idiomas compatibles.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v072_under_the_hood">
         <item>Se completó la localización de textos, diálogos y mensajes de error en toda la app.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v087_improvements">
-        <item>Las canciones que ya están en el idioma de traducción configurado ahora se omiten automáticamente para evitar el consumo innecesario de tokens y solicitudes.</item>
+        <item>Las canciones que ya están en el idioma de traducción configurado ahora se omiten automáticamente para evitar solicitudes innecesarias de traducción.</item>
         <item>En canciones bilingües o multilingües, solo se omiten las líneas que ya están en tu idioma y se traducen únicamente los versos extranjeros o mixtos.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v087_under_the_hood">
@@ -537,12 +532,12 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se añadió filtrado estricto de letras sincronizadas en BatchLyricsManager y LyricsRepositoryImpl, se unificó la tolerancia de duración para letras sincronizadas y se recopilaron todas las estrategias paralelas de LRCLIB antes de ordenar resultados.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v084_improvements">
-        <item>Se mejoró la estabilidad de la traducción de letras con IA y del traductor automático para que siga funcionando tras varios usos seguidos.</item>
+        <item>Se mejoró la estabilidad del traductor automático de letras para que siga funcionando tras varios usos seguidos.</item>
         <item>Las canciones con dos o más idiomas ahora traducen todos los idiomas presentes, tanto en líneas distintas como mezclados en la misma línea.</item>
         <item>Las opciones manuales de "Traducir" y "Volver a traducir" ahora reemplazan correctamente traducciones guardadas incompletas.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v084_under_the_hood">
-        <item>Se añadió deduplicación de versos, reintentos con espera controlada, respaldo entre modelos Gemini y rotación entre servidores de traducción.</item>
+        <item>Se añadió deduplicación de versos, reintentos con espera controlada y rotación entre servidores de traducción.</item>
         <item>Se incorporó segmentación por escritura y verificación por cláusulas para traducir letras multilingües sin alterar la fonética.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v083_improvements">
@@ -587,7 +582,7 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     </string-array>
     <string-array name="presentation_batch_g_changelog_v070_whats_new">
         <item>Cambio completo de identidad a FabiPlayer (com.fabian.player) con canales de actualización mediante GitHub Releases.</item>
-        <item>Traducción de letras línea por línea con IA y pronunciación fonética adaptada al idioma seleccionado.</item>
+        <item>Traducción de letras línea por línea y pronunciación fonética adaptada al idioma seleccionado.</item>
         <item>Transiciones suaves de color en toda la aplicación basadas en la carátula en reproducción con duración configurable.</item>
     </string-array>
     <string-array name="presentation_batch_g_changelog_v070_improvements">
@@ -646,7 +641,17 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
-    <!-- 0.9.2 -->
+    <!-- 0.9.4 -->
+    <string-array name="presentation_batch_g_changelog_v094_improvements">
+        <item>Las letras que mezclan idiomas ahora se traducen primero en contexto completo antes de recurrir a la segmentación, evitando frases fragmentadas o sin traducir.</item>
+        <item>Se depuraron textos sin uso y referencias obsoletas a IA, unificando un tono más claro y formal en inglés y español.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v094_fixes">
+        <item>Se corrigió el espaciado, las mayúsculas a mitad de línea, la unión de partículas conjuntivas (como shite) y la conversión excesiva de semivocales en la romanización de japonés y coreano mezclados con inglés.</item>
+        <item>Se corrigieron errores ortográficos y cadenas sin traducir en español en pantallas y ajustes.</item>
+    </string-array>
+
+    <!-- 0.9.3 -->
     <string-array name="presentation_batch_g_changelog_v093_improvements">
         <item>Las pantallas de inicio de sesión de Jellyfin y Navidrome ahora respetan el modo de tema de la app (Claro/Oscuro) y el preset seleccionado.</item>
         <item>Se unificó la sincronización en la nube de Jellyfin y Navidrome en CloudSyncCoordinator para que ambos realicen sincronización completa cuando corresponde.</item>

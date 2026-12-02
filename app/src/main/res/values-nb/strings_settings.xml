@@ -33,7 +33,6 @@
     <string name="cd_remove_from_history">Fjern fra historikk</string>
     <string name="cd_select_all">Velg alle</string>
     <string name="confirm">Bekreft</string>
-    <string name="dialog_cannot_undo">Denne handlingen kan ikke angres.</string>
     <string name="dialog_palette_progress_format">%1$d av %2$d fullført</string>
     <string name="dialog_palette_regenerate_failed">Kunne ikke regenerere palett for %1$s</string>
     <string name="dialog_palette_regenerated">Palett regenerert for %1$s</string>
@@ -48,7 +47,6 @@
     <string name="dialog_regenerate_stats_body">Dette vil tømme statistikk-cachen og tvinge en ny beregning fra databasen.</string>
     <string name="dialog_regenerate_stats_title">Regenerer statistikk?</string>
     <string name="dialog_regenerating_palettes_title">Regenererer album-paletter…</string>
-    <string name="dialog_reset_lyrics_title">Nullstill importerte sangtekster?</string>
     <string name="import_backup_hint">Velg en .pxpl-fil for inspeksjon. Du velger hvilke seksjoner som skal gjenopprettes i neste trinn.</string>
     <string name="import_backup_toolbar_title">Importer sikkerhetskopi</string>
     <string name="import_browse_file">Bla etter fil</string>
@@ -79,7 +77,6 @@
     <string name="setcat_theme_preset_default">Standard</string>
     <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">App-tema</string>
-    <string name="setcat_application">Applikasjon</string>
     <string name="setcat_artists_subtitle">Alternativer for flere artister og organisering.</string>
     <string name="setcat_group_local_albums_by_title">Grupper lokale album etter tittel</string>
     <string name="setcat_group_local_albums_by_title_subtitle">Slår sammen lokale spor med samme albumtittel, selv om albumartistene er forskjellige. Dette kan også slå sammen urelaterte album med samme tittel.</string>
@@ -215,15 +212,12 @@
     <string name="setcat_replaygain_enable_subtitle">Normaliser volumnivåer ved bruk av ReplayGain-metadata fra lydfiler.</string>
     <string name="setcat_replaygain_enable_title">Aktiver ReplayGain</string>
     <string name="setcat_replaygain_section">Volumnormalisering (ReplayGain)</string>
-    <string name="setcat_reset_imported_lyrics_subtitle">Fjern alle importerte sangtekster fra databasen.</string>
     <string name="setcat_lyrics_title">Sangtekster</string>
     <string name="setcat_lyrics_subtitle">Tekststørrelse, uskarphet og kilder for sangtekster</string>
     <string name="setcat_lyrics_readability_section">Lesbarhet og bevegelse</string>
     <string name="setcat_lyrics_font_size_title">Størrelse på sangtekst</string>
     <string name="setcat_lyrics_font_size_subtitle">Tekststørrelse for synkroniserte og vanlige sangtekster</string>
     <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Slå på Animerte sangtekster ovenfor for å bruke denne effekten.</string>
-    <string name="setcat_reset_imported_lyrics_title">Nullstill importerte sangtekster</string>
     <string name="setcat_restore_backup_section">Gjenopprett sikkerhetskopi</string>
     <string name="setcat_select_export">Velg og eksporter</string>
     <string name="setcat_select_restore">Velg og gjenopprett</string>
@@ -288,7 +282,6 @@
     <string name="setcat_about_fabiplayer_title">Om FabiPlayer</string>
     <string name="updates_title">Oppdateringer</string>
     <string name="updates_settings_subtitle">Versjonskontroll og utgivelseskanal</string>
-    <string name="updates_check_row_title">Se etter oppdateringer</string>
     <string name="updates_installed_version">Installert: %1$s</string>
     <string name="updates_channel_stable">Stabil</string>
     <string name="updates_channel_alpha">Alpha</string>
@@ -363,8 +356,6 @@
     <string name="playback_speed_custom_supporting">Fra %1$s× til %2$s×, opptil to desimaler</string>
     <string name="playback_speed_custom_error">Angi en hastighet fra %1$s× til %2$s×</string>
     <string name="playback_speed_multiplier_suffix">×</string>
-    <string name="cd_hide_api_key">Skjul API-nøkkel</string>
-    <string name="cd_show_api_key">Vis API-nøkkel</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay">Vent før endring</string>
     <string name="setcat_global_now_playing_theme_transition_mode_after_delay_desc">Venter i den valgte varigheten før nye farger brukes, ideelt når du hopper raskt mellom spor.</string>
     <string name="setcat_global_now_playing_theme_transition_mode_desc">Velg om appfargene skal skifte gradvis i løpet av den valgte tiden eller vente til den er utløpt.</string>
@@ -380,7 +371,6 @@
     <string name="setcat_system_font_title">Bruk systemskrift</string>
     <string name="updates_channel_stable_description">Testede utgivelser publisert på GitHub.</string>
     <string name="updates_channel_stable_source">Stabil · GitHub</string>
-    <string name="updates_switch_action_open_fdroid">Åpne GitHub-side</string>
     <string name="updates_switch_dialog_body">Stabile og alpha-versjoner kommer fra GitHub Releases. Hvis de er signert med ulike nøkler, kan ikke Android oppdatere den ene med den andre. Avinstallering sletter appdata, så ta sikkerhetskopi først.</string>
     <string name="updates_switch_step_download_stable">2. Last ned den stabile APK-en fra GitHub Releases.</string>
 </resources>

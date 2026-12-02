@@ -102,6 +102,5 @@
     <string name="presentation_batch_d_edit_artist_image_cd">Edit artist image</string>
     <string name="presentation_batch_d_change_photo">Change photo</string>
     <string name="presentation_batch_d_reset_to_default">Reset to default</string>
-    <string name="presentation_batch_d_cd_shuffle_play_artist">Shuffle play artist</string>
     <string name="presentation_batch_d_cd_artist">Artist</string>
 </resources>

@@ -55,8 +55,6 @@
     <string name="presentation_batch_f_exp_drag_release_title">Dra og slipp</string>
     <string name="presentation_batch_f_exp_expand_threshold_subtitle">Hvor mye arket må være utvidet før forsinkede komponenter vises.</string>
     <string name="presentation_batch_f_exp_expand_threshold_title">Utvidelsesterskel</string>
-    <string name="presentation_batch_f_exp_lyric_blur_subtitle">Bruker en dybdeskarphet-uskarphet på inaktive sangtekster.</string>
-    <string name="presentation_batch_f_exp_lyric_blur_title">Uskarphet for sangtekst</string>
     <string name="presentation_batch_f_exp_placeholders_after_collapse">Plassholdere vises etter %1$d%% sammenfolding</string>
     <string name="presentation_batch_f_exp_playback_controls_subtitle">Forsink spill/pause, spol og favoritt-kontroller.</string>
     <string name="presentation_batch_f_exp_playback_controls_title">Avspillingskontroller</string>
