@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import com.fabian.player.ui.theme.withInterfaceFont
 
@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -195,7 +196,8 @@ fun RecentlyPlayedScreen(
                 contentPadding = PaddingValues(
                     bottom = MiniPlayerHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp
                 ),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item(key = "recently_played_header") {
                     ExpressiveRecentlyPlayedHeader(
@@ -210,7 +212,10 @@ fun RecentlyPlayedScreen(
                     RecentlyPlayedRangeSelector(
                         selected = selectedRange,
                         onRangeSelected = { selectedRange = it },
-                        modifier = Modifier.padding(horizontal = 0.dp)
+                        modifier = Modifier
+                            .widthIn(max = 760.dp)
+                            .fillMaxWidth()
+                            .padding(horizontal = 0.dp)
                     )
                 }
 
@@ -229,7 +234,9 @@ fun RecentlyPlayedScreen(
                                 )
                             },
                             shuffleLabel = shuffleLabel,
-                            modifier = Modifier.padding(horizontal = 16.dp)
+                            modifier = Modifier
+                                .widthIn(max = 760.dp)
+                                .padding(horizontal = 16.dp)
                         )
                     }
                 }
@@ -238,7 +245,9 @@ fun RecentlyPlayedScreen(
                     item(key = "recently_played_empty") {
                         RecentlyPlayedEmptyState(
                             range = selectedRange,
-                            modifier = Modifier.padding(horizontal = 16.dp)
+                            modifier = Modifier
+                                .widthIn(max = 760.dp)
+                                .padding(horizontal = 16.dp)
                         )
                     }
                 } else {
@@ -247,12 +256,16 @@ fun RecentlyPlayedScreen(
                             RecentlyPlayedTimestampDivider(
                                 label = group.label,
                                 isHourBucket = group.isHourBucket,
-                                modifier = Modifier.padding(horizontal = 16.dp)
+                                modifier = Modifier
+                                    .widthIn(max = 760.dp)
+                                    .padding(horizontal = 16.dp)
                             )
                         }
                         items(group.songs, key = { songUi -> songUi.song.id }, contentType = { "recently_played_song" }) { item ->
                             EnhancedSongListItem(
-                                modifier = Modifier.padding(horizontal = 16.dp),
+                                modifier = Modifier
+                                    .widthIn(max = 760.dp)
+                                    .padding(horizontal = 16.dp),
                                 song = item.song,
                                 isCurrentSong = currentSongId == item.song.id,
                                 isPlaying = currentSongId == item.song.id && isPlaying,
@@ -425,6 +438,8 @@ private fun ExpressiveRecentlyPlayedHeader(
 
         Column(
             modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .widthIn(max = 760.dp)
                 .fillMaxSize()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.Bottom

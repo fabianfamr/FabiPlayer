@@ -641,6 +641,14 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.8 -->
+    <string-array name="presentation_batch_g_changelog_v098_improvements">
+        <item>Se incorporó un diseño adaptable de dos columnas en modo horizontal para el reproductor completo, mostrando la carátula y los controles a la izquierda junto a las letras o la cola de reproducción a la derecha.</item>
+        <item>Se añadieron vistas en dos columnas para las pantallas de detalle de álbum y lista de reproducción en pantallas anchas u horizontales, manteniendo visible la portada, las acciones y el listado de pistas.</item>
+        <item>Se limitó el ancho máximo del contenido en pantallas grandes y tabletas en Ajustes, Acerca de, Cuentas, Ecualizador, Actualizaciones, Ajustes de letras, Reproducido recientemente y detalles de Artista o Género.</item>
+        <item>Se retiraron los controles y accesos de marcadores de audio de la biblioteca y del reproductor.</item>
+    </string-array>
+
     <!-- 0.9.7 -->
     <string-array name="presentation_batch_g_changelog_v097_fixes">
         <item>Se preservó la caché de letras traducidas tras actualizaciones, cambios menores de marca de tiempo, romanización o identificador multimedia para evitar retraducciones innecesarias, y se corrigió la detención ante fallos consecutivos en la traducción masiva.</item>

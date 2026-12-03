@@ -66,6 +66,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -84,6 +85,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
 import androidx.compose.ui.draw.clip
@@ -93,6 +95,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -135,6 +138,7 @@ import com.fabian.player.presentation.components.AlbumCarouselSection
 import com.fabian.player.presentation.components.AutoScrollingTextOnDemand
 import com.fabian.player.presentation.components.LocalMaterialTheme
 import com.fabian.player.presentation.components.LyricsSheet
+import com.fabian.player.presentation.components.SmartImage
 import com.fabian.player.presentation.components.scoped.rememberSmoothProgress
 import com.fabian.player.presentation.components.subcomps.FetchLyricsDialog
 import com.fabian.player.presentation.viewmodel.LyricsSearchUiState
@@ -339,16 +343,16 @@ fun FullPlayerContent(
     val isCompactHeight =
         !windowSizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
     val screenWidthDp = LocalConfiguration.current.screenWidthDp.dp
-    val canFitTwoPanes = screenWidthDp >= 660.dp
+    val canFitTwoPanes = screenWidthDp >= 580.dp
 
-    val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
+    val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && screenWidthDp >= 600.dp
+    val isCompactLandscapeTwoPane = isHorizontalLayout && isCompactHeight && canFitTwoPanes
     val isCompactLandscape = isLandscape && isCompactHeight
-    val useTwoPaneLayout = isFoldableTwoPane || isCompactLandscape
-
-
+    val supportsEmbeddedRightPane = isFoldableTwoPane || isCompactLandscapeTwoPane
+    val useTwoPaneLayout = supportsEmbeddedRightPane || isCompactLandscape
 
     val onLyricsClick = {
-        if (isFoldableTwoPane) {
+        if (supportsEmbeddedRightPane) {
             foldableRightPane = if (foldableRightPane == FoldableRightPane.LYRICS) {
                 null
             } else {
@@ -398,7 +402,7 @@ fun FullPlayerContent(
             is LyricsSearchUiState.Success -> {
                 if (showFetchLyricsDialog) {
                     showFetchLyricsDialog = false
-                    if (!isFoldableTwoPane) {
+                    if (!supportsEmbeddedRightPane) {
                         showLyricsSheet = true
                     }
                     playerViewModel.resetLyricsSearchState()
@@ -420,8 +424,16 @@ fun FullPlayerContent(
     }
 
     val onSongMetadataQueueClick = {
-        showSongInfoBottomSheet = true
-        onShowQueueClicked()
+        if (supportsEmbeddedRightPane) {
+            foldableRightPane = if (foldableRightPane == FoldableRightPane.QUEUE) {
+                null
+            } else {
+                FoldableRightPane.QUEUE
+            }
+        } else {
+            showSongInfoBottomSheet = true
+            onShowQueueClicked()
+        }
     }
 
     val onSongMetadataArtistClick = {
@@ -537,7 +549,7 @@ fun FullPlayerContent(
             placeholderColor = placeholderColor,
             placeholderOnColor = placeholderOnColor,
             albumArtQuality = albumArtQuality,
-            fitCarouselToHeight = isCompactLandscape || isFoldableTwoPane,
+            fitCarouselToHeight = supportsEmbeddedRightPane || isCompactLandscape,
             requestedScrollIndex = pendingCarouselIndex,
             onSongSelected = onAlbumSongSelected,
             onAlbumClick = { albumSong ->
@@ -589,7 +601,33 @@ fun FullPlayerContent(
             isFavoriteProvider = isFavoriteProvider,
             onShuffleToggle = onShuffleToggle,
             onRepeatToggle = onRepeatToggle,
-            onFavoriteToggle = onFavoriteToggle
+            onFavoriteToggle = onFavoriteToggle,
+            isCompactHeightLayout = false
+        )
+    }
+
+    val compactControlsSection: @Composable () -> Unit = {
+        FullPlayerControlsSection(
+            loadingTweaks = loadingTweaks,
+            isSheetDragGestureActive = isSheetDragGestureActive,
+            expansionFractionProvider = expansionFractionProvider,
+            currentSheetState = currentSheetState,
+            placeholderColor = placeholderColor,
+            placeholderOnColor = placeholderOnColor,
+            isPlayingProvider = isPlayingProvider,
+            onPrevious = onPreviousWithOptimisticCarousel,
+            onPlayPause = onPlayPause,
+            onNext = onNextWithOptimisticCarousel,
+            transportPlayPauseColors = transportPlayPauseColors,
+            transportSkipColors = transportSkipButtonColors,
+            isShuffleEnabledProvider = isShuffleEnabledProvider,
+            shuffleTransitionInProgress = shuffleTransitionInProgress,
+            repeatModeProvider = repeatModeProvider,
+            isFavoriteProvider = isFavoriteProvider,
+            onShuffleToggle = onShuffleToggle,
+            onRepeatToggle = onRepeatToggle,
+            onFavoriteToggle = onFavoriteToggle,
+            isCompactHeightLayout = true
         )
     }
 
@@ -613,7 +651,8 @@ fun FullPlayerContent(
             onQueueClick = onSongMetadataQueueClick,
             onArtistClick = onSongMetadataArtistClick,
             isPlayingProvider = isPlayingProvider,
-            isLyricsActive = isFoldableTwoPane && foldableRightPane == FoldableRightPane.LYRICS
+            isLyricsActive = supportsEmbeddedRightPane && foldableRightPane == FoldableRightPane.LYRICS,
+            isQueueActive = supportsEmbeddedRightPane && foldableRightPane == FoldableRightPane.QUEUE
         )
     }
 
@@ -627,7 +666,7 @@ fun FullPlayerContent(
             currentSheetState = currentSheetState,
             placeholderColor = placeholderColor,
             placeholderOnColor = placeholderOnColor,
-            isLandscape = isCompactHeight,
+            isLandscape = isCompactHeight && !isCompactLandscapeTwoPane,
             onLyricsClick = onLyricsClick,
             playerOnBaseColor = playerOnBaseColor,
             playerViewModel = playerViewModel,
@@ -636,7 +675,9 @@ fun FullPlayerContent(
             chipContentColor = playerAccentColor,
             onQueueClick = onSongMetadataQueueClick,
             onArtistClick = onSongMetadataArtistClick,
-            isPlayingProvider = isPlayingProvider
+            isPlayingProvider = isPlayingProvider,
+            isLyricsActive = supportsEmbeddedRightPane && foldableRightPane == FoldableRightPane.LYRICS,
+            isQueueActive = supportsEmbeddedRightPane && foldableRightPane == FoldableRightPane.QUEUE
         )
     }
 
@@ -672,7 +713,7 @@ fun FullPlayerContent(
                     velocityTracker.addPosition(change.uptimeMillis, change.position)
                     val isDraggingUp = totalDrag < -queueDragActivationThresholdPx
 
-                    if (!isFoldableTwoPane && isDraggingUp && !dragConsumedByQueue) {
+                    if (!supportsEmbeddedRightPane && isDraggingUp && !dragConsumedByQueue) {
                         dragConsumedByQueue = true
                         onQueueDragStart()
                     }
@@ -847,6 +888,74 @@ fun FullPlayerContent(
                 .fillMaxSize()
                 .graphicsLayer { alpha = contentAlpha }
         ) {
+            val embeddedRightPaneContent: @Composable (Modifier) -> Unit = { rightPaneModifier ->
+                var lastNonNullPane by remember { mutableStateOf<FoldableRightPane?>(FoldableRightPane.LYRICS) }
+                if (foldableRightPane != null) {
+                    lastNonNullPane = foldableRightPane
+                }
+                val currentTargetPane = foldableRightPane ?: lastNonNullPane
+                AnimatedContent(
+                    targetState = currentTargetPane,
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(180, easing = FastOutSlowInEasing))
+                            .togetherWith(
+                                fadeOut(animationSpec = tween(140, easing = FastOutSlowInEasing))
+                            )
+                    },
+                    label = "foldableRightPaneContent"
+                ) { targetPane ->
+                    when (targetPane) {
+                        FoldableRightPane.QUEUE -> {
+                            EmbeddedQueuePane(
+                                queue = currentPlaybackQueue,
+                                currentQueueSourceName = currentQueueSourceName,
+                                currentSongId = song.id,
+                                currentMediaItemIndex = currentMediaItemIndex,
+                                isPlaying = isPlayingProvider(),
+                                onPlaySong = onAlbumSongSelected,
+                                onRemoveSong = { playerViewModel.removeSongFromQueue(it) },
+                                onReorder = { from, to -> playerViewModel.reorderQueueItem(from, to) },
+                                onSongInfoClick = onSongInfoClick,
+                                onClose = { foldableRightPane = null },
+                                isShuffleOn = isShuffleEnabled,
+                                repeatMode = repeatMode,
+                                onToggleShuffle = onShuffleToggle,
+                                onToggleRepeat = onRepeatToggle,
+                                playerViewModel = playerViewModel,
+                                modifier = rightPaneModifier
+                            )
+                        }
+                        FoldableRightPane.LYRICS -> {
+                            EmbeddedLyricsPane(
+                                stablePlayerStateFlow = playerViewModel.stablePlayerState,
+                                playbackPositionFlow = playerViewModel.currentPlaybackPosition,
+                                lyricsSyncOffset = lyricsSyncOffset,
+                                onLyricsSyncOffsetChange = { currentSong?.id?.let { songId -> playerViewModel.setLyricsSyncOffset(songId, it) } },
+                                lyricsTextStyle = MaterialTheme.typography.titleLarge,
+                                colorScheme = LocalMaterialTheme.current,
+                                onSeekTo = { playerViewModel.seekTo(it) },
+                                onExpand = { showLyricsSheet = true },
+                                onClose = { foldableRightPane = null },
+                                onSearchLyrics = { showFetchLyricsDialog = true },
+                                onImportLyrics = { filePickerLauncher.launch(com.fabian.player.utils.LyricsImportSecurity.pickerMimeTypes()) },
+                                onResetLyrics = { playerViewModel.resetLyricsForCurrentSong() },
+                                onSaveLyricsToFile = playerViewModel::saveLyricsToFile,
+                                onTranslateLyrics = { playerViewModel.translateCurrentLyrics() },
+                                isShuffleEnabled = isShuffleEnabled,
+                                repeatMode = repeatMode,
+                                isFavoriteProvider = isFavoriteProvider,
+                                onShuffleToggle = onShuffleToggle,
+                                onRepeatToggle = onRepeatToggle,
+                                onFavoriteToggle = onFavoriteToggle,
+                                isPlayerExpanded = currentSheetState == PlayerSheetState.EXPANDED,
+                                modifier = rightPaneModifier
+                            )
+                        }
+                        null -> Unit
+                    }
+                }
+            }
+
             if (isFoldableTwoPane) {
                 FullPlayerTwoPaneFoldableContent(
                     paddingValues = paddingValues,
@@ -854,74 +963,33 @@ fun FullPlayerContent(
                     songMetadataSection = portraitSongMetadataSection,
                     playerProgressSection = playerProgressSection,
                     controlsSection = controlsSection,
+                    compactControlsSection = compactControlsSection,
                     isRightPaneVisible = foldableRightPane != null,
-                    rightPaneContent = { rightPaneModifier ->
-                        var lastNonNullPane by remember { mutableStateOf<FoldableRightPane?>(FoldableRightPane.LYRICS) }
-                        if (foldableRightPane != null) {
-                            lastNonNullPane = foldableRightPane
-                        }
-                        val currentTargetPane = foldableRightPane ?: lastNonNullPane
-                        AnimatedContent(
-                            targetState = currentTargetPane,
-                            transitionSpec = {
-                                fadeIn(animationSpec = tween(180, easing = FastOutSlowInEasing))
-                                    .togetherWith(
-                                        fadeOut(animationSpec = tween(140, easing = FastOutSlowInEasing))
-                                    )
-                            },
-                            label = "foldableRightPaneContent"
-                        ) { targetPane ->
-                            when (targetPane) {
-                                FoldableRightPane.QUEUE -> {
-                                    EmbeddedQueuePane(
-                                        queue = currentPlaybackQueue,
-                                        currentQueueSourceName = currentQueueSourceName,
-                                        currentSongId = song.id,
-                                        currentMediaItemIndex = currentMediaItemIndex,
-                                        isPlaying = isPlayingProvider(),
-                                        onPlaySong = onAlbumSongSelected,
-                                        onRemoveSong = { playerViewModel.removeSongFromQueue(it) },
-                                        onReorder = { from, to -> playerViewModel.reorderQueueItem(from, to) },
-                                        onSongInfoClick = onSongInfoClick,
-                                        onClose = { foldableRightPane = null },
-                                        isShuffleOn = isShuffleEnabled,
-                                        repeatMode = repeatMode,
-                                        onToggleShuffle = onShuffleToggle,
-                                        onToggleRepeat = onRepeatToggle,
-                                        playerViewModel = playerViewModel,
-                                        modifier = rightPaneModifier
-                                    )
-                                }
-                                FoldableRightPane.LYRICS -> {
-                                    EmbeddedLyricsPane(
-                                        stablePlayerStateFlow = playerViewModel.stablePlayerState,
-                                        playbackPositionFlow = playerViewModel.currentPlaybackPosition,
-                                        lyricsSyncOffset = lyricsSyncOffset,
-                                        onLyricsSyncOffsetChange = { currentSong?.id?.let { songId -> playerViewModel.setLyricsSyncOffset(songId, it) } },
-                                        lyricsTextStyle = MaterialTheme.typography.titleLarge,
-                                        colorScheme = LocalMaterialTheme.current,
-                                        onSeekTo = { playerViewModel.seekTo(it) },
-                                        onExpand = { showLyricsSheet = true },
-                                        onClose = { foldableRightPane = null },
-                                        onSearchLyrics = { showFetchLyricsDialog = true },
-                                        onImportLyrics = { filePickerLauncher.launch(com.fabian.player.utils.LyricsImportSecurity.pickerMimeTypes()) },
-                                        onResetLyrics = { playerViewModel.resetLyricsForCurrentSong() },
-                                        onSaveLyricsToFile = playerViewModel::saveLyricsToFile,
-                                        onTranslateLyrics = { playerViewModel.translateCurrentLyrics() },
-                                        isShuffleEnabled = isShuffleEnabled,
-                                        repeatMode = repeatMode,
-                                        isFavoriteProvider = isFavoriteProvider,
-                                        onShuffleToggle = onShuffleToggle,
-                                        onRepeatToggle = onRepeatToggle,
-                                        onFavoriteToggle = onFavoriteToggle,
-                                        isPlayerExpanded = currentSheetState == PlayerSheetState.EXPANDED,
-                                        modifier = rightPaneModifier
-                                    )
-                                }
-                                null -> Unit
-                            }
-                        }
-                    }
+                    rightPaneContent = embeddedRightPaneContent
+                )
+            } else if (isCompactLandscapeTwoPane) {
+                FullPlayerCompactLandscapeTwoPaneContent(
+                    paddingValues = paddingValues,
+                    song = song,
+                    currentSongArtists = currentSongArtists,
+                    expansionFractionProvider = expansionFractionProvider,
+                    isPlayingProvider = isPlayingProvider,
+                    playerViewModel = playerViewModel,
+                    playerOnBaseColor = playerOnBaseColor,
+                    playerAccentColor = playerAccentColor,
+                    playerOnAccentColor = playerOnAccentColor,
+                    bluetoothName = bluetoothName?.takeIf { isBluetoothEnabled },
+                    activeRightPane = foldableRightPane,
+                    onCollapse = onCollapse,
+                    onAudioOutputClick = { showAudioOutputSheet = true },
+                    onLyricsToggle = onLyricsClick,
+                    onQueueToggle = onSongMetadataQueueClick,
+                    onArtistClick = onSongMetadataArtistClick,
+                    albumCoverSection = albumCoverSection,
+                    songMetadataSection = landscapeSongMetadataSection,
+                    playerProgressSection = playerProgressSection,
+                    controlsSection = compactControlsSection,
+                    rightPaneContent = embeddedRightPaneContent
                 )
             } else if (isCompactLandscape) {
                 FullPlayerLandscapeContent(
@@ -929,7 +997,7 @@ fun FullPlayerContent(
                     albumCoverSection = albumCoverSection,
                     songMetadataSection = landscapeSongMetadataSection,
                     playerProgressSection = playerProgressSection,
-                    controlsSection = controlsSection
+                    controlsSection = compactControlsSection
                 )
             } else {
                 FullPlayerPortraitContent(
@@ -1149,12 +1217,32 @@ private fun FullPlayerControlsSection(
     isFavoriteProvider: () -> Boolean,
     onShuffleToggle: () -> Unit,
     onRepeatToggle: () -> Unit,
-    onFavoriteToggle: () -> Unit
+    onFavoriteToggle: () -> Unit,
+    isCompactHeightLayout: Boolean = false
 ) {
     val stableControlAnimationSpec = remember {
         tween<Float>(durationMillis = 240, easing = FastOutSlowInEasing)
     }
     val shouldDelay = loadingTweaks.delayAll || loadingTweaks.delayControls
+    val totalHeightModifier = if (isCompactHeightLayout) {
+        Modifier.fillMaxWidth().heightIn(min = 112.dp, max = 132.dp)
+    } else {
+        Modifier.fillMaxWidth().height(182.dp)
+    }
+    val playbackButtonHeight = if (isCompactHeightLayout) 58.dp else 80.dp
+    val toggleSpacerHeight = if (isCompactHeightLayout) 6.dp else 14.dp
+    val toggleRowHeightModifier = if (isCompactHeightLayout) {
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp, max = 56.dp)
+            .padding(horizontal = 12.dp, vertical = 0.dp)
+    } else {
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 66.dp, max = 86.dp)
+            .padding(horizontal = 26.dp, vertical = 0.dp)
+            .padding(bottom = 6.dp)
+    }
 
     DelayedContent(
         shouldDelay = shouldDelay,
@@ -1162,7 +1250,7 @@ private fun FullPlayerControlsSection(
         applyPlaceholderDelayOnClose = loadingTweaks.applyPlaceholdersOnClose,
         switchOnDragRelease = loadingTweaks.switchOnDragRelease,
         isSheetDragGestureActive = isSheetDragGestureActive,
-        sharedBoundsModifier = Modifier.fillMaxWidth().height(182.dp),
+        sharedBoundsModifier = totalHeightModifier,
         expansionFractionProvider = expansionFractionProvider,
         isExpandedOverride = currentSheetState == PlayerSheetState.EXPANDED,
         normalStartThreshold = 0.42f,
@@ -1170,7 +1258,7 @@ private fun FullPlayerControlsSection(
         delayCloseThreshold = 1f - (loadingTweaks.contentCloseThresholdPercent / 100f),
         placeholder = {
             if (loadingTweaks.transparentPlaceholders) {
-                Box(Modifier.fillMaxWidth().height(182.dp))
+                Box(totalHeightModifier)
             } else {
                 ControlsPlaceholder(placeholderColor, placeholderOnColor)
             }
@@ -1181,12 +1269,12 @@ private fun FullPlayerControlsSection(
         ) {
             AnimatedPlaybackControls(
                 modifier = Modifier
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = 12.dp, vertical = if (isCompactHeightLayout) 2.dp else 8.dp),
                 isPlayingProvider = isPlayingProvider,
                 onPrevious = onPrevious,
                 onPlayPause = onPlayPause,
                 onNext = onNext,
-                height = 80.dp,
+                height = playbackButtonHeight,
                 pressAnimationSpec = stableControlAnimationSpec,
                 releaseDelay = 220L,
                 colorOtherButtons = transportSkipColors.container,
@@ -1199,14 +1287,10 @@ private fun FullPlayerControlsSection(
                 tintNextIcon = transportSkipColors.content
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(toggleSpacerHeight))
 
             BottomToggleRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 66.dp, max = 86.dp)
-                    .padding(horizontal = 26.dp, vertical = 0.dp)
-                    .padding(bottom = 6.dp),
+                modifier = toggleRowHeightModifier,
                 isShuffleEnabled = isShuffleEnabledProvider(),
                 isShuffleTransitionInProgress = shuffleTransitionInProgress,
                 repeatMode = repeatModeProvider(),
@@ -1346,7 +1430,8 @@ private fun FullPlayerSongMetadataSection(
     onQueueClick: () -> Unit,
     onArtistClick: () -> Unit,
     isPlayingProvider: () -> Boolean = { true },
-    isLyricsActive: Boolean = false
+    isLyricsActive: Boolean = false,
+    isQueueActive: Boolean = false
 ) {
     val shouldDelay = loadingTweaks.delayAll || loadingTweaks.delaySongMetadata
 
@@ -1392,7 +1477,8 @@ private fun FullPlayerSongMetadataSection(
             onClickQueue = onQueueClick,
             onClickArtist = onArtistClick,
             isPlayingProvider = isPlayingProvider,
-            isLyricsActive = isLyricsActive
+            isLyricsActive = isLyricsActive,
+            isQueueActive = isQueueActive
         )
     }
 }
@@ -1454,6 +1540,7 @@ private fun FullPlayerTwoPaneFoldableContent(
     songMetadataSection: @Composable () -> Unit,
     playerProgressSection: @Composable () -> Unit,
     controlsSection: @Composable () -> Unit,
+    compactControlsSection: @Composable () -> Unit,
     isRightPaneVisible: Boolean,
     rightPaneContent: @Composable (Modifier) -> Unit
 ) {
@@ -1481,7 +1568,8 @@ private fun FullPlayerTwoPaneFoldableContent(
         val horizontalSpacing = 20.dp
         val maxHalfWidth = (maxWidth - horizontalSpacing) / 2
         val openWidth = maxHalfWidth.coerceAtLeast(0.dp)
-        val closedWidth = minOf(maxWidth, maxOf(520.dp, maxWidth * 0.72f)).coerceAtMost(720.dp)
+        val closedWidth = minOf(maxWidth, maxOf(480.dp, maxWidth * 0.68f)).coerceAtMost(640.dp)
+        val useCompactControls = maxHeight < 560.dp
 
         val closedWidthPx = with(density) { closedWidth.toPx() }
         val openWidthPx = with(density) { openWidth.toPx() }
@@ -1514,7 +1602,7 @@ private fun FullPlayerTwoPaneFoldableContent(
                 albumCoverSection = albumCoverSection,
                 songMetadataSection = songMetadataSection,
                 playerProgressSection = playerProgressSection,
-                controlsSection = controlsSection
+                controlsSection = if (useCompactControls) compactControlsSection else controlsSection
             )
         }
 
@@ -1537,6 +1625,258 @@ private fun FullPlayerTwoPaneFoldableContent(
                     .clip(RoundedCornerShape(24.dp))
             ) {
                 rightPaneContent(Modifier.fillMaxSize())
+            }
+        }
+    }
+}
+
+@androidx.annotation.OptIn(UnstableApi::class)
+@Composable
+private fun FullPlayerCompactLandscapeTwoPaneContent(
+    paddingValues: PaddingValues,
+    song: Song,
+    currentSongArtists: ImmutableList<Artist>,
+    expansionFractionProvider: () -> Float,
+    isPlayingProvider: () -> Boolean,
+    playerViewModel: PlayerViewModel,
+    playerOnBaseColor: Color,
+    playerAccentColor: Color,
+    playerOnAccentColor: Color,
+    bluetoothName: String?,
+    activeRightPane: FoldableRightPane?,
+    onCollapse: () -> Unit,
+    onAudioOutputClick: () -> Unit,
+    onLyricsToggle: () -> Unit,
+    onQueueToggle: () -> Unit,
+    onArtistClick: () -> Unit,
+    albumCoverSection: @Composable (Modifier) -> Unit,
+    songMetadataSection: @Composable () -> Unit,
+    playerProgressSection: @Composable () -> Unit,
+    controlsSection: @Composable () -> Unit,
+    rightPaneContent: @Composable (Modifier) -> Unit
+) {
+    val isRightPaneVisible = activeRightPane != null
+    val actionBar: @Composable () -> Unit = {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(playerOnAccentColor.copy(alpha = 0.72f))
+                        .clickable(onClick = onCollapse)
+                        .testTag("full_player_compact_collapse_button"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.rounded_keyboard_arrow_down_24),
+                        contentDescription = stringResource(R.string.presentation_batch_g_player_cd_collapse),
+                        tint = playerAccentColor
+                    )
+                }
+
+                if (song.contentUriString.startsWith("http")) {
+                    Icon(
+                        imageVector = Icons.Rounded.Cloud,
+                        contentDescription = stringResource(R.string.presentation_batch_g_player_cd_cloud_stream),
+                        tint = playerOnBaseColor.copy(alpha = 0.65f),
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(playerOnAccentColor.copy(alpha = 0.72f))
+                        .clickable(onClick = onAudioOutputClick)
+                        .testTag("full_player_compact_output_button"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = if (bluetoothName != null) Icons.Rounded.Bluetooth else Icons.Rounded.Speaker,
+                        contentDescription = bluetoothName ?: stringResource(R.string.player_audio_output_title),
+                        tint = playerAccentColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+
+                val isLyricsActive = activeRightPane == FoldableRightPane.LYRICS
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(height = 38.dp, width = 46.dp)
+                        .clip(
+                            RoundedCornerShape(
+                                topStart = 50.dp,
+                                topEnd = 6.dp,
+                                bottomStart = 50.dp,
+                                bottomEnd = 6.dp
+                            )
+                        )
+                        .background(
+                            if (isLyricsActive) playerAccentColor.copy(alpha = 0.92f)
+                            else playerOnAccentColor.copy(alpha = 0.72f)
+                        )
+                        .clickable(onClick = onLyricsToggle)
+                        .testTag("full_player_compact_lyrics_button"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.rounded_lyrics_24),
+                        contentDescription = stringResource(R.string.presentation_batch_g_player_cd_lyrics),
+                        tint = if (isLyricsActive) playerOnAccentColor else playerAccentColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+
+                val isQueueActive = activeRightPane == FoldableRightPane.QUEUE
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(height = 38.dp, width = 46.dp)
+                        .clip(
+                            RoundedCornerShape(
+                                topStart = 6.dp,
+                                topEnd = 50.dp,
+                                bottomStart = 6.dp,
+                                bottomEnd = 50.dp
+                            )
+                        )
+                        .background(
+                            if (isQueueActive) playerAccentColor.copy(alpha = 0.92f)
+                            else playerOnAccentColor.copy(alpha = 0.72f)
+                        )
+                        .clickable(onClick = onQueueToggle)
+                        .testTag("full_player_compact_queue_button"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.rounded_queue_music_24),
+                        contentDescription = stringResource(R.string.presentation_batch_g_player_cd_queue),
+                        tint = if (isQueueActive) playerOnAccentColor else playerAccentColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(paddingValues)
+            .padding(horizontal = 20.dp, vertical = 6.dp)
+    ) {
+        val coverThumbSize = minOf(88.dp, maxHeight * 0.25f).coerceAtLeast(56.dp)
+
+        if (!isRightPaneVisible) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
+                albumCoverSection(
+                    Modifier
+                        .fillMaxHeight()
+                        .weight(0.94f)
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .weight(1.06f)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    actionBar()
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        songMetadataSection()
+                        playerProgressSection()
+                    }
+                    controlsSection()
+                }
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .weight(0.94f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    actionBar()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SmartImage(
+                            model = song.albumArtUriString,
+                            contentDescription = stringResource(R.string.album_cover_for, song.title),
+                            shape = RoundedCornerShape(16.dp),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(coverThumbSize)
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable {
+                                    playerViewModel.triggerAlbumNavigationFromPlayer(song.albumId, song.id)
+                                }
+                                .testTag("full_player_compact_album_art")
+                        )
+                        PlayerSongInfo(
+                            title = song.title,
+                            artist = song.displayArtist,
+                            artistId = song.artistId,
+                            artists = currentSongArtists,
+                            expansionFractionProvider = expansionFractionProvider,
+                            textColor = playerOnBaseColor,
+                            artistTextColor = playerOnBaseColor.copy(alpha = 0.7f),
+                            gradientEdgeColor = LocalMaterialTheme.current.primaryContainer,
+                            playerViewModel = playerViewModel,
+                            onClickArtist = onArtistClick,
+                            modifier = Modifier.weight(1f),
+                            isPlayingProvider = isPlayingProvider
+                        )
+                    }
+                    playerProgressSection()
+                    controlsSection()
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .weight(1.06f)
+                        .clip(RoundedCornerShape(24.dp))
+                ) {
+                    rightPaneContent(Modifier.fillMaxSize())
+                }
             }
         }
     }
@@ -1589,32 +1929,32 @@ private fun FullPlayerLandscapeContent(
             .fillMaxSize()
             .padding(paddingValues)
             .padding(
-                horizontal = 28.dp,
-                vertical = 0.dp
+                horizontal = 24.dp,
+                vertical = 4.dp
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         albumCoverSection(
             Modifier
                 .fillMaxHeight()
-                .weight(1f)
+                .weight(0.95f)
         )
-        Spacer(Modifier.width(20.dp))
+        Spacer(Modifier.width(16.dp))
         Column(
             modifier = Modifier
                 .fillMaxHeight()
-                .weight(1f)
+                .weight(1.05f)
                 .verticalScroll(rememberScrollState())
                 .padding(
                     horizontal = 4.dp,
-                    vertical = 8.dp
+                    vertical = 6.dp
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 songMetadataSection()
                 playerProgressSection()
@@ -1643,7 +1983,8 @@ private fun SongMetadataDisplaySection(
     onClickArtist: () -> Unit,
     modifier: Modifier = Modifier,
     isPlayingProvider: () -> Boolean = { true },
-    isLyricsActive: Boolean = false
+    isLyricsActive: Boolean = false,
+    isQueueActive: Boolean = false
 ) {
     Row(
         modifier
@@ -1735,14 +2076,14 @@ private fun SongMetadataDisplaySection(
                                 bottomEnd = 6.dp
                             )
                         )
-                        .background(chipColor)
+                        .background(if (isLyricsActive) chipContentColor else chipColor)
                         .clickable { onClickLyrics() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_lyrics_24),
                         contentDescription = stringResource(R.string.presentation_batch_g_player_cd_lyrics),
-                        tint = chipContentColor
+                        tint = if (isLyricsActive) chipColor else chipContentColor
                     )
                 }
                 Box(
@@ -1756,14 +2097,14 @@ private fun SongMetadataDisplaySection(
                                 bottomEnd = 50.dp
                             )
                         )
-                        .background(chipColor)
+                        .background(if (isQueueActive) chipContentColor else chipColor)
                         .clickable { onClickQueue() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_queue_music_24),
                         contentDescription = stringResource(R.string.presentation_batch_g_player_cd_queue),
-                        tint = chipContentColor
+                        tint = if (isQueueActive) chipColor else chipContentColor
                     )
                 }
             }

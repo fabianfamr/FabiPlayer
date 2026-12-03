@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import com.fabian.player.presentation.navigation.navigateSafely
 
@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -258,6 +259,7 @@ fun SettingsScreen(
                     bottom = MiniPlayerHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 8.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxSize()
         ) {
             // Persistent docked search bar
@@ -267,6 +269,7 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(28.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .height(56.dp)
                 ) {
@@ -295,29 +298,35 @@ fun SettingsScreen(
 
             item {
                 val colorScheme = MaterialTheme.colorScheme
-                ExpressiveSettingsGroup {
-                    mainSettingsEntries.forEachIndexed { index, entry ->
-                        val shape = settingsGroupItemShape(index, mainSettingsEntries.size)
-                        val colors = colorScheme.settingsIconColors(entry.iconTone)
+                Box(
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .fillMaxWidth()
+                ) {
+                    ExpressiveSettingsGroup {
+                        mainSettingsEntries.forEachIndexed { index, entry ->
+                            val shape = settingsGroupItemShape(index, mainSettingsEntries.size)
+                            val colors = colorScheme.settingsIconColors(entry.iconTone)
 
-                        when (entry) {
-                            is MainSettingsEntry.Category -> ExpressiveCategoryItem(
-                                category = entry.category,
-                                customColors = colors,
-                                onClick = { navController.navigateSafely(entry.route) },
-                                shape = shape
-                            )
-                            is MainSettingsEntry.Destination -> ExpressiveNavigationItem(
-                                title = stringResource(entry.titleRes),
-                                subtitle = stringResource(entry.subtitleRes),
-                                icon = entry.icon,
-                                colors = colors,
-                                onClick = { navController.navigateSafely(entry.route) },
-                                shape = shape
-                            )
-                        }
-                        if (index < mainSettingsEntries.lastIndex) {
-                            Spacer(modifier = Modifier.height(2.dp))
+                            when (entry) {
+                                is MainSettingsEntry.Category -> ExpressiveCategoryItem(
+                                    category = entry.category,
+                                    customColors = colors,
+                                    onClick = { navController.navigateSafely(entry.route) },
+                                    shape = shape
+                                )
+                                is MainSettingsEntry.Destination -> ExpressiveNavigationItem(
+                                    title = stringResource(entry.titleRes),
+                                    subtitle = stringResource(entry.subtitleRes),
+                                    icon = entry.icon,
+                                    colors = colors,
+                                    onClick = { navController.navigateSafely(entry.route) },
+                                    shape = shape
+                                )
+                            }
+                            if (index < mainSettingsEntries.lastIndex) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                            }
                         }
                     }
                 }
@@ -416,7 +425,11 @@ fun SettingsScreen(
                             start = 16.dp,
                             end = 16.dp
                         ),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .widthIn(max = 760.dp)
+                            .fillMaxWidth()
+                            .align(Alignment.CenterHorizontally)
                     )
                 }
             }

@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -453,6 +454,7 @@ fun SettingsCategoryScreen(
         LazyColumn(
             state = lazyListState,
             modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
             contentPadding = PaddingValues(
                 top = currentTopBarHeightDp + 8.dp,
                 start = 16.dp,
@@ -462,7 +464,10 @@ fun SettingsCategoryScreen(
         ) {
             item {
                Column(
-                    modifier = Modifier.background(Color.Transparent)
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .fillMaxWidth()
+                        .background(Color.Transparent)
                ) {
                     when (category) {
                         SettingsCategory.LIBRARY -> {

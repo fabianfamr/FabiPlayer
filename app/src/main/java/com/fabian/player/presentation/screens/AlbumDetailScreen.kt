@@ -25,21 +25,31 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.rounded.Shuffle
@@ -54,6 +64,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -68,6 +79,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -81,7 +93,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -105,6 +119,7 @@ import com.fabian.player.data.model.Album
 import com.fabian.player.data.offline.CloudOfflineRepository
 import com.fabian.player.presentation.components.CollapsibleCommonTopBar
 import com.fabian.player.presentation.components.ExpressiveScrollBar
+import com.fabian.player.presentation.components.HeroActionGroup
 import com.fabian.player.presentation.components.MiniPlayerHeight
 import com.fabian.player.presentation.components.PlaylistBottomSheet
 import com.fabian.player.presentation.components.SmartImage
@@ -114,6 +129,7 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import com.fabian.player.presentation.components.subcomps.EnhancedSongListItem
 import com.fabian.player.presentation.navigation.Screen
+import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
 import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.presentation.viewmodel.AlbumDetailViewModel
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
@@ -126,6 +142,7 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 private const val UseSharedCollapsibleTopBarProbe = true
 
@@ -430,182 +447,385 @@ fun AlbumDetailScreen(
                     }
                 }
 
-                Box(
+                val onDownloadClick: () -> Unit = {
+                    if (allCloudSongsDownloaded) viewModel.removeAlbumDownloads(cloudSongs)
+                    else viewModel.downloadAlbum(cloudSongs)
+                }
+
+                BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(
-                            color = MaterialTheme.colorScheme.surface
-                        )
-                        .nestedScroll(nestedScrollConnection)
+                        .background(color = MaterialTheme.colorScheme.surface)
                 ) {
-                    val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
-                    val showScrollBar =
-                        LocalShowScrollbar.current &&
-                        collapseFraction > 0.95f &&
+                    val isLandscapeOrWide = rememberIsLandscapeOrWideLayout()
+                    val isWideTwoColumn = maxWidth >= 600.dp && isLandscapeOrWide
+
+                    if (isWideTwoColumn) {
+                        FabiPlayerStatusBarStyle(color = MaterialTheme.colorScheme.surface)
+                        val leftPaneWidth = (maxWidth * 0.36f).coerceIn(248.dp, 360.dp)
+                        val coverSize = minOf(184.dp, maxHeight * 0.38f).coerceAtLeast(88.dp)
+                        val showRightScrollBar = LocalShowScrollbar.current &&
                             (lazyListState.canScrollForward || lazyListState.canScrollBackward)
-                    val scrollbarInset by animateDpAsState(
-                        targetValue = if (showScrollBar) 8.dp else 0.dp,
-                        label = "albumScrollbarInset"
-                    )
-                    val onDownloadClick: () -> Unit = {
-                        if (allCloudSongsDownloaded) viewModel.removeAlbumDownloads(cloudSongs)
-                        else viewModel.downloadAlbum(cloudSongs)
-                    }
 
-                    // Artwork + gradient sit behind the list so the hero can ride up over the
-                    // lower part of the image; only the bar (back button, collapsed title,
-                    // download action) is drawn above the list.
-                    if (UseSharedCollapsibleTopBarProbe) {
-                        AlbumHeaderBackdrop(
-                            album = album,
-                            collapseFraction = collapseFraction,
-                            headerHeight = currentTopBarHeightDp,
-                            headerImageRequestSize = headerImageRequestSize,
-                            onHeaderArtworkState = { state ->
-                                if (state is AsyncImagePainter.State.Success) {
-                                    headerArtworkLoaded = true
-                                }
-                            }
-                        )
-                    }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .statusBarsPadding()
+                                .navigationBarsPadding(),
+                            contentAlignment = Alignment.TopCenter
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .widthIn(max = 1160.dp)
+                                    .fillMaxSize()
+                                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(24.dp)
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .width(leftPaneWidth)
+                                        .fillMaxHeight()
+                                        .verticalScroll(rememberScrollState()),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        FilledIconButton(
+                                            onClick = { navController.popBackStack() },
+                                            modifier = Modifier.testTag("album_detail_back_button"),
+                                            colors = IconButtonDefaults.filledIconButtonColors(
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                                            )
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                contentDescription = stringResource(R.string.auth_cd_back)
+                                            )
+                                        }
 
-                    LazyColumn(
-                        state = lazyListState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .offset { IntOffset(0, listOffsetPx()) },
-                        contentPadding = PaddingValues(
-                            top = listTopPadding,
-                            start = 16.dp,
-                            // Fixed, so the hero never shifts; only song rows make room for
-                            // the scrollbar (scrollbarInset).
-                            end = 16.dp,
-                            bottom = fabBottomPadding + 80.dp
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        item(key = "album_hero", contentType = "album_hero") {
-                            MediaDetailHero(
-                                title = album.title,
-                                metaLine = heroMetaLine,
-                                chip = heroChip,
-                                onShuffle = onHeroShuffle,
-                                onPlay = onHeroPlay,
-                                playState = heroPlayState,
-                                menuActions = albumMenuActions,
-                                enabled = songs.isNotEmpty(),
-                                dock = heroDock,
-                                titleStyle = heroTitleStyle
-                            )
-                        }
-                        if (songs.isNotEmpty()) {
-                            item(key = "album_songs_summary", contentType = "detail_songs_summary") {
-                                DetailSongsSummary(
-                                    songCount = songs.size,
-                                    durationMs = albumDurationMs,
-                                    modifier = Modifier.padding(start = 8.dp, top = 4.dp, bottom = 8.dp)
-                                )
-                            }
-                        }
-                        songsByDisc.forEach { (discNumber, discSongs) ->
-                            if (songsByDisc.size > 1) {
-                                item(key = "disc_header_$discNumber") {
-                                    Text(
-                                        text = stringResource(R.string.disc_number_header, discNumber),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Bold,
+                                        if (showDownloadAction) {
+                                            FilledIconButton(
+                                                onClick = onDownloadClick,
+                                                modifier = Modifier.testTag("album_detail_download_button"),
+                                                colors = IconButtonDefaults.filledIconButtonColors(
+                                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                                                )
+                                            ) {
+                                                Icon(
+                                                    imageVector = if (allCloudSongsDownloaded) Icons.Rounded.CloudDone else Icons.Rounded.CloudDownload,
+                                                    contentDescription = stringResource(
+                                                        if (allCloudSongsDownloaded) R.string.cloud_album_remove_downloads else R.string.cloud_album_download
+                                                    )
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    SmartImage(
+                                        model = album.albumArtUriString,
+                                        contentDescription = stringResource(R.string.album_cover_for, album.title),
+                                        shape = AbsoluteSmoothCornerShape(24.dp, 60),
+                                        contentScale = ContentScale.Crop,
+                                        targetSize = Size(400, 400),
+                                        onState = { state ->
+                                            if (state is AsyncImagePainter.State.Success) {
+                                                headerArtworkLoaded = true
+                                            }
+                                        },
                                         modifier = Modifier
-                                            .padding(top = 16.dp, bottom = 8.dp, start = 8.dp)
+                                            .size(coverSize)
+                                            .clip(AbsoluteSmoothCornerShape(24.dp, 60))
+                                    )
+
+                                    Text(
+                                        text = album.title,
+                                        style = heroTitleStyle.copy(fontSize = 24.sp),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+
+                                    heroMetaLine?.let { meta ->
+                                        Text(
+                                            text = meta,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+
+                                    heroChip()
+
+                                    if (songs.isNotEmpty()) {
+                                        DetailSongsSummary(
+                                            songCount = songs.size,
+                                            durationMs = albumDurationMs
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.height(2.dp))
+
+                                    HeroActionGroup(
+                                        onShuffle = onHeroShuffle,
+                                        onPlay = onHeroPlay,
+                                        playState = heroPlayState,
+                                        menuActions = albumMenuActions,
+                                        enabled = songs.isNotEmpty(),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(56.dp)
+                                            .testTag("album_detail_action_group")
                                     )
                                 }
-                            }
-                            itemsIndexed(
-                                items = discSongs,
-                                key = { _, song -> "album_song_${song.id}" },
-                                contentType = { _, _ -> "album_song" }
-                            ) { index, song ->
-                                LibraryPlaybackAwareSongItem(
-                                    modifier = Modifier.padding(end = scrollbarInset),
-                                    song = song,
-                                    playerViewModel = playerViewModel,
-                                    customShape = getSegmentedItemShape(index, discSongs.size),
-                                    showAlbumArt = false,
-                                    onSwipeToQueue = swipeToQueue?.let { { it(song) } },
-                                    onMoreOptionsClick = {
-                                        playerViewModel.selectSongForInfo(song)
-                                        showSongInfoBottomSheet = true
-                                    },
-                                    onClick = { playerViewModel.showAndPlaySong(song, songs) }
-                                )
+
+                                Surface(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight(),
+                                    shape = AbsoluteSmoothCornerShape(28.dp, 60),
+                                    color = MaterialTheme.colorScheme.surfaceContainerLow
+                                ) {
+                                    Box(modifier = Modifier.fillMaxSize()) {
+                                        LazyColumn(
+                                            state = lazyListState,
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentPadding = PaddingValues(
+                                                top = 12.dp,
+                                                start = 12.dp,
+                                                end = if (showRightScrollBar) 24.dp else 12.dp,
+                                                bottom = fabBottomPadding + 16.dp
+                                            ),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            songsByDisc.forEach { (discNumber, discSongs) ->
+                                                if (songsByDisc.size > 1) {
+                                                    item(key = "disc_header_$discNumber") {
+                                                        Text(
+                                                            text = stringResource(R.string.disc_number_header, discNumber),
+                                                            style = MaterialTheme.typography.labelLarge,
+                                                            color = MaterialTheme.colorScheme.primary,
+                                                            fontWeight = FontWeight.Bold,
+                                                            modifier = Modifier.padding(top = 12.dp, bottom = 6.dp, start = 8.dp)
+                                                        )
+                                                    }
+                                                }
+                                                itemsIndexed(
+                                                    items = discSongs,
+                                                    key = { _, song -> "album_song_${song.id}" },
+                                                    contentType = { _, _ -> "album_song" }
+                                                ) { index, song ->
+                                                    LibraryPlaybackAwareSongItem(
+                                                        song = song,
+                                                        playerViewModel = playerViewModel,
+                                                        customShape = getSegmentedItemShape(index, discSongs.size),
+                                                        showAlbumArt = false,
+                                                        onSwipeToQueue = swipeToQueue?.let { { it(song) } },
+                                                        onMoreOptionsClick = {
+                                                            playerViewModel.selectSongForInfo(song)
+                                                            showSongInfoBottomSheet = true
+                                                        },
+                                                        onClick = { playerViewModel.showAndPlaySong(song, songs) }
+                                                    )
+                                                }
+                                            }
+                                        }
+
+                                        if (showRightScrollBar) {
+                                            ExpressiveScrollBar(
+                                                listState = lazyListState,
+                                                modifier = Modifier
+                                                    .align(Alignment.CenterEnd)
+                                                    .padding(top = 12.dp, bottom = fabBottomPadding + 16.dp, end = 6.dp)
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
-                    }
-
-                    if (showScrollBar) {
-                        ExpressiveScrollBar(
-                            listState = lazyListState,
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .padding(
-                                    top = minTopBarHeight + DetailHeroPinnedActionsHeight + 4.dp,
-                                    bottom = fabBottomPadding + 80.dp
-                                )
-                        )
-                    }
-
-                    if (UseSharedCollapsibleTopBarProbe) {
-                        SharedAlbumTopBarProbe(
-                            album = album,
-                            songsCount = songs.size,
-                            collapseFraction = collapseFraction,
-                            titleAlpha = heroDock.barTitleAlpha,
-                            subtitleAlpha = heroDock.barSubtitleAlpha,
-                            containerAlpha = maxOf(barContainerAlpha, heroDock.barContainerAlpha),
-                            headerHeight = currentTopBarHeightDp,
-                            onBackPressed = { navController.popBackStack() },
-                            showDownloadAction = showDownloadAction,
-                            allDownloaded = allCloudSongsDownloaded,
-                            onDownloadClick = onDownloadClick
-                        )
                     } else {
-                        CollapsingAlbumTopBar(
-                            album = album,
-                            songsCount = songs.size,
-                            collapseFraction = collapseFraction,
-                            headerHeight = currentTopBarHeightDp,
-                            headerImageRequestSize = headerImageRequestSize,
-                            onHeaderArtworkState = { state ->
-                                if (state is AsyncImagePainter.State.Success) {
-                                    headerArtworkLoaded = true
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(color = MaterialTheme.colorScheme.surface)
+                                .nestedScroll(nestedScrollConnection)
+                        ) {
+                            val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+                            val showScrollBar =
+                                LocalShowScrollbar.current &&
+                                collapseFraction > 0.95f &&
+                                    (lazyListState.canScrollForward || lazyListState.canScrollBackward)
+                            val scrollbarInset by animateDpAsState(
+                                targetValue = if (showScrollBar) 8.dp else 0.dp,
+                                label = "albumScrollbarInset"
+                            )
+
+                            if (UseSharedCollapsibleTopBarProbe) {
+                                AlbumHeaderBackdrop(
+                                    album = album,
+                                    collapseFraction = collapseFraction,
+                                    headerHeight = currentTopBarHeightDp,
+                                    headerImageRequestSize = headerImageRequestSize,
+                                    onHeaderArtworkState = { state ->
+                                        if (state is AsyncImagePainter.State.Success) {
+                                            headerArtworkLoaded = true
+                                        }
+                                    }
+                                )
+                            }
+
+                            LazyColumn(
+                                state = lazyListState,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .offset { IntOffset(0, listOffsetPx()) },
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                contentPadding = PaddingValues(
+                                    top = listTopPadding,
+                                    start = 16.dp,
+                                    end = 16.dp,
+                                    bottom = fabBottomPadding + 80.dp
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                item(key = "album_hero", contentType = "album_hero") {
+                                    MediaDetailHero(
+                                        title = album.title,
+                                        metaLine = heroMetaLine,
+                                        chip = heroChip,
+                                        onShuffle = onHeroShuffle,
+                                        onPlay = onHeroPlay,
+                                        playState = heroPlayState,
+                                        menuActions = albumMenuActions,
+                                        enabled = songs.isNotEmpty(),
+                                        dock = heroDock,
+                                        titleStyle = heroTitleStyle
+                                    )
                                 }
-                            },
-                            onBackPressed = { navController.popBackStack() },
-                            showDownloadAction = showDownloadAction,
-                            allDownloaded = allCloudSongsDownloaded,
-                            onDownloadClick = onDownloadClick,
-                            onPlayClick = {
                                 if (songs.isNotEmpty()) {
-                                    val randomSong = songs.random()
-                                    playerViewModel.showAndPlaySong(randomSong, songs)
+                                    item(key = "album_songs_summary", contentType = "detail_songs_summary") {
+                                        Box(modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
+                                            DetailSongsSummary(
+                                                songCount = songs.size,
+                                                durationMs = albumDurationMs,
+                                                modifier = Modifier.padding(start = 8.dp, top = 4.dp, bottom = 8.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                                songsByDisc.forEach { (discNumber, discSongs) ->
+                                    if (songsByDisc.size > 1) {
+                                        item(key = "disc_header_$discNumber") {
+                                            Text(
+                                                text = stringResource(R.string.disc_number_header, discNumber),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier
+                                                    .widthIn(max = 720.dp)
+                                                    .fillMaxWidth()
+                                                    .padding(top = 16.dp, bottom = 8.dp, start = 8.dp)
+                                            )
+                                        }
+                                    }
+                                    itemsIndexed(
+                                        items = discSongs,
+                                        key = { _, song -> "album_song_${song.id}" },
+                                        contentType = { _, _ -> "album_song" }
+                                    ) { index, song ->
+                                        LibraryPlaybackAwareSongItem(
+                                            modifier = Modifier
+                                                .widthIn(max = 720.dp)
+                                                .padding(end = scrollbarInset),
+                                            song = song,
+                                            playerViewModel = playerViewModel,
+                                            customShape = getSegmentedItemShape(index, discSongs.size),
+                                            showAlbumArt = false,
+                                            onSwipeToQueue = swipeToQueue?.let { { it(song) } },
+                                            onMoreOptionsClick = {
+                                                playerViewModel.selectSongForInfo(song)
+                                                showSongInfoBottomSheet = true
+                                            },
+                                            onClick = { playerViewModel.showAndPlaySong(song, songs) }
+                                        )
+                                    }
                                 }
                             }
-                        )
-                    }
 
-                    DetailHeroFloatingLayer(
-                        title = album.title,
-                        dock = heroDock,
-                        listState = lazyListState,
-                        onShuffle = onHeroShuffle,
-                        onPlay = onHeroPlay,
-                        menuActions = albumMenuActions,
-                        playState = heroPlayState,
-                        enabled = songs.isNotEmpty(),
-                        titleStyle = heroTitleStyle,
-                        metaLine = heroMetaLine,
-                        chip = heroChip
-                    )
+                            if (showScrollBar) {
+                                ExpressiveScrollBar(
+                                    listState = lazyListState,
+                                    modifier = Modifier
+                                        .align(Alignment.CenterEnd)
+                                        .padding(
+                                            top = minTopBarHeight + DetailHeroPinnedActionsHeight + 4.dp,
+                                            bottom = fabBottomPadding + 80.dp
+                                        )
+                                )
+                            }
+
+                            if (UseSharedCollapsibleTopBarProbe) {
+                                SharedAlbumTopBarProbe(
+                                    album = album,
+                                    songsCount = songs.size,
+                                    collapseFraction = collapseFraction,
+                                    titleAlpha = heroDock.barTitleAlpha,
+                                    subtitleAlpha = heroDock.barSubtitleAlpha,
+                                    containerAlpha = maxOf(barContainerAlpha, heroDock.barContainerAlpha),
+                                    headerHeight = currentTopBarHeightDp,
+                                    onBackPressed = { navController.popBackStack() },
+                                    showDownloadAction = showDownloadAction,
+                                    allDownloaded = allCloudSongsDownloaded,
+                                    onDownloadClick = onDownloadClick
+                                )
+                            } else {
+                                CollapsingAlbumTopBar(
+                                    album = album,
+                                    songsCount = songs.size,
+                                    collapseFraction = collapseFraction,
+                                    headerHeight = currentTopBarHeightDp,
+                                    headerImageRequestSize = headerImageRequestSize,
+                                    onHeaderArtworkState = { state ->
+                                        if (state is AsyncImagePainter.State.Success) {
+                                            headerArtworkLoaded = true
+                                        }
+                                    },
+                                    onBackPressed = { navController.popBackStack() },
+                                    showDownloadAction = showDownloadAction,
+                                    allDownloaded = allCloudSongsDownloaded,
+                                    onDownloadClick = onDownloadClick,
+                                    onPlayClick = {
+                                        if (songs.isNotEmpty()) {
+                                            val randomSong = songs.random()
+                                            playerViewModel.showAndPlaySong(randomSong, songs)
+                                        }
+                                    }
+                                )
+                            }
+
+                            DetailHeroFloatingLayer(
+                                title = album.title,
+                                dock = heroDock,
+                                listState = lazyListState,
+                                onShuffle = onHeroShuffle,
+                                onPlay = onHeroPlay,
+                                menuActions = albumMenuActions,
+                                playState = heroPlayState,
+                                enabled = songs.isNotEmpty(),
+                                titleStyle = heroTitleStyle,
+                                metaLine = heroMetaLine,
+                                chip = heroChip
+                            )
+                        }
+                    }
                 }
 
                 if (showAlbumPlaylistSheet && immutableSongs.isNotEmpty()) {

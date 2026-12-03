@@ -644,6 +644,14 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.8 -->
+    <string-array name="presentation_batch_g_changelog_v098_improvements">
+        <item>Added a responsive two-column landscape layout for the full player, placing album artwork and playback controls on the left with lyrics or the playback queue side by side on the right.</item>
+        <item>Added two-column wide and landscape layouts for album and playlist detail screens so cover art, playback actions, and track lists remain visible without excessive vertical scrolling.</item>
+        <item>Bounded content width on wide and tablet screens across Settings, About, Accounts, Equalizer, Updates, Lyrics Settings, Recently Played, Artist Detail, and Genre Detail to prevent edge-to-edge stretching.</item>
+        <item>Removed audio bookmark controls and shortcuts from the library and player menus.</item>
+    </string-array>
+
     <!-- 0.9.7 -->
     <string-array name="presentation_batch_g_changelog_v097_fixes">
         <item>Preserved cached lyrics translations across app updates, minor timestamp or romanization changes, and media ID shifts so already-translated songs are not re-translated, and stopped batch translation loops cleanly after consecutive network errors.</item>

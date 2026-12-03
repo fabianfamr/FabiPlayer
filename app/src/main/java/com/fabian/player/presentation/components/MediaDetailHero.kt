@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.MotionScheme
@@ -620,7 +620,7 @@ fun DetailHeroArtistChip(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun HeroActionGroup(
+fun HeroActionGroup(
     onShuffle: () -> Unit,
     onPlay: () -> Unit,
     playState: HeroPlayState,

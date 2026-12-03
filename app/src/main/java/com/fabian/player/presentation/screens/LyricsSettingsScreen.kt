@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -204,6 +205,7 @@ fun LyricsSettingsScreen(
         LazyColumn(
             state = lazyListState,
             modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
             contentPadding = PaddingValues(
                 top = currentTopBarHeight + 8.dp,
                 start = 16.dp,
@@ -213,7 +215,8 @@ fun LyricsSettingsScreen(
             )
         ) {
             item(key = "lyrics_readability") {
-                LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_readability_section)) {
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_readability_section)) {
                     LyricsSliderItem(
                         title = stringResource(R.string.setcat_lyrics_font_size_title),
                         subtitle = stringResource(R.string.setcat_lyrics_font_size_subtitle),
@@ -318,10 +321,12 @@ fun LyricsSettingsScreen(
                         )
                     }
                 }
+                }
             }
 
             item(key = "lyrics_ai_translation") {
-                LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_translation_section)) {
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_translation_section)) {
                     SwitchSettingItem(
                         title = stringResource(R.string.lyrics_auto_translate_title),
                         subtitle = stringResource(R.string.lyrics_auto_translate_subtitle),
@@ -412,13 +417,15 @@ fun LyricsSettingsScreen(
                         modifier = Modifier.settingHighlight("item_lyrics_translate_all", highlightKey)
                     )
                 }
+                }
             }
 
             item(key = "lyrics_management") {
-                LyricsSettingsSubsection(
-                    title = stringResource(R.string.setcat_lyrics_management),
-                    addBottomSpace = false
-                ) {
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    LyricsSettingsSubsection(
+                        title = stringResource(R.string.setcat_lyrics_management),
+                        addBottomSpace = false
+                    ) {
                     ThemeSelectorItem(
                         label = stringResource(R.string.setcat_lyrics_source_priority_label),
                         description = stringResource(R.string.setcat_lyrics_source_priority_desc),
@@ -481,6 +488,7 @@ fun LyricsSettingsScreen(
                         onClick = { showClearLyricsDialog = true },
                         modifier = Modifier.settingHighlight("item_lyrics_reset_imported", highlightKey)
                     )
+                }
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.fabian.player.presentation.screens
 
@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.lazy.LazyColumn
@@ -214,6 +215,7 @@ fun AccountsScreen(
         LazyColumn(
             state = lazyListState,
             modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
             contentPadding = PaddingValues(
                 top = currentTopBarHeightDp + 8.dp,
                 start = 16.dp,
@@ -229,7 +231,10 @@ fun AccountsScreen(
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+                        modifier = Modifier
+                            .widthIn(max = 760.dp)
+                            .fillMaxWidth()
+                            .padding(start = 4.dp, top = 4.dp)
                     )
                 }
 
@@ -237,37 +242,39 @@ fun AccountsScreen(
                     items = uiState.connectedAccounts,
                     key = { it.service.name }
                 ) { account ->
-                    ConnectedAccountCard(
-                        account = account,
-                        onManage = {
-                            openService(
-                                context = context,
-                                service = account.service,
-                                onOpenNavidromeDashboard = onOpenNavidromeDashboard,
-                                onOpenJellyfinDashboard = onOpenJellyfinDashboard,
-                                preferDashboard = true
-                            )
-                        },
-                        onLogout = { viewModel.logout(account.service) },
-                        painter = if (account.service == ExternalServiceAccount.JELLYFIN) {
-                            painterResource(R.drawable.ic_jellyfin)
-                        } else if (account.service == ExternalServiceAccount.NAVIDROME) {
-                            painterResource(R.drawable.ic_navidrome_md3)
-                        } else null,
-                        extraContent = if (account.service == ExternalServiceAccount.LISTENBRAINZ) {
-                            {
-                                uiState.listenBrainz?.let { listenBrainz ->
-                                    ListenBrainzCardExtras(
-                                        model = listenBrainz,
-                                        onToggleLocal = viewModel::setListenBrainzScrobbleLocal,
-                                        onToggleNavidrome = viewModel::setListenBrainzScrobbleNavidrome,
-                                        onToggleJellyfin = viewModel::setListenBrainzScrobbleJellyfin,
-                                        onReconnect = { showListenBrainzDialog = true }
-                                    )
+                    Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                        ConnectedAccountCard(
+                            account = account,
+                            onManage = {
+                                openService(
+                                    context = context,
+                                    service = account.service,
+                                    onOpenNavidromeDashboard = onOpenNavidromeDashboard,
+                                    onOpenJellyfinDashboard = onOpenJellyfinDashboard,
+                                    preferDashboard = true
+                                )
+                            },
+                            onLogout = { viewModel.logout(account.service) },
+                            painter = if (account.service == ExternalServiceAccount.JELLYFIN) {
+                                painterResource(R.drawable.ic_jellyfin)
+                            } else if (account.service == ExternalServiceAccount.NAVIDROME) {
+                                painterResource(R.drawable.ic_navidrome_md3)
+                            } else null,
+                            extraContent = if (account.service == ExternalServiceAccount.LISTENBRAINZ) {
+                                {
+                                    uiState.listenBrainz?.let { listenBrainz ->
+                                        ListenBrainzCardExtras(
+                                            model = listenBrainz,
+                                            onToggleLocal = viewModel::setListenBrainzScrobbleLocal,
+                                            onToggleNavidrome = viewModel::setListenBrainzScrobbleNavidrome,
+                                            onToggleJellyfin = viewModel::setListenBrainzScrobbleJellyfin,
+                                            onReconnect = { showListenBrainzDialog = true }
+                                        )
+                                    }
                                 }
-                            }
-                        } else null
-                    )
+                            } else null
+                        )
+                    }
                 }
 
                 if (uiState.disconnectedServices.isNotEmpty()) {
@@ -277,22 +284,29 @@ fun AccountsScreen(
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+                            modifier = Modifier
+                                .widthIn(max = 760.dp)
+                                .fillMaxWidth()
+                                .padding(start = 4.dp, top = 4.dp)
                         )
                     }
                     item {
-                        AvailableServicesCard(
-                            disconnectedServices = uiState.disconnectedServices,
-                            onConnect = onConnectService
-                        )
+                        Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                            AvailableServicesCard(
+                                disconnectedServices = uiState.disconnectedServices,
+                                onConnect = onConnectService
+                            )
+                        }
                     }
                 }
             } else {
                 item {
-                    EmptyAccountsCard(
-                        disconnectedServices = uiState.disconnectedServices,
-                        onConnect = onConnectService
-                    )
+                    Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                        EmptyAccountsCard(
+                            disconnectedServices = uiState.disconnectedServices,
+                            onConnect = onConnectService
+                        )
+                    }
                 }
             }
         }

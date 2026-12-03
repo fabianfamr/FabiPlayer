@@ -1,6 +1,21 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to FabiPlayer will be documented in this file.
+
+## [0.9.8] - 2026-12-02
+
+### Changed
+- **Two-column horizontal Full Player:** Added a side-by-side landscape layout showing album artwork and playback controls on the left alongside lyrics or the playback queue on the right, with compact-height controls to prevent clipping on phones.
+- **Two-column Album & Playlist Details:** Wide and landscape screens now show cover art, metadata, and playback/edit actions on the left with the track list in a dedicated scrollable panel on the right.
+- **Readable wide-screen proportions:** Centered and constrained maximum content width (`760.dp`) across Settings, About, Accounts, Updates, Equalizer, Lyrics Settings, Recently Played, Artist Detail, and Genre Detail to avoid awkward edge-to-edge stretching.
+- **Streamlined player & library:** Removed audio bookmark controls, quick actions, and unused screens.
+
+## [0.9.7] - 2026-12-02
+
+### Fixed
+- **Lyrics translation cache stability:** Preserved cached translations across app updates, minor timestamp/romanization adjustments, and media ID shifts, and stopped batch translation loops cleanly after consecutive network errors.
+- **Synced lyrics preservation:** Prevented static plain-text copies from shadowing or overwriting synchronized lyrics during database saves, disk cache refreshes, tag scans, and library syncs.
+- **Gradient Sweep pacing:** Calibrated fallback line sweep pacing and playback time interpolation so synced highlights advance evenly with the audio.
 
 ## [0.5.0] - 2026-11-25
 

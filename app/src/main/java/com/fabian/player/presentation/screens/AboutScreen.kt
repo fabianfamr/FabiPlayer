@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -294,6 +295,7 @@ fun AboutScreen(
                         navController.navigateSafely(Screen.EasterEgg.route)
                     },
                     modifier = Modifier
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .padding(top = 8.dp),
@@ -304,6 +306,7 @@ fun AboutScreen(
                 AboutSupportCard(
                     onSponsorClick = { openUrl(context, SponsorUrl) },
                     modifier = Modifier
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .padding(top = 12.dp),
@@ -314,7 +317,9 @@ fun AboutScreen(
                 AboutSectionHeader(
                     title = stringResource(R.string.about_project_title),
                     subtitle = stringResource(R.string.about_project_subtitle),
-                    modifier = Modifier.padding(top = 24.dp),
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .padding(top = 24.dp),
                 )
             }
 
@@ -326,6 +331,7 @@ fun AboutScreen(
                     link = link,
                     shape = expressiveListShape(index = index, count = projectLinks.size),
                     modifier = Modifier
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .padding(top = if (index == 0) 0.dp else 3.dp),
@@ -337,7 +343,9 @@ fun AboutScreen(
                 AboutSectionHeader(
                     title = stringResource(R.string.about_maintainer_title),
                     subtitle = stringResource(R.string.about_maintainer_subtitle),
-                    modifier = Modifier.padding(top = 24.dp),
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .padding(top = 24.dp),
                 )
             }
 
@@ -349,6 +357,7 @@ fun AboutScreen(
                     contributor = contributor,
                     shape = expressiveListShape(index = index, count = AboutMaintainers.size),
                     modifier = Modifier
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .padding(top = if (index == 0) 0.dp else 3.dp),

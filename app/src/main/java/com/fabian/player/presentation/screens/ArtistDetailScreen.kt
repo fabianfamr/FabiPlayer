@@ -475,6 +475,7 @@ fun ArtistDetailScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .offset { IntOffset(0, listOffsetPx()) },
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         contentPadding = PaddingValues(
                             top = listTopPadding,
                             start = 16.dp,
@@ -503,6 +504,7 @@ fun ArtistDetailScreen(
                             item(key = "artist_songs_summary", contentType = "detail_songs_summary") {
                                 Row(
                                     modifier = Modifier
+                                        .widthIn(max = 760.dp)
                                         .fillMaxWidth()
                                         .padding(start = 8.dp, bottom = 12.dp)
                                         .padding(end = scrollbarInset),
@@ -535,7 +537,9 @@ fun ArtistDetailScreen(
                                 contentType = "artist_section_header"
                             ) {
                                 CollapsibleAlbumSectionHeader(
-                                    modifier = Modifier.padding(end = scrollbarInset),
+                                    modifier = Modifier
+                                        .widthIn(max = 760.dp)
+                                        .padding(end = scrollbarInset),
                                     section = section,
                                     isExpanded = isExpanded,
                                     isFirstSection = isFirstSection,
@@ -570,6 +574,7 @@ fun ArtistDetailScreen(
                                                 fadeOutSpec = tween(durationMillis = 120),
                                                 placementSpec = tween(durationMillis = 180)
                                             )
+                                            .widthIn(max = 760.dp)
                                             .padding(end = scrollbarInset)
                                             .fillMaxWidth()
                                             .height(10.dp)
@@ -589,6 +594,7 @@ fun ArtistDetailScreen(
                                                 fadeOutSpec = tween(durationMillis = 120),
                                                 placementSpec = tween(durationMillis = 200)
                                             )
+                                            .widthIn(max = 760.dp)
                                             .padding(end = scrollbarInset),
                                         song = song,
                                         songIndex = songIndex,

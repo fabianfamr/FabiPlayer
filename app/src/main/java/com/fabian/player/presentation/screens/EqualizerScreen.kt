@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.screens
+package com.fabian.player.presentation.screens
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable
@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -298,76 +299,85 @@ fun EqualizerScreen(
                 bottom = MiniPlayerHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 20.dp
             ),
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item(key = "preset_tabs") {
                 val visiblePresets = remember(uiState.accessiblePresets) {
                     val defaultPresets = uiState.accessiblePresets.filter { !it.isCustom }
                     (defaultPresets + EqualizerPreset.custom(List(10) { 0 })).toImmutableList()
                 }
-                
-                PresetTabsRow(
-                    presets = visiblePresets,
-                    selectedPreset = uiState.currentPreset,
-                    onPresetSelected = {
-                        equalizerViewModel.selectPreset(it) 
-                    },
-                    onEditClick = { showReorderSheet = true }
-                )
+
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    PresetTabsRow(
+                        presets = visiblePresets,
+                        selectedPreset = uiState.currentPreset,
+                        onPresetSelected = {
+                            equalizerViewModel.selectPreset(it)
+                        },
+                        onEditClick = { showReorderSheet = true }
+                    )
+                }
             }
-            
+
             item(key = "band_sliders") {
-                BandSlidersSection(
-                    bandLevels = uiState.bandLevels,
-                    isEnabled = uiState.isEnabled,
-                    currentPreset = uiState.currentPreset,
-                    editingPresetName = uiState.editingPresetName,
-                    onEnableEqualizer = { equalizerViewModel.setEnabled(true) },
-                    onBandLevelChanged = { bandId, level ->
-                        equalizerViewModel.setBandLevel(bandId, level)
-                    },
-                    viewMode = uiState.viewMode,
-                    onSaveClick = { showSaveDialog = true },
-                    onUpdateClick = {
-                        uiState.editingPresetName?.let { equalizerViewModel.updateCustomPresetBands(it) }
-                    },
-                    onPresetsListClick = { showCustomPresetsSheet = true },
-                    onUnpinClick = { }
-                )
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    BandSlidersSection(
+                        bandLevels = uiState.bandLevels,
+                        isEnabled = uiState.isEnabled,
+                        currentPreset = uiState.currentPreset,
+                        editingPresetName = uiState.editingPresetName,
+                        onEnableEqualizer = { equalizerViewModel.setEnabled(true) },
+                        onBandLevelChanged = { bandId, level ->
+                            equalizerViewModel.setBandLevel(bandId, level)
+                        },
+                        viewMode = uiState.viewMode,
+                        onSaveClick = { showSaveDialog = true },
+                        onUpdateClick = {
+                            uiState.editingPresetName?.let { equalizerViewModel.updateCustomPresetBands(it) }
+                        },
+                        onPresetsListClick = { showCustomPresetsSheet = true },
+                        onUnpinClick = { }
+                    )
+                }
             }
-            
+
             item(key = "effect_controls") {
-                EffectControlsSection(
-                    bassBoostEnabled = uiState.bassBoostEnabled,
-                    bassBoostStrength = uiState.bassBoostStrength,
-                    virtualizerEnabled = uiState.virtualizerEnabled,
-                    virtualizerStrength = uiState.virtualizerStrength,
-                    loudnessEnabled = uiState.loudnessEnhancerEnabled,
-                    loudnessStrength = uiState.loudnessEnhancerStrength,
-                    isBassBoostSupported = uiState.isBassBoostSupported,
-                    isVirtualizerSupported = uiState.isVirtualizerSupported,
-                    isLoudnessEnhancerSupported = uiState.isLoudnessEnhancerSupported,
-                    isBassBoostDismissed = uiState.isBassBoostDismissed,
-                    isVirtualizerDismissed = uiState.isVirtualizerDismissed,
-                    isLoudnessDismissed = uiState.isLoudnessDismissed,
-                    onBassBoostEnabledChange = { equalizerViewModel.setBassBoostEnabled(it) },
-                    onBassBoostStrengthChange = { equalizerViewModel.setBassBoostStrength(it.roundToInt()) },
-                    onVirtualizerEnabledChange = { equalizerViewModel.setVirtualizerEnabled(it) },
-                    onVirtualizerStrengthChange = { equalizerViewModel.setVirtualizerStrength(it.roundToInt()) },
-                    onLoudnessEnabledChange = { equalizerViewModel.setLoudnessEnhancerEnabled(it) },
-                    onLoudnessStrengthChange = { equalizerViewModel.setLoudnessEnhancerStrength(it.roundToInt()) },
-                    onDismissBassBoost = { equalizerViewModel.setBassBoostDismissed(true) },
-                    onDismissVirtualizer = { equalizerViewModel.setVirtualizerDismissed(true) },
-                    onDismissLoudness = { equalizerViewModel.setLoudnessDismissed(true) }
-                )
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    EffectControlsSection(
+                        bassBoostEnabled = uiState.bassBoostEnabled,
+                        bassBoostStrength = uiState.bassBoostStrength,
+                        virtualizerEnabled = uiState.virtualizerEnabled,
+                        virtualizerStrength = uiState.virtualizerStrength,
+                        loudnessEnabled = uiState.loudnessEnhancerEnabled,
+                        loudnessStrength = uiState.loudnessEnhancerStrength,
+                        isBassBoostSupported = uiState.isBassBoostSupported,
+                        isVirtualizerSupported = uiState.isVirtualizerSupported,
+                        isLoudnessEnhancerSupported = uiState.isLoudnessEnhancerSupported,
+                        isBassBoostDismissed = uiState.isBassBoostDismissed,
+                        isVirtualizerDismissed = uiState.isVirtualizerDismissed,
+                        isLoudnessDismissed = uiState.isLoudnessDismissed,
+                        onBassBoostEnabledChange = { equalizerViewModel.setBassBoostEnabled(it) },
+                        onBassBoostStrengthChange = { equalizerViewModel.setBassBoostStrength(it.roundToInt()) },
+                        onVirtualizerEnabledChange = { equalizerViewModel.setVirtualizerEnabled(it) },
+                        onVirtualizerStrengthChange = { equalizerViewModel.setVirtualizerStrength(it.roundToInt()) },
+                        onLoudnessEnabledChange = { equalizerViewModel.setLoudnessEnhancerEnabled(it) },
+                        onLoudnessStrengthChange = { equalizerViewModel.setLoudnessEnhancerStrength(it.roundToInt()) },
+                        onDismissBassBoost = { equalizerViewModel.setBassBoostDismissed(true) },
+                        onDismissVirtualizer = { equalizerViewModel.setVirtualizerDismissed(true) },
+                        onDismissLoudness = { equalizerViewModel.setLoudnessDismissed(true) }
+                    )
+                }
             }
-            
+
             item(key = "volume_control") {
                 val volume by equalizerViewModel.systemVolume.collectAsStateWithLifecycle()
-                VolumeControlCard(
-                    volume = volume,
-                    onVolumeChange = { equalizerViewModel.setSystemVolume(it) }
-                )
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    VolumeControlCard(
+                        volume = volume,
+                        onVolumeChange = { equalizerViewModel.setSystemVolume(it) }
+                    )
+                }
             }
         }
         

@@ -358,6 +358,7 @@ fun GenreDetailScreen(
 
             LazyColumn(
                 state = lazyListState,
+                horizontalAlignment = Alignment.CenterHorizontally,
                 contentPadding = PaddingValues(
                     top = minTopBarHeight + 8.dp,
                     start = 8.dp,
@@ -391,56 +392,58 @@ fun GenreDetailScreen(
                     key = { it.key },
                     contentType = { it::class }
                 ) { item ->
-                    when (item) {
-                        is GenreDetailListItem.ArtistHeader -> {
-                            GenreArtistHeader(item.artistName, item.artistImageUrl)
-                        }
-                        is GenreDetailListItem.AlbumHeader -> {
-                            GenreAlbumHeader(
-                                album = item.album,
-                                useArtistStyle = item.useArtistStyle,
-                                onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
-                                }
-                            )
-                        }
-                        is GenreDetailListItem.SongItem -> {
-                            GenreSongItemWrapper(
-                                item = item,
-                                stablePlayerState = stablePlayerState,
-                                onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
-                                },
-                                onMoreOptionsClick = { song -> showSongOptionsSheet = song },
-                                onSwipeToQueue = swipeToQueue,
-                                isSelectionMode = isSelectionMode,
-                                isSelected = item.song.id in selectedSongIds,
-                                selectionIndex = multiSelectionState.getSelectionIndex(item.song.id),
-                                onLongPress = {
-                                    onSongLongPress(item.song)
-                                    dragSelectState.onItemLongPressed(item.song)
-                                }
-                            )
-                        }
-                        is GenreDetailListItem.Spacer -> {
-                            Spacer(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(item.heightDp.dp)
-                                    .run {
-                                        if (item.useSurfaceBackground) background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f))
-                                        else this
+                    Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                        when (item) {
+                            is GenreDetailListItem.ArtistHeader -> {
+                                GenreArtistHeader(item.artistName, item.artistImageUrl)
+                            }
+                            is GenreDetailListItem.AlbumHeader -> {
+                                GenreAlbumHeader(
+                                    album = item.album,
+                                    useArtistStyle = item.useArtistStyle,
+                                    onSongClick = { song ->
+                                        playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
                                     }
-                            )
-                        }
-                        is GenreDetailListItem.Divider -> {
-                             Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f))
-                                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                            ) {
-                                HorizontalDivider(modifier = Modifier.alpha(0.3f))
+                                )
+                            }
+                            is GenreDetailListItem.SongItem -> {
+                                GenreSongItemWrapper(
+                                    item = item,
+                                    stablePlayerState = stablePlayerState,
+                                    onSongClick = { song ->
+                                        playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
+                                    },
+                                    onMoreOptionsClick = { song -> showSongOptionsSheet = song },
+                                    onSwipeToQueue = swipeToQueue,
+                                    isSelectionMode = isSelectionMode,
+                                    isSelected = item.song.id in selectedSongIds,
+                                    selectionIndex = multiSelectionState.getSelectionIndex(item.song.id),
+                                    onLongPress = {
+                                        onSongLongPress(item.song)
+                                        dragSelectState.onItemLongPressed(item.song)
+                                    }
+                                )
+                            }
+                            is GenreDetailListItem.Spacer -> {
+                                Spacer(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(item.heightDp.dp)
+                                        .run {
+                                            if (item.useSurfaceBackground) background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f))
+                                            else this
+                                        }
+                                )
+                            }
+                            is GenreDetailListItem.Divider -> {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f))
+                                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                                ) {
+                                    HorizontalDivider(modifier = Modifier.alpha(0.3f))
+                                }
                             }
                         }
                     }
@@ -488,6 +491,7 @@ fun GenreDetailScreen(
                     shadowElevation = 8.dp,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
+                        .widthIn(max = 600.dp)
                         .fillMaxWidth()
                         .onSizeChanged { size ->
                             selectionActionsOverlayHeight = with(density) { size.height.toDp() }

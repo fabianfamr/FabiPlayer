@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.fabian.player.presentation.screens
 
@@ -8,6 +8,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -107,61 +109,66 @@ fun UpdatesScreen(
                 end = 16.dp,
                 bottom = MiniPlayerHeight + 24.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item(key = "status") {
-                UpdateStatusCard(
-                    state = state,
-                    onCheck = viewModel::checkNow,
-                    onInstall = viewModel::downloadAndInstall,
-                    onCancel = viewModel::cancel,
-                    onDismiss = viewModel::dismissError,
-                    onAllowInstalls = {
-                        context.startActivitySafely(
-                            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri())
-                        )
-                    },
-                    onOpenPrompt = { intent -> context.startActivitySafely(Intent(intent)) },
-                    onOpenUrl = { url -> context.openUrl(url) },
-                    onShowSwitch = { switchRelease = it.versionName },
-                )
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    UpdateStatusCard(
+                        state = state,
+                        onCheck = viewModel::checkNow,
+                        onInstall = viewModel::downloadAndInstall,
+                        onCancel = viewModel::cancel,
+                        onDismiss = viewModel::dismissError,
+                        onAllowInstalls = {
+                            context.startActivitySafely(
+                                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri())
+                            )
+                        },
+                        onOpenPrompt = { intent -> context.startActivitySafely(Intent(intent)) },
+                        onOpenUrl = { url -> context.openUrl(url) },
+                        onShowSwitch = { switchRelease = it.versionName },
+                    )
+                }
             }
             item(key = "settings") {
-                ExpressiveSettingsGroup {
-                    ThemeSelectorItem(
-                        label = stringResource(R.string.updates_channel_title),
-                        description = stringResource(
-                            when (state.selectedChannel) {
-                                UpdateChannel.STABLE -> R.string.updates_channel_stable_description
-                                UpdateChannel.ALPHA -> R.string.updates_channel_alpha_description
+                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+                    ExpressiveSettingsGroup {
+                        ThemeSelectorItem(
+                            label = stringResource(R.string.updates_channel_title),
+                            description = stringResource(
+                                when (state.selectedChannel) {
+                                    UpdateChannel.STABLE -> R.string.updates_channel_stable_description
+                                    UpdateChannel.ALPHA -> R.string.updates_channel_alpha_description
+                                }
+                            ),
+                            options = mapOf(
+                                UpdateChannel.STABLE.storageKey to stringResource(R.string.updates_channel_stable_source),
+                                UpdateChannel.ALPHA.storageKey to stringResource(R.string.updates_channel_alpha_source),
+                            ),
+                            optionDescriptions = mapOf(
+                                UpdateChannel.STABLE.storageKey to stringResource(R.string.updates_channel_stable_description),
+                                UpdateChannel.ALPHA.storageKey to stringResource(R.string.updates_channel_alpha_description),
+                            ),
+                            selectedKey = state.selectedChannel.storageKey,
+                            onSelectionChanged = { key ->
+                                UpdateChannel.fromStorageKey(key)?.let(viewModel::setChannel)
+                            },
+                            leadingIcon = {
+                                Icon(Icons.Rounded.NewReleases, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                             }
-                        ),
-                        options = mapOf(
-                            UpdateChannel.STABLE.storageKey to stringResource(R.string.updates_channel_stable_source),
-                            UpdateChannel.ALPHA.storageKey to stringResource(R.string.updates_channel_alpha_source),
-                        ),
-                        optionDescriptions = mapOf(
-                            UpdateChannel.STABLE.storageKey to stringResource(R.string.updates_channel_stable_description),
-                            UpdateChannel.ALPHA.storageKey to stringResource(R.string.updates_channel_alpha_description),
-                        ),
-                        selectedKey = state.selectedChannel.storageKey,
-                        onSelectionChanged = { key ->
-                            UpdateChannel.fromStorageKey(key)?.let(viewModel::setChannel)
-                        },
-                        leadingIcon = {
-                            Icon(Icons.Rounded.NewReleases, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
-                        }
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    SwitchSettingItem(
-                        title = stringResource(R.string.updates_auto_check_title),
-                        subtitle = stringResource(R.string.updates_auto_check_subtitle),
-                        checked = state.autoCheckEnabled,
-                        onCheckedChange = viewModel::setAutoCheck,
-                        leadingIcon = {
-                            Icon(Icons.Rounded.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
-                        }
-                    )
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        SwitchSettingItem(
+                            title = stringResource(R.string.updates_auto_check_title),
+                            subtitle = stringResource(R.string.updates_auto_check_subtitle),
+                            checked = state.autoCheckEnabled,
+                            onCheckedChange = viewModel::setAutoCheck,
+                            leadingIcon = {
+                                Icon(Icons.Rounded.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+                            }
+                        )
+                    }
                 }
             }
         }
