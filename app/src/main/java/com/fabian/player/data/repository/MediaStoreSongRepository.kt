@@ -1,7 +1,8 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import android.content.ContentUris
 import android.content.Context
+import android.os.Build
 import android.provider.MediaStore
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
@@ -37,7 +38,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
-import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 import timber.log.Timber
@@ -65,7 +65,14 @@ class MediaStoreSongRepository @Inject constructor(
         return favoritesDao.getFavoriteSongIdsOnce().toSet()
     }
 
-    private fun normalizePath(path: String): String = File(path).absolutePath
+    private fun normalizePath(path: String): String {
+        if (path.length <= 1) return path
+        var end = path.length
+        while (end > 1 && path[end - 1] == '/') {
+            end--
+        }
+        return if (end == path.length) path else path.substring(0, end)
+    }
 
     private fun observeSongs(
         extraSelection: String? = null,
@@ -117,22 +124,26 @@ class MediaStoreSongRepository @Inject constructor(
     ): List<Song> = withContext(Dispatchers.IO) {
         val songs = mutableListOf<Song>()
         val (baseSelection, baseSelectionArgs) = buildLocalAudioSelection(minDurationMs)
-        val projection = arrayOf(
-            MediaStore.Audio.Media._ID,
-            MediaStore.Audio.Media.TITLE,
-            MediaStore.Audio.Media.ARTIST,
-            MediaStore.Audio.Media.ARTIST_ID,
-            MediaStore.Audio.Media.ALBUM,
-            MediaStore.Audio.Media.ALBUM_ID,
-            MediaStore.Audio.Media.DATA,
-            MediaStore.Audio.Media.DURATION,
-            MediaStore.Audio.Media.TRACK,
-            MediaStore.Audio.Media.YEAR,
-            MediaStore.Audio.Media.DATE_ADDED,
-            MediaStore.Audio.Media.DATE_MODIFIED,
-            MediaStore.Audio.Media.MIME_TYPE,
-            MediaStore.Audio.Media.ALBUM_ARTIST,
-        )
+        val useDirectGenreColumn = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        val projection = buildList {
+            add(MediaStore.Audio.Media._ID)
+            add(MediaStore.Audio.Media.TITLE)
+            add(MediaStore.Audio.Media.ARTIST)
+            add(MediaStore.Audio.Media.ARTIST_ID)
+            add(MediaStore.Audio.Media.ALBUM)
+            add(MediaStore.Audio.Media.ALBUM_ID)
+            add(MediaStore.Audio.Media.DATA)
+            add(MediaStore.Audio.Media.DURATION)
+            add(MediaStore.Audio.Media.TRACK)
+            add(MediaStore.Audio.Media.YEAR)
+            add(MediaStore.Audio.Media.DATE_ADDED)
+            add(MediaStore.Audio.Media.DATE_MODIFIED)
+            add(MediaStore.Audio.Media.MIME_TYPE)
+            add(MediaStore.Audio.Media.ALBUM_ARTIST)
+            if (useDirectGenreColumn) {
+                add(MediaStore.Audio.Media.GENRE)
+            }
+        }.toTypedArray()
 
         val selection = buildString {
             append(baseSelection)
@@ -148,7 +159,7 @@ class MediaStoreSongRepository @Inject constructor(
             baseSelectionArgs + extraSelectionArgs
         }
 
-        val songIdToGenreMap = getSongIdToGenreMap(context.contentResolver)
+        val songIdToGenreMap = if (useDirectGenreColumn) emptyMap() else getSongIdToGenreMap(context.contentResolver)
 
         try {
             context.contentResolver.query(
@@ -172,6 +183,7 @@ class MediaStoreSongRepository @Inject constructor(
                 val dateModifiedCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
                 val mimeTypeCol = cursor.getColumnIndex(MediaStore.Audio.Media.MIME_TYPE)
                 val albumArtistCol = cursor.getColumnIndex(MediaStore.Audio.Media.ALBUM_ARTIST)
+                val genreCol = if (useDirectGenreColumn) cursor.getColumnIndex(MediaStore.Audio.Media.GENRE) else -1
 
                 val resolver = DirectoryRuleResolver(
                     allowedDirs.map(::normalizePath).toSet(),
@@ -244,7 +256,17 @@ class MediaStoreSongRepository @Inject constructor(
                         contentUriString = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id).toString(),
                         albumArtUriString = albumArtUriString,
                         duration = cursor.getLong(durationCol),
-                        genre = songIdToGenreMap[id],
+                        genre = if (useDirectGenreColumn) {
+                            if (genreCol != -1) {
+                                cursor.getString(genreCol)?.normalizeMetadataText()?.takeIf {
+                                    it.isNotBlank() && it != "<unknown>"
+                                }
+                            } else {
+                                null
+                            }
+                        } else {
+                            songIdToGenreMap[id]
+                        },
                         lyrics = null,
                         isFavorite = favoriteIds.contains(id),
                         trackNumber = cursor.getInt(trackCol) % 1000,
@@ -371,7 +393,11 @@ class MediaStoreSongRepository @Inject constructor(
         }.flatMapLatest { (allowedDirs, blockedDirs, minDuration) ->
             val minDurationMs = minDuration
             val musicIds = getFilteredSongIds(allowedDirs.toList(), blockedDirs.toList(), minDurationMs)
-            val genreMap = getSongIdToGenreMap(context.contentResolver)
+            val genreMap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                emptyMap()
+            } else {
+                getSongIdToGenreMap(context.contentResolver)
+            }
 
             androidx.paging.Pager(
                 config = androidx.paging.PagingConfig(

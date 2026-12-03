@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.viewmodel
+package com.fabian.player.presentation.viewmodel
 
 import android.content.Context
 import android.os.Environment
@@ -137,11 +137,9 @@ class FileExplorerStateHolder(
     private var allAudioFoldersGeneration = 0
 
     private val mapperDispatcher = Dispatchers.Default
-    private val prefetchDispatcher = Dispatchers.IO.limitedParallelism(2)
     private val loadMutex = Mutex()
     private val mediaStoreIndexMutex = Mutex()
     private var loadJob: Job? = null
-    private val countEnrichmentJobs = ConcurrentHashMap<String, Job>()
     @Volatile
     private var mediaStoreDirectoryIndex: MediaStoreDirectoryIndex? = null
 
@@ -283,10 +281,9 @@ class FileExplorerStateHolder(
 
     fun loadDirectory(file: File, updatePath: Boolean = true, forceRefresh: Boolean = false): Job {
         loadJob?.cancel()
-        val target = if (file.isDirectory) file else visibleRoot
-        val targetKey = normalizePath(target)
+        val targetKey = normalizePath(file.path)
         if (updatePath) {
-            _currentPath.value = target
+            _currentPath.value = file
         }
         if (forceRefresh || !directoryChildrenCache.containsKey(targetKey)) {
             _isLoading.value = true
@@ -295,7 +292,7 @@ class FileExplorerStateHolder(
         }
         val job = scope.launch {
             loadMutex.withLock {
-                loadDirectoryInternal(target, updatePath = false, forceRefresh = forceRefresh)
+                loadDirectoryInternal(file, updatePath = updatePath, forceRefresh = forceRefresh)
             }
         }
         loadJob = job
@@ -331,10 +328,10 @@ class FileExplorerStateHolder(
     fun navigateUp() {
         val current = _currentPath.value
         val parent = current.parentFile ?: return
-        val parentCanonical = runCatching { parent.canonicalPath }.getOrNull()
-        val isAboveRoot = parentCanonical?.startsWith(rootCanonicalPath) == false
+        val parentNormalized = normalizePath(parent.path)
+        val isAboveRoot = !parentNormalized.startsWith(rootCanonicalPath)
 
-        if (isAboveRoot || current.path == visibleRoot.path) {
+        if (isAboveRoot || normalizePath(current.path) == rootCanonicalPath) {
             loadDirectory(visibleRoot)
         } else {
             loadDirectory(parent)
@@ -383,8 +380,10 @@ class FileExplorerStateHolder(
     }
 
     private suspend fun loadDirectoryInternal(file: File, updatePath: Boolean, forceRefresh: Boolean) {
-        val target = if (file.isDirectory) file else visibleRoot
-        val targetKey = normalizePath(target)
+        val target = withContext(Dispatchers.IO) {
+            if (file.path == visibleRoot.path || file.isDirectory) file else visibleRoot
+        }
+        val targetKey = normalizePath(target.path)
 
         if (forceRefresh) {
             directoryChildrenCache.clear()
@@ -405,9 +404,7 @@ class FileExplorerStateHolder(
             _rawCurrentDirectoryChildren.value = cachedEntries
             _isLoading.value = false
             _isExplorerReady.value = true
-            _isCurrentDirectoryResolved.value = resolvedDirectoryKeys.contains(targetKey)
-            enrichDirectoryEntries(target, cachedEntries, forceRefresh)
-            prefetchChildDirectories(cachedEntries)
+            _isCurrentDirectoryResolved.value = true
             return
         }
 
@@ -415,14 +412,15 @@ class FileExplorerStateHolder(
         _isCurrentDirectoryResolved.value = false
         _rawCurrentDirectoryChildren.value = emptyList()
 
-        // Build (or reuse) the MediaStore audio index up front so the list only ever
-        // contains directories that actually hold audio at some level. The plain
-        // filesystem listing would otherwise surface every folder, including ones
-        // without any audio. This index is the authoritative source of "music folders".
+        // Build (or reuse) the MediaStore audio index once in memory so folder browsing
+        // avoids blocking per-folder FUSE listFiles() scans across non-audio directories.
         val index = getOrBuildMediaStoreDirectoryIndex(forceRefresh)
-        val immediateEntries = listImmediateDirectoryEntries(target, index)
-        val resultEntries = immediateEntries.ifEmpty {
-            computeDirectoryEntriesFromMediaStore(target, index)
+        val resultEntries = withContext(mapperDispatcher) {
+            if (index.totalAudioCountByPath.isNotEmpty()) {
+                computeDirectoryEntriesFromMediaStore(targetKey, index)
+            } else {
+                listImmediateDirectoryEntries(target, index)
+            }
         }
         directoryChildrenCache[targetKey] = resultEntries
         resolvedDirectoryKeys.add(targetKey)
@@ -431,10 +429,7 @@ class FileExplorerStateHolder(
         _isLoading.value = false
         _isExplorerReady.value = true
         _isCurrentDirectoryResolved.value = true
-        // The index is already fresh, so enrichment only needs to merge in any audio
-        // folders the filesystem listing could not enumerate (no forced rebuild needed).
-        enrichDirectoryEntries(target, resultEntries, forceRefresh = false)
-        prefetchChildDirectories(resultEntries)
+        prefetchChildDirectoriesFromIndex(resultEntries, index)
     }
 
     private suspend fun listImmediateDirectoryEntries(
@@ -449,11 +444,6 @@ class FileExplorerStateHolder(
                     ?.filter { it.isDirectory && !it.isHidden }
                     ?.mapNotNull { child ->
                         val childKey = normalizePath(child)
-                        // Keep only folders that contain audio (directly or in any
-                        // descendant). A directory present in the index always has at
-                        // least one audio file somewhere below it. When the index isn't
-                        // available yet we can't decide, so we keep the entry and let
-                        // enrichment prune it once the index is ready.
                         if (resolvedIndex != null &&
                             !resolvedIndex.totalAudioCountByPath.containsKey(childKey)
                         ) {
@@ -475,11 +465,10 @@ class FileExplorerStateHolder(
         }
 
     private fun computeDirectoryEntriesFromMediaStore(
-        target: File,
+        targetKey: String,
         index: MediaStoreDirectoryIndex
     ): List<RawDirectoryEntry> {
-        val targetKey = normalizePath(target)
-        val childPaths = index.childrenByParent[targetKey].orEmpty()
+        val childPaths = index.childrenByParent[targetKey] ?: return emptyList()
 
         return childPaths
             .map { childPath ->
@@ -490,54 +479,7 @@ class FileExplorerStateHolder(
                     canonicalPath = childPath
                 )
             }
-            .sortedWith(compareBy({ it.file.name.lowercase() }))
-    }
-
-    private fun enrichDirectoryEntries(
-        target: File,
-        currentEntries: List<RawDirectoryEntry>,
-        forceRefresh: Boolean
-    ) {
-        if (currentEntries.isEmpty() && mediaStoreDirectoryIndex == null) return
-
-        val targetKey = normalizePath(target)
-
-        countEnrichmentJobs[targetKey]?.cancel()
-        countEnrichmentJobs[targetKey] = scope.launch(prefetchDispatcher) {
-            try {
-                val index = getOrBuildMediaStoreDirectoryIndex(forceRefresh)
-                val mediaStoreEntries = index.childrenByParent[targetKey].orEmpty()
-                    .map { childPath ->
-                        RawDirectoryEntry(
-                            file = File(childPath),
-                            directAudioCount = index.directAudioCountByPath[childPath] ?: 0,
-                            totalAudioCount = index.totalAudioCountByPath[childPath] ?: 0,
-                            canonicalPath = childPath
-                        )
-                    }
-                    .sortedWith(compareBy({ it.file.name.lowercase() }))
-                val enrichedEntries = mergeDirectoryEntryLists(
-                    filesystemEntries = currentEntries,
-                    mediaStoreEntries = mediaStoreEntries
-                )
-
-                directoryChildrenCache[targetKey] = enrichedEntries
-                resolvedDirectoryKeys.add(targetKey)
-
-                if (normalizePath(_currentPath.value) == targetKey) {
-                    _rawCurrentDirectoryChildren.value = enrichedEntries
-                    _isCurrentDirectoryResolved.value = true
-                }
-            } catch (error: CancellationException) {
-                throw error
-            } finally {
-                countEnrichmentJobs.remove(targetKey)
-            }
-        }
-    }
-
-    private fun hasUnknownCounts(entry: RawDirectoryEntry): Boolean {
-        return entry.directAudioCount == UNKNOWN_AUDIO_COUNT || entry.totalAudioCount == UNKNOWN_AUDIO_COUNT
+            .sortedWith(compareBy { it.file.name.lowercase() })
     }
 
     private suspend fun getOrBuildMediaStoreDirectoryIndex(forceRefresh: Boolean): MediaStoreDirectoryIndex {
@@ -557,11 +499,9 @@ class FileExplorerStateHolder(
     }
 
     private suspend fun buildMediaStoreDirectoryIndex(): MediaStoreDirectoryIndex = withContext(Dispatchers.IO) {
-        val childrenByParent = mutableMapOf<String, MutableSet<String>>()
-        val directAudioCountByPath = mutableMapOf<String, Int>()
-        val totalAudioCountByPath = mutableMapOf<String, Int>()
-        val storageRoots = (_availableStorages.value.ifEmpty { StorageUtils.getAvailableStorages(context) })
-            .map { normalizePath(it.path) }
+        val rawStorages = _availableStorages.value.ifEmpty { StorageUtils.getAvailableStorages(context) }
+        val storageRoots = rawStorages
+            .map { normalizePath(it.path.path) }
             .sortedByDescending { it.length }
 
         if (storageRoots.isEmpty()) {
@@ -576,6 +516,8 @@ class FileExplorerStateHolder(
         val (selection, selectionArgs) = buildLocalAudioSelection(minDurationMs)
         val projection = arrayOf(MediaStore.Audio.Media.DATA)
 
+        // Pass 1: Aggregate direct song counts by raw parent string with zero File allocations.
+        val directAudioCountByPath = HashMap<String, Int>()
         context.contentResolver.query(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
             projection,
@@ -586,36 +528,51 @@ class FileExplorerStateHolder(
             val dataIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
             while (cursor.moveToNext()) {
                 val songPath = cursor.getString(dataIndex) ?: continue
-                val parentFile = File(songPath).parentFile ?: continue
-                val parentPath = normalizePath(parentFile)
-                val storageRoot = storageRoots.firstOrNull { parentPath == it || parentPath.startsWith("$it/") } ?: continue
-
+                val lastSlash = songPath.lastIndexOf('/')
+                if (lastSlash <= 0) continue
+                val parentPath = normalizePath(songPath.substring(0, lastSlash))
                 if (parentPath.contains("/.")) continue
-
                 directAudioCountByPath[parentPath] = (directAudioCountByPath[parentPath] ?: 0) + 1
+            }
+        }
 
-                var currentPath = parentPath
-                while (true) {
-                    totalAudioCountByPath[currentPath] = (totalAudioCountByPath[currentPath] ?: 0) + 1
-                    if (currentPath == storageRoot) break
+        // Pass 2: Propagate totals and parent->child links once per unique folder instead of per song.
+        val childrenByParent = HashMap<String, LinkedHashSet<String>>()
+        val totalAudioCountByPath = HashMap<String, Int>(directAudioCountByPath.size * 2)
+        val validDirectAudioCountByPath = HashMap<String, Int>(directAudioCountByPath.size)
 
-                    val parentOfCurrent = File(currentPath).parentFile?.let(::normalizePath) ?: break
-                    if (parentOfCurrent != storageRoot && !currentPath.startsWith("$storageRoot/")) break
+        for ((parentPath, directCount) in directAudioCountByPath) {
+            val storageRoot = storageRoots.firstOrNull { parentPath == it || parentPath.startsWith("$it/") }
+                ?: continue
+            validDirectAudioCountByPath[parentPath] = directCount
 
-                    childrenByParent.getOrPut(parentOfCurrent) { linkedSetOf() }.add(currentPath)
-                    currentPath = parentOfCurrent
-                }
+            var currentPath = parentPath
+            while (true) {
+                totalAudioCountByPath[currentPath] = (totalAudioCountByPath[currentPath] ?: 0) + directCount
+                if (currentPath == storageRoot) break
+
+                val slashIndex = currentPath.lastIndexOf('/')
+                if (slashIndex <= 0) break
+                val parentOfCurrent = currentPath.substring(0, slashIndex)
+                if (parentOfCurrent != storageRoot && !currentPath.startsWith("$storageRoot/")) break
+
+                childrenByParent.getOrPut(parentOfCurrent) { LinkedHashSet() }.add(currentPath)
+                currentPath = parentOfCurrent
             }
         }
 
         MediaStoreDirectoryIndex(
             childrenByParent = childrenByParent.mapValues { it.value.toSet() },
-            directAudioCountByPath = directAudioCountByPath.toMap(),
-            totalAudioCountByPath = totalAudioCountByPath.toMap()
+            directAudioCountByPath = validDirectAudioCountByPath,
+            totalAudioCountByPath = totalAudioCountByPath
         )
     }
 
-    private fun prefetchChildDirectories(entries: List<RawDirectoryEntry>) {
+    private fun prefetchChildDirectoriesFromIndex(
+        entries: List<RawDirectoryEntry>,
+        index: MediaStoreDirectoryIndex
+    ) {
+        if (index.totalAudioCountByPath.isEmpty()) return
         entries.asSequence()
             .take(PREFETCH_CHILDREN_LIMIT)
             .forEach { entry ->
@@ -623,30 +580,29 @@ class FileExplorerStateHolder(
                 if (directoryChildrenCache.containsKey(targetKey)) return@forEach
                 if (!prefetchedDirectoryKeys.add(targetKey)) return@forEach
 
-                scope.launch(prefetchDispatcher) {
+                scope.launch(mapperDispatcher) {
                     try {
-                        val index = getOrBuildMediaStoreDirectoryIndex(forceRefresh = false)
-                        val prefetchedEntries = listImmediateDirectoryEntries(entry.file, index)
-                        directoryChildrenCache[targetKey] = prefetchedEntries
-                        enrichDirectoryEntries(
-                            target = entry.file,
-                            currentEntries = prefetchedEntries,
-                            forceRefresh = false
-                        )
+                        directoryChildrenCache[targetKey] = computeDirectoryEntriesFromMediaStore(targetKey, index)
+                        resolvedDirectoryKeys.add(targetKey)
                     } catch (error: CancellationException) {
                         prefetchedDirectoryKeys.remove(targetKey)
                         throw error
-                    } catch (_: Throwable) {
-                        prefetchedDirectoryKeys.remove(targetKey)
                     }
                 }
             }
     }
 
-    fun isAtRoot(): Boolean = _currentPath.value.path == visibleRoot.path
+    fun isAtRoot(): Boolean = normalizePath(_currentPath.value.path) == rootCanonicalPath
 
     fun rootDirectory(): File = visibleRoot
 
-    private fun normalizePath(file: File): String = file.absolutePath
-    private fun normalizePath(path: String): String = File(path).absolutePath
+    private fun normalizePath(file: File): String = normalizePath(file.path)
+    private fun normalizePath(path: String): String {
+        if (path.length <= 1) return path
+        var end = path.length
+        while (end > 1 && path[end - 1] == '/') {
+            end--
+        }
+        return if (end == path.length) path else path.substring(0, end)
+    }
 }

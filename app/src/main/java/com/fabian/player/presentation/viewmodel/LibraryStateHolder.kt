@@ -269,8 +269,9 @@ class LibraryStateHolder @Inject constructor(
         songsJob = scope?.launch {
             _isLoadingLibrary.value = true
             musicRepository.getAudioFiles().conflate().collect { songs ->
-                val immutableSongs = withContext(Dispatchers.Default) { songs.toImmutableList() }
-                val songsMap = withContext(Dispatchers.Default) { songs.associateBy { it.id } }
+                val (immutableSongs, songsMap) = withContext(Dispatchers.Default) {
+                    songs.toImmutableList() to songs.associateBy { it.id }
+                }
 
                 _allSongs.value = immutableSongs
                 _allSongsById.value = songsMap

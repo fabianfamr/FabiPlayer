@@ -2,6 +2,13 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.9] - 2026-12-03
+
+### Changed
+- **Richer large-screen Home layout:** Rebalanced the horizontal *Tu Mix* hero and expanded its collage to 10 shapes on wide screens, scaled *Recently Played* pills dynamically to fill available horizontal width, and increased *Recently Added* preview capacity.
+- **Instant directory scanning & browsing:** Removed redundant blocking FUSE filesystem scans and background count jobs in the folder explorer, switched index building to a single MediaStore query with two-pass aggregation, and eliminated main-thread directory checks and heavy path canonicalization.
+- **Faster song & library loading:** Reused the reactive cached directory filter across repository queries, read genres directly from MediaStore columns on Android 11+ without N+1 queries, omitted unused lyrics blobs from paginated song cursors, fast-skipped disabled folder artist artwork lookups, added a pure-ASCII fast path for metadata normalization, and combined library map/list transformations onto a single background dispatch.
+
 ## [0.9.8] - 2026-12-02
 
 ### Changed

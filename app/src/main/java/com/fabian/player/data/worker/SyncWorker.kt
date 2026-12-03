@@ -1336,8 +1336,8 @@ constructor(
             while (cursor.moveToNext()) {
                 val data = cursor.getString(dataCol)
                 if (data != null) {
-                    val parentPath = File(data).parent
-                    if (parentPath != null && directoryResolver.isBlocked(File(parentPath).absolutePath)) {
+                    val lastSlash = data.lastIndexOf('/')
+                    if (lastSlash > 0 && directoryResolver.isBlocked(data.substring(0, lastSlash))) {
                         continue
                     }
                 }

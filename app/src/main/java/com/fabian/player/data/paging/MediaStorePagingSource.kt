@@ -1,7 +1,8 @@
-﻿package com.fabian.player.data.paging
+package com.fabian.player.data.paging
 
 import android.content.ContentUris
 import android.content.Context
+import android.os.Build
 import android.provider.MediaStore
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
@@ -86,21 +87,25 @@ class MediaStorePagingSource(
 
         val selection = "${MediaStore.Audio.Media._ID} IN (${ids.joinToString(",")})"
         
-        val projection = arrayOf(
-            MediaStore.Audio.Media._ID,
-            MediaStore.Audio.Media.TITLE,
-            MediaStore.Audio.Media.ARTIST,
-            MediaStore.Audio.Media.ARTIST_ID,
-            MediaStore.Audio.Media.ALBUM,
-            MediaStore.Audio.Media.ALBUM_ID,
-            MediaStore.Audio.Media.DATA,
-            MediaStore.Audio.Media.DURATION,
-            MediaStore.Audio.Media.TRACK,
-            MediaStore.Audio.Media.YEAR,
-            MediaStore.Audio.Media.DATE_ADDED,
-            MediaStore.Audio.Media.DATE_MODIFIED,
-            MediaStore.Audio.Media.ALBUM_ARTIST
-        )
+        val useDirectGenreColumn = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        val projection = buildList {
+            add(MediaStore.Audio.Media._ID)
+            add(MediaStore.Audio.Media.TITLE)
+            add(MediaStore.Audio.Media.ARTIST)
+            add(MediaStore.Audio.Media.ARTIST_ID)
+            add(MediaStore.Audio.Media.ALBUM)
+            add(MediaStore.Audio.Media.ALBUM_ID)
+            add(MediaStore.Audio.Media.DATA)
+            add(MediaStore.Audio.Media.DURATION)
+            add(MediaStore.Audio.Media.TRACK)
+            add(MediaStore.Audio.Media.YEAR)
+            add(MediaStore.Audio.Media.DATE_ADDED)
+            add(MediaStore.Audio.Media.DATE_MODIFIED)
+            add(MediaStore.Audio.Media.ALBUM_ARTIST)
+            if (useDirectGenreColumn) {
+                add(MediaStore.Audio.Media.GENRE)
+            }
+        }.toTypedArray()
 
         context.contentResolver.query(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
@@ -122,6 +127,7 @@ class MediaStorePagingSource(
             val dateAddedCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
             val dateModifiedCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
             val albumArtistCol = cursor.getColumnIndex(MediaStore.Audio.Media.ALBUM_ARTIST)
+            val genreCol = if (useDirectGenreColumn) cursor.getColumnIndex(MediaStore.Audio.Media.GENRE) else -1
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idCol)
@@ -147,7 +153,17 @@ class MediaStorePagingSource(
                     contentUriString = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id).toString(),
                     albumArtUriString = albumArtUriString,
                     duration = cursor.getLong(durationCol),
-                    genre = songIdToGenreMap[id],
+                    genre = if (useDirectGenreColumn) {
+                        if (genreCol != -1) {
+                            cursor.getString(genreCol)?.normalizeMetadataText()?.takeIf {
+                                it.isNotBlank() && it != "<unknown>"
+                            }
+                        } else {
+                            null
+                        }
+                    } else {
+                        songIdToGenreMap[id]
+                    },
                     lyrics = null,
                     isFavorite = false,
                     trackNumber = cursor.getInt(trackCol) % 1000,

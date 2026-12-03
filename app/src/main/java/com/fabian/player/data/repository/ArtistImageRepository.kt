@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.repository
+package com.fabian.player.data.repository
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -254,11 +254,17 @@ class ArtistImageRepository @Inject constructor(
      */
     suspend fun getFolderArtistImageUrl(artistId: Long, artistName: String): String? {
         if (artistName.isBlank() || !isFolderArtworkEnabled()) return null
+        val revision = _folderArtworkRevision.value
+        folderImageCache.get(artistId)?.takeIf { it.revision == revision }?.let { cached ->
+            if (cached.path == null || File(cached.path).let { it.isFile && it.canRead() }) {
+                return cached.path
+            }
+        }
         return withContext(Dispatchers.IO) {
             folderLookupMutex.withLock {
                 if (!isFolderArtworkEnabled()) return@withLock null
-                val revision = _folderArtworkRevision.value
-                folderImageCache.get(artistId)?.takeIf { it.revision == revision }?.let { cached ->
+                val currentRevision = _folderArtworkRevision.value
+                folderImageCache.get(artistId)?.takeIf { it.revision == currentRevision }?.let { cached ->
                     if (cached.path == null || File(cached.path).let { it.isFile && it.canRead() }) {
                         return@withLock cached.path
                     }
@@ -268,18 +274,18 @@ class ArtistImageRepository @Inject constructor(
                     MAX_ARTIST_DIRECTORIES
                 )
                 val imagePath = FolderArtistArtUtils.findArtistImage(directories, artistName)?.absolutePath
-                if (revision != _folderArtworkRevision.value || !isFolderArtworkEnabled()) {
+                if (currentRevision != _folderArtworkRevision.value || !isFolderArtworkEnabled()) {
                     return@withLock null
                 }
-                folderImageCache.put(artistId, FolderImageResult(imagePath, revision))
+                folderImageCache.put(artistId, FolderImageResult(imagePath, currentRevision))
                 imagePath
             }
         }
     }
 
-    private suspend fun isFolderArtworkEnabled(): Boolean {
-        return userPreferencesRepository.useFolderAlbumArtFlow.first() &&
-            AlbumArtUtils.canReadImageFiles(context)
+    suspend fun isFolderArtworkEnabled(): Boolean {
+        if (!AlbumArtUtils.canReadImageFiles(context)) return false
+        return userPreferencesRepository.useFolderAlbumArtFlow.first()
     }
 
     /**

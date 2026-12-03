@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import android.graphics.Matrix
 import android.graphics.RectF
@@ -21,23 +21,42 @@ import androidx.graphics.shapes.toPath
 import com.fabian.player.data.preferences.CollagePattern
 import com.fabian.player.utils.shapes.RoundedStarShape
 
+private val WideCollageBreakpoint = 420.dp
+
 @Stable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun buildCollageConfigs(
     pattern: CollagePattern,
     min: Dp,
+    boxMaxWidth: Dp = 300.dp,
     boxMaxHeight: Dp
-): List<Config> = when (pattern) {
-    CollagePattern.COSMIC_SWIRL -> cosmicSwirlConfigs(min, boxMaxHeight)
-    CollagePattern.HONEYCOMB_GROOVE -> honeycombGrooveConfigs(min, boxMaxHeight)
-    CollagePattern.VINYL_STACK -> vinylStackConfigs(min, boxMaxHeight)
-    CollagePattern.PIXEL_MOSAIC -> pixelMosaicConfigs(min, boxMaxHeight)
-    CollagePattern.STARDUST_SCATTER -> stardustScatterConfigs(min, boxMaxHeight)
-    CollagePattern.SOFT_ORBIT -> softOrbitConfigs(min, boxMaxHeight)
-    CollagePattern.ARROW_FANFARE -> arrowFanfareConfigs(min, boxMaxHeight)
-    CollagePattern.SUNNY_BLOOM -> sunnyBloomConfigs(min, boxMaxHeight)
-    CollagePattern.PIXEL_COOKIE -> pixelCookieConfigs(min, boxMaxHeight)
-    CollagePattern.HEART_GARDEN -> heartGardenConfigs(min, boxMaxHeight)
+): List<Config> {
+    if (boxMaxWidth >= WideCollageBreakpoint) {
+        return when (pattern) {
+            CollagePattern.COSMIC_SWIRL -> cosmicSwirlWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.HONEYCOMB_GROOVE -> honeycombGrooveWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.VINYL_STACK -> vinylStackWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.PIXEL_MOSAIC -> pixelMosaicWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.STARDUST_SCATTER -> stardustScatterWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.SOFT_ORBIT -> softOrbitWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.ARROW_FANFARE -> arrowFanfareWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.SUNNY_BLOOM -> sunnyBloomWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.PIXEL_COOKIE -> pixelCookieWideConfigs(min, boxMaxWidth, boxMaxHeight)
+            CollagePattern.HEART_GARDEN -> heartGardenWideConfigs(min, boxMaxWidth, boxMaxHeight)
+        }
+    }
+    return when (pattern) {
+        CollagePattern.COSMIC_SWIRL -> cosmicSwirlConfigs(min, boxMaxHeight)
+        CollagePattern.HONEYCOMB_GROOVE -> honeycombGrooveConfigs(min, boxMaxHeight)
+        CollagePattern.VINYL_STACK -> vinylStackConfigs(min, boxMaxHeight)
+        CollagePattern.PIXEL_MOSAIC -> pixelMosaicConfigs(min, boxMaxHeight)
+        CollagePattern.STARDUST_SCATTER -> stardustScatterConfigs(min, boxMaxHeight)
+        CollagePattern.SOFT_ORBIT -> softOrbitConfigs(min, boxMaxHeight)
+        CollagePattern.ARROW_FANFARE -> arrowFanfareConfigs(min, boxMaxHeight)
+        CollagePattern.SUNNY_BLOOM -> sunnyBloomConfigs(min, boxMaxHeight)
+        CollagePattern.PIXEL_COOKIE -> pixelCookieConfigs(min, boxMaxHeight)
+        CollagePattern.HEART_GARDEN -> heartGardenConfigs(min, boxMaxHeight)
+    }
 }
 
 /**
@@ -173,4 +192,143 @@ private fun heartGardenConfigs(min: Dp, boxMaxHeight: Dp): List<Config> = listOf
     Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.24f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.ClamShell.asShape(), offsetX = 0.dp, offsetY = 0.dp),
     Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.18f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Oval.asShape(), offsetX = 0.dp, offsetY = 0.dp),
     Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.30f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Diamond.asShape(), offsetX = 0.dp, offsetY = 0.dp),
+)
+
+// ── Wide-screen & tablet landscape collage presets (10 spaced shapes) ───────────────────────────────
+
+private fun cosmicSwirlWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    // Top band (6 covers distributed across full width)
+    Config(size = min * 0.52f, width = min * 0.38f, height = min * 0.58f, align = Alignment.Center, rot = 38f, shape = RoundedCornerShape(percent = 50), offsetX = -(w * 0.04f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.26f, width = min * 0.26f, height = min * 0.26f, align = Alignment.TopStart, rot = 0f, shape = CircleShape, offsetX = w * 0.04f, offsetY = h * 0.04f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterStart, rot = -14f, shape = RoundedCornerShape(22.dp), offsetX = w * 0.17f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.38f, align = Alignment.TopEnd, rot = 12f, shape = RoundedStarShape(sides = 6, curve = 0.08, rotation = 20f), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.CenterEnd, rot = 0f, shape = CircleShape, offsetX = -(w * 0.03f), offsetY = -(h * 0.04f), isTopBand = true),
+    Config(size = min * 0.22f, width = min * 0.22f, height = min * 0.22f, align = Alignment.BottomStart, rot = 18f, shape = RoundedCornerShape(16.dp), offsetX = w * 0.05f, offsetY = 0.dp, isTopBand = true),
+    // Bottom band (4 covers)
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterStart, rot = -18f, shape = RoundedCornerShape(20.dp), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.30f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = -(w * 0.15f), offsetY = -(h * 0.02f), isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.26f, align = Alignment.Center, rot = -10f, shape = RoundedCornerShape(percent = 50), offsetX = w * 0.15f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.42f, align = Alignment.BottomEnd, rot = 0f, shape = RoundedStarShape(sides = 6, curve = 0.09, rotation = 45f), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = false)
+)
+
+private fun honeycombGrooveWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.48f, width = min * 0.48f, height = min * 0.48f, align = Alignment.Center, rot = 0f, shape = RoundedStarShape(sides = 6, curve = 0.05, rotation = 0f), offsetX = 0.dp, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterStart, rot = 15f, shape = RoundedStarShape(sides = 6, curve = 0.05, rotation = 30f), offsetX = w * 0.04f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.TopStart, rot = 0f, shape = CircleShape, offsetX = w * 0.24f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.28f, height = min * 0.40f, align = Alignment.TopEnd, rot = 24f, shape = RoundedCornerShape(percent = 50), offsetX = -(w * 0.22f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = -10f, shape = RoundedStarShape(sides = 6, curve = 0.05, rotation = 15f), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.22f, width = min * 0.22f, height = min * 0.22f, align = Alignment.BottomEnd, rot = 15f, shape = RoundedCornerShape(14.dp), offsetX = -(w * 0.26f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterStart, rot = -10f, shape = RoundedStarShape(sides = 6, curve = 0.05, rotation = 30f), offsetX = w * 0.08f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.Center, rot = 12f, shape = RoundedCornerShape(18.dp), offsetX = -(w * 0.14f), offsetY = -(h * 0.02f), isTopBand = false),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = 18f, shape = RoundedStarShape(sides = 6, curve = 0.06, rotation = 0f), offsetX = -(w * 0.06f), offsetY = 0.dp, isTopBand = false)
+)
+
+private fun vinylStackWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.46f, width = min * 0.46f, height = min * 0.46f, align = Alignment.CenterStart, rot = 0f, shape = CircleShape, offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.38f, align = Alignment.TopStart, rot = 0f, shape = CircleShape, offsetX = w * 0.22f, offsetY = h * 0.03f, isTopBand = true),
+    Config(size = min * 0.44f, width = min * 0.44f, height = min * 0.44f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = w * 0.02f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = CircleShape, offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.40f, width = min * 0.40f, height = min * 0.40f, align = Alignment.CenterEnd, rot = 0f, shape = CircleShape, offsetX = -(w * 0.02f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.20f, width = min * 0.20f, height = min * 0.20f, align = Alignment.BottomCenter, rot = -35f, shape = RoundedCornerShape(percent = 50), offsetX = w * 0.16f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterStart, rot = 0f, shape = RoundedStarShape(sides = 8, curve = 0.06, rotation = 22f), offsetX = w * 0.08f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.32f, width = min * 0.32f, height = min * 0.32f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = -(w * 0.14f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = w * 0.14f, offsetY = -(h * 0.02f), isTopBand = false),
+    Config(size = min * 0.32f, width = min * 0.32f, height = min * 0.32f, align = Alignment.CenterEnd, rot = 0f, shape = RoundedStarShape(sides = 8, curve = 0.06, rotation = 0f), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+private fun pixelMosaicWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.46f, width = min * 0.34f, height = min * 0.48f, align = Alignment.CenterStart, rot = -4f, shape = RoundedCornerShape(22.dp), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.40f, height = min * 0.32f, align = Alignment.TopStart, rot = 6f, shape = RoundedCornerShape(18.dp), offsetX = w * 0.22f, offsetY = h * 0.03f, isTopBand = true),
+    Config(size = min * 0.40f, width = min * 0.36f, height = min * 0.42f, align = Alignment.Center, rot = -6f, shape = RoundedCornerShape(22.dp), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.32f, align = Alignment.TopEnd, rot = 8f, shape = RoundedCornerShape(18.dp), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.42f, width = min * 0.34f, height = min * 0.44f, align = Alignment.CenterEnd, rot = 5f, shape = RoundedCornerShape(24.dp), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.22f, width = min * 0.30f, height = min * 0.16f, align = Alignment.BottomCenter, rot = -3f, shape = RoundedCornerShape(12.dp), offsetX = -(w * 0.16f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.36f, height = min * 0.30f, align = Alignment.CenterStart, rot = 6f, shape = RoundedCornerShape(18.dp), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.38f, height = min * 0.26f, align = Alignment.Center, rot = -5f, shape = RoundedCornerShape(16.dp), offsetX = -(w * 0.13f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.38f, height = min * 0.28f, align = Alignment.Center, rot = 7f, shape = RoundedCornerShape(18.dp), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = -10f, shape = RoundedCornerShape(22.dp), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+private fun stardustScatterWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.48f, width = min * 0.48f, height = min * 0.48f, align = Alignment.Center, rot = 10f, shape = RoundedStarShape(sides = 5, curve = 0.12, rotation = 0f), offsetX = 0.dp, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.26f, width = min * 0.26f, height = min * 0.26f, align = Alignment.TopStart, rot = 0f, shape = CircleShape, offsetX = w * 0.04f, offsetY = h * 0.03f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterStart, rot = -12f, shape = RoundedStarShape(sides = 4, curve = 0.16, rotation = 22f), offsetX = w * 0.18f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.TopEnd, rot = 14f, shape = RoundedStarShape(sides = 8, curve = 0.05, rotation = 0f), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = -15f, shape = RoundedStarShape(sides = 5, curve = 0.10, rotation = 18f), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.22f, width = min * 0.22f, height = min * 0.22f, align = Alignment.BottomStart, rot = 0f, shape = CircleShape, offsetX = w * 0.05f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.28f, align = Alignment.CenterStart, rot = 18f, shape = RoundedCornerShape(percent = 50), offsetX = w * 0.07f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.32f, width = min * 0.32f, height = min * 0.32f, align = Alignment.Center, rot = 0f, shape = RoundedStarShape(sides = 4, curve = 0.18, rotation = 45f), offsetX = -(w * 0.14f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.30f, align = Alignment.Center, rot = 0f, shape = CircleShape, offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = -10f, shape = RoundedStarShape(sides = 8, curve = 0.04, rotation = 0f), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun softOrbitWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopStart, rot = 0f, shape = MaterialShapes.Puffy.asShape(), offsetX = w * 0.03f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.40f, width = min * 0.40f, height = min * 0.26f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Bun.asShape(), offsetX = w * 0.21f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.38f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Ghostish.asShape(), offsetX = w * 0.02f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = MaterialShapes.PuffyDiamond.asShape(), offsetX = -(w * 0.19f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.24f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Pill.asShape(), offsetX = -(w * 0.02f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.BottomStart, rot = 0f, shape = MaterialShapes.Puffy.asShape(), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.40f, width = min * 0.40f, height = min * 0.20f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Pill.asShape(), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.PuffyDiamond.asShape(), offsetX = -(w * 0.13f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.22f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Oval.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Ghostish.asShape(), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun arrowFanfareWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.40f, width = min * 0.40f, height = min * 0.30f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Arrow.asShape(), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopStart, rot = 0f, shape = MaterialShapes.Fan.asShape(), offsetX = w * 0.23f, offsetY = h * 0.03f, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Triangle.asShape(), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = MaterialShapes.Gem.asShape(), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.40f, width = min * 0.40f, height = min * 0.28f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Arrow.asShape(), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.22f, align = Alignment.BottomEnd, rot = 0f, shape = MaterialShapes.Arch.asShape(), offsetX = -(w * 0.26f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.44f, width = min * 0.44f, height = min * 0.22f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Slanted.asShape(), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Gem.asShape(), offsetX = -(w * 0.13f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.24f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Arch.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Fan.asShape(), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun sunnyBloomWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Sunny.asShape(), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopStart, rot = 0f, shape = MaterialShapes.Flower.asShape(), offsetX = w * 0.22f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.42f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.SoftBurst.asShape(), offsetX = w * 0.02f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = MaterialShapes.Clover4Leaf.asShape(), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Boom.asShape(), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.30f, width = min * 0.30f, height = min * 0.20f, align = Alignment.BottomStart, rot = 0f, shape = MaterialShapes.ClamShell.asShape(), offsetX = w * 0.16f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Clover4Leaf.asShape(), offsetX = w * 0.07f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Flower.asShape(), offsetX = -(w * 0.14f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.22f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.ClamShell.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Sunny.asShape(), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun pixelCookieWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.PixelCircle.asShape(), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopStart, rot = 0f, shape = MaterialShapes.Cookie4Sided.asShape(), offsetX = w * 0.22f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.38f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Cookie6Sided.asShape(), offsetX = w * 0.02f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = MaterialShapes.Cookie7Sided.asShape(), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Cookie12Sided.asShape(), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.28f, width = min * 0.28f, height = min * 0.28f, align = Alignment.BottomCenter, rot = 0f, shape = MaterialShapes.PixelTriangle.asShape(), offsetX = -(w * 0.16f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Cookie7Sided.asShape(), offsetX = w * 0.07f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.PixelTriangle.asShape(), offsetX = -(w * 0.14f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Cookie4Sided.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.PixelCircle.asShape(), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun heartGardenWideConfigs(min: Dp, w: Dp, h: Dp): List<Config> = listOf(
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.34f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.Heart.asShape(), offsetX = w * 0.03f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.TopStart, rot = 0f, shape = MaterialShapes.Clover8Leaf.asShape(), offsetX = w * 0.22f, offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Diamond.asShape(), offsetX = w * 0.02f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.34f, align = Alignment.TopEnd, rot = 0f, shape = MaterialShapes.Heart.asShape(), offsetX = -(w * 0.20f), offsetY = h * 0.02f, isTopBand = true),
+    Config(size = min * 0.36f, width = min * 0.36f, height = min * 0.36f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Clover8Leaf.asShape(), offsetX = -(w * 0.03f), offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.32f, width = min * 0.32f, height = min * 0.20f, align = Alignment.BottomStart, rot = 0f, shape = MaterialShapes.ClamShell.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = true),
+    Config(size = min * 0.42f, width = min * 0.42f, height = min * 0.22f, align = Alignment.CenterStart, rot = 0f, shape = MaterialShapes.SemiCircle.asShape(), offsetX = w * 0.06f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.24f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.ClamShell.asShape(), offsetX = -(w * 0.13f), offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.38f, width = min * 0.38f, height = min * 0.22f, align = Alignment.Center, rot = 0f, shape = MaterialShapes.Oval.asShape(), offsetX = w * 0.14f, offsetY = 0.dp, isTopBand = false),
+    Config(size = min * 0.34f, width = min * 0.34f, height = min * 0.34f, align = Alignment.CenterEnd, rot = 0f, shape = MaterialShapes.Diamond.asShape(), offsetX = -(w * 0.05f), offsetY = 0.dp, isTopBand = false)
 )

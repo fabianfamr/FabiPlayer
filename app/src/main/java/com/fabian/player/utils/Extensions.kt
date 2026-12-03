@@ -1,4 +1,4 @@
-﻿package com.fabian.player.utils
+package com.fabian.player.utils
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -27,9 +27,19 @@ fun String?.normalizeMetadataText(): String? {
     val trimmed = this.trim()
     if (trimmed.isEmpty()) return trimmed
 
+    var hasSpecialChars = false
+    for (i in 0 until trimmed.length) {
+        val c = trimmed[i]
+        if (c == '\u0000' || c.code > 0x7F) {
+            hasSpecialChars = true
+            break
+        }
+    }
+    if (!hasSpecialChars) return trimmed
+
     val candidate = repairUtf8Mojibake(trimmed) ?: trimmed
 
-    val cleaned = candidate.replace("\u0000", "")
+    val cleaned = if ('\u0000' in candidate) candidate.replace("\u0000", "") else candidate
 
     return Normalizer.normalize(cleaned, Normalizer.Form.NFC)
 }

@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -41,7 +41,7 @@ import com.fabian.player.R
 import com.fabian.player.data.model.Song
 import kotlinx.collections.immutable.ImmutableList
 
-private const val HomeRecentlyAddedLimit = 20
+private const val HomeRecentlyAddedLimit = 28
 private val HomeRecentlyAddedCardWidth = 136.dp
 private val HomeRecentlyAddedArtTargetSize = Size(320, 320)
 

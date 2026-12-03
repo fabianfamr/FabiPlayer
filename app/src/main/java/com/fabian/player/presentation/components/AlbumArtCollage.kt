@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -32,13 +32,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Stable
-data class Config(val size: Dp, val width: Dp, val height: Dp, val align: Alignment, val rot: Float, val shape: Shape, val offsetX: Dp, val offsetY: Dp)
+data class Config(
+    val size: Dp,
+    val width: Dp,
+    val height: Dp,
+    val align: Alignment,
+    val rot: Float,
+    val shape: Shape,
+    val offsetX: Dp,
+    val offsetY: Dp,
+    val isTopBand: Boolean? = null
+)
+
+private const val CompactCollageLimit = 6
+private const val WideCollageLimit = 10
 
 /**
- * Displays up to 6 covers in a collage layout with simplified, rounded shapes.
- * The shapes are split into two groups (top and bottom) to avoid overlap.
- * Includes a central pill, circle, squircle, and star, with adjusted arrangement.
- * Tweaks sizes, rotations, and positions to create a dynamic look.
+ * Displays up to 6 covers on compact screens, and up to 10 covers on wide/tablet layouts
+ * with simplified, rounded shapes split into top and bottom bands to avoid overlap.
  * Uses BoxWithConstraints to adapt the dimensions to the container.
  */
 @Composable
@@ -54,7 +65,7 @@ fun AlbumArtCollage(
     val context = LocalContext.current
     val moreOptionsLabel = stringResource(R.string.presentation_batch_b_more_options)
     val songsToShow = remember(songs) {
-        (songs.take(6) + List(6 - songs.size.coerceAtMost(6)) { null }).toImmutableList()
+        (songs.take(WideCollageLimit) + List(WideCollageLimit - songs.size.coerceAtMost(WideCollageLimit)) { null }).toImmutableList()
     }
 
     val requests = remember(songsToShow) {
@@ -76,20 +87,36 @@ fun AlbumArtCollage(
             .height(height)
             .padding(padding)
     ) {
+        val boxMaxWidth = maxWidth
         val boxMaxHeight = maxHeight
-        val shapeConfigs by produceState<List<Config>>(initialValue = emptyList(), songsToShow, boxMaxHeight, pattern) {
+        val shapeConfigs by produceState<List<Config>>(
+            initialValue = emptyList(),
+            songsToShow,
+            boxMaxWidth,
+            boxMaxHeight,
+            pattern
+        ) {
             value = withContext(Dispatchers.Default) {
                 val min = minOf(300.dp, height)
-                buildCollageConfigs(pattern, min, boxMaxHeight)
+                buildCollageConfigs(pattern, min, boxMaxWidth, boxMaxHeight)
             }
         }
 
         if (shapeConfigs.isNotEmpty()) {
-            val (topConfigs, bottomConfigs) = shapeConfigs.take(3) to shapeConfigs.drop(3)
+            val topConfigs = remember(shapeConfigs) {
+                shapeConfigs.mapIndexedNotNull { idx, cfg ->
+                    if (cfg.isTopBand ?: (idx < 3)) idx to cfg else null
+                }
+            }
+            val bottomConfigs = remember(shapeConfigs) {
+                shapeConfigs.mapIndexedNotNull { idx, cfg ->
+                    if (!(cfg.isTopBand ?: (idx < 3))) idx to cfg else null
+                }
+            }
 
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().height(boxMaxHeight * 0.6f)) {
-                    topConfigs.forEachIndexed { idx, cfg ->
+                    topConfigs.forEach { (idx, cfg) ->
                         songsToShow.getOrNull(idx)?.let { song ->
                             SmartImage(
                                 model = requests[idx],
@@ -114,10 +141,10 @@ fun AlbumArtCollage(
                     }
                 }
                 Box(Modifier.fillMaxWidth().height(boxMaxHeight * 0.4f)) {
-                    bottomConfigs.forEachIndexed { j, cfg ->
-                        songsToShow.getOrNull(j + 3)?.let { song ->
+                    bottomConfigs.forEach { (idx, cfg) ->
+                        songsToShow.getOrNull(idx)?.let { song ->
                             SmartImage(
-                                model = requests[j + 3],
+                                model = requests[idx],
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
@@ -132,6 +159,7 @@ fun AlbumArtCollage(
                                         onLongClick = onSongLongClick?.let { { it(song) } },
                                         onClick = { onSongClick(song) }
                                     )
+                                    .background(shape = cfg.shape, color = MaterialTheme.colorScheme.surfaceContainerHigh)
                                     .clip(cfg.shape)
                             )
                         }

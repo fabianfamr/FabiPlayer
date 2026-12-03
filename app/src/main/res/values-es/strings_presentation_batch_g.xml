@@ -641,6 +641,16 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.9 -->
+    <string-array name="presentation_batch_g_changelog_v099_improvements">
+        <item>Se reequilibró el encabezado de Tu Mix y se amplió su collage a 10 figuras en pantallas grandes y tabletas para aprovechar mejor el espacio horizontal del inicio.</item>
+        <item>Reproducido recientemente ahora adapta la cantidad de tarjetas al ancho disponible y se amplió el límite de pistas mostradas en Añadido recientemente.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v099_performance">
+        <item>Se sustituyeron los recorridos bloqueantes del almacenamiento en el explorador de carpetas por un índice en dos pasadas basado en MediaStore y normalización directa de rutas.</item>
+        <item>Se optimizó la carga de canciones y biblioteca reutilizando el filtro de directorios en caché, leyendo géneros sin consultas adicionales en Android 11+, omitiendo letras en listados paginados y agilizando la normalización de metadatos.</item>
+    </string-array>
+
     <!-- 0.9.8 -->
     <string-array name="presentation_batch_g_changelog_v098_improvements">
         <item>Se incorporó un diseño adaptable de dos columnas en modo horizontal para el reproductor completo, mostrando la carátula y los controles a la izquierda junto a las letras o la cola de reproducción a la derecha.</item>

@@ -85,8 +85,8 @@ android {
         applicationId = "com.fabian.player"
         minSdk = 30
         targetSdk = 37
-        versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 42
-        versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "0.9.8"
+        versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 43
+        versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "0.9.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

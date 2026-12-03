@@ -644,6 +644,16 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.9 -->
+    <string-array name="presentation_batch_g_changelog_v099_improvements">
+        <item>Expanded the horizontal Your Mix hero and collage to 10 shapes on tablets and wide screens so the Home view fills space in balanced proportions.</item>
+        <item>Adjusted Recently Played to add more pills dynamically on wide displays and increased the Recently Added carousel preview limit.</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v099_performance">
+        <item>Replaced blocking per-folder filesystem scans in the directory explorer with a single-pass MediaStore directory index and zero-allocation path handling.</item>
+        <item>Accelerated song and library loading by reusing cached directory filters, reading genres directly on Android 11+, omitting full lyrics payloads from paginated song queries, and optimizing metadata text normalization.</item>
+    </string-array>
+
     <!-- 0.9.8 -->
     <string-array name="presentation_batch_g_changelog_v098_improvements">
         <item>Added a responsive two-column landscape layout for the full player, placing album artwork and playback controls on the left with lyrics or the playback queue side by side on the right.</item>

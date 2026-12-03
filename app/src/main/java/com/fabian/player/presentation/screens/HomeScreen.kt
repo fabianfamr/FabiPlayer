@@ -428,21 +428,22 @@ fun HomeScreen(
                                 .padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Box(modifier = Modifier.weight(0.46f)) {
+                            Box(modifier = Modifier.weight(0.32f).widthIn(min = 240.dp)) {
                                 YourMixHeader(
                                     song = yourMixSubtitle,
                                     isShuffleEnabled = isShuffleEnabled,
+                                    modifier = Modifier.widthIn(max = 310.dp),
                                     onPlayShuffled = {
                                         playerViewModel.shuffleAllSongs(queueName = yourMixQueueName)
                                     }
                                 )
                             }
-                            Box(modifier = Modifier.weight(0.54f)) {
+                            Box(modifier = Modifier.weight(0.68f)) {
                                 AlbumArtCollage(
                                     modifier = Modifier.fillMaxWidth(),
                                     songs = yourMixSongs,
-                                    padding = 12.dp,
-                                    height = 290.dp,
+                                    padding = 8.dp,
+                                    height = 310.dp,
                                     pattern = activePattern,
                                     onSongLongClick = { song ->
                                         songForOptions = HomeSongOptions(
@@ -943,6 +944,7 @@ private fun YourMixEmptyPlaceholder(
 fun YourMixHeader(
     song: String,
     isShuffleEnabled: Boolean = false,
+    modifier: Modifier = Modifier,
     onPlayShuffled: () -> Unit
 ) {
     val buttonCorners = 68.dp
@@ -951,7 +953,7 @@ fun YourMixHeader(
     val titleStyle = rememberYourMixTitleStyle()
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(256.dp)
             .padding(16.dp)
