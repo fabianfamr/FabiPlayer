@@ -71,10 +71,14 @@ internal object UpdateNotifications {
      * in the background (activity starts are blocked) or the process was recreated and lost it.
      */
     fun showInstallConfirmation(context: Context, confirmIntent: Intent): Boolean {
+        val safeConfirmIntent = Intent(confirmIntent)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .setPackage(context.packageName)
+        if (safeConfirmIntent.component == null && safeConfirmIntent.`package` == null) return false
         val openPrompt = PendingIntent.getActivity(
             context,
             CONFIRM_ID,
-            Intent(confirmIntent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            safeConfirmIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return post(
