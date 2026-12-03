@@ -307,8 +307,6 @@
     <string name="backup_progress_validated_section">Overené: %1$s</string>
     <string name="backup_section_artist_images_desc">Uložené adresy URL obrázkov interpretov zo služby Deezer.</string>
     <string name="backup_section_artist_images_label">Obrázky interpretov</string>
-    <string name="backup_section_audio_bookmarks_desc">Uložené časové značky v skladbách a audioknihách.</string>
-    <string name="backup_section_audio_bookmarks_label">Zvukové záložky</string>
     <string name="backup_section_engagement_stats_desc">Počet prehratí a doba počúvania pre jednotlivé skladby.</string>
     <string name="backup_section_engagement_stats_label">Štatistiky počúvania</string>
     <string name="backup_section_equalizer_desc">Vaše vlastné predvoľby ekvalizéra a zvukové profily.</string>

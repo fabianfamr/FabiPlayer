@@ -21,10 +21,6 @@
     <string name="mini_player_loading_audio">Cargando audio…</string>
     <string name="cd_shuffle">Aleatorio</string>
     <string name="cd_playback_position">Posición de reproducción</string>
-    <string name="add_bookmark_title">Guardar marcador</string>
-    <string name="add_bookmark_saved_point">Punto de reproducción guardado</string>
-    <string name="add_bookmark_use_lyric_line">Usar línea de la letra</string>
-    <string name="add_bookmark_default_name">Marcador @ %1$s</string>
     <string name="song_info_open_source">Abrir fuente</string>
     <string name="song_info_open_source_failed">Ninguna aplicación pudo abrir este enlace</string>
 </resources>

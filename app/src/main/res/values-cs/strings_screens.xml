@@ -1,17 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">Chyba: chybí ID žánru</string>
-    <string name="audio_bookmarks_back_to_top">Zpět nahoru</string>
-    <string name="audio_bookmarks_clear_filter">Zrušit filtr</string>
-    <string name="audio_bookmarks_name_label">Název záložky</string>
-    <string name="audio_bookmarks_actions">Akce záložky</string>
-    <string name="audio_bookmarks_title">Záložky</string>
-    <string name="audio_bookmarks_cd_open">Záložky přehrávání</string>
-    <string name="audio_bookmarks_cd_add">Uložit záložku</string>
-    <string name="audio_bookmarks_selected_count">Vybráno: %1$d</string>
-    <string name="audio_bookmarks_cd_selected">Vybráno</string>
-    <string name="audio_bookmarks_cd_delete_selected">Smazat vybrané</string>
-    <string name="audio_bookmarks_delete_moments_message">Vybrané uložené pozice budou trvale odstraněny. Tuto akci nelze vrátit zpět.</string>
     <string name="easter_egg_thank_you">Děkujeme, že používáte FabiPlayer!</string>
     <string name="word_delimiter_section_title">Aktuální slovní oddělovače</string>
     <string name="word_delimiter_section_subtitle">Tato slova oddělují jména interpretů, pokud jsou obklopená mezerami. Na velikosti písmen nezáleží. Klepnutím oddělovač odeberete.</string>
@@ -271,52 +260,8 @@
     <string name="home_recently_added_title">Nedávno přidané</string>
     <string name="home_recently_added_play_cd">Přehrát nedávno přidané skladby</string>
     <string name="album_detail_meta_line">%1$s · %2$s</string>
-    <string name="audio_bookmarks_cd_close_actions">Zavřít akce záložek</string>
-    <string name="audio_bookmarks_cd_open_actions">Otevřít akce záložek</string>
-    <string name="audio_bookmarks_cd_sort_az">Seřadit záložky podle abecedy</string>
-    <string name="audio_bookmarks_cd_sort_most_moments">Seřadit záložky podle nejvíce momentů</string>
-    <string name="audio_bookmarks_cd_sort_recent">Seřadit záložky podle nedávných momentů</string>
-    <string name="audio_bookmarks_clear_search">Vymazat hledání záložek</string>
-    <string name="audio_bookmarks_copy_cue">Kopírovat značku</string>
-    <string name="audio_bookmarks_cue_copied">Značka zkopírována</string>
-    <string name="audio_bookmarks_cue_format">Značka %1$s</string>
-    <string name="audio_bookmarks_cue_label">Značka záložky</string>
-    <string name="audio_bookmarks_delete_bookmark">Smazat záložku</string>
-    <string name="audio_bookmarks_empty_search_subtitle">Zkuste hledat podle skladby, interpreta, alba, značky nebo štítku.</string>
-    <string name="audio_bookmarks_empty_search_title">Nenalezeny žádné složky záložek</string>
-    <string name="audio_bookmarks_empty_subtitle">Uložené momenty se zde zobrazí seskupené podle skladby.</string>
-    <string name="audio_bookmarks_empty_title">Zatím žádné zvukové záložky</string>
-    <string name="audio_bookmarks_file_not_found">Zvukový soubor nenalezen</string>
-    <string name="audio_bookmarks_folder_empty_subtitle">Záložky této skladby mohly být smazány.</string>
-    <string name="audio_bookmarks_folder_empty_title">V této složce nejsou žádné momenty</string>
-    <string name="audio_bookmarks_rename_subtitle">Upravte popisek této uložené značky.</string>
-    <string name="audio_bookmarks_rename_title">Přejmenovat záložku</string>
-    <string name="audio_bookmarks_saved_moments">Uložené momenty</string>
-    <string name="audio_bookmarks_search_hint">Hledat v záložkách</string>
-    <string name="audio_bookmarks_sort_az">A–Z</string>
-    <string name="audio_bookmarks_sort_most_moments">Nejvíce momentů</string>
-    <string name="audio_bookmarks_sort_recent">Nedávné</string>
-    <string name="audio_bookmarks_unknown_audio">Neznámý zvuk</string>
     <string name="detail_hero_duration_hours">%1$d h %2$d min</string>
     <string name="detail_hero_duration_minutes">%1$d min</string>
     <string name="licenses_tab_data">Data</string>
     <string name="screen_subsonic_dashboard_title">Subsonic</string>
-    <plurals name="audio_bookmarks_moments_count">
-        <item quantity="one">1 moment</item>
-        <item quantity="few">%1$d momenty</item>
-        <item quantity="many">%1$d momentu</item>
-        <item quantity="other">%1$d momentů</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_title">
-        <item quantity="one">Delete this folder?</item>
-        <item quantity="other">Delete %1$d folders?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_message">
-        <item quantity="one">%1$d saved moment will be permanently removed. This can\'t be undone.</item>
-        <item quantity="other">%1$d saved moments will be permanently removed. This can\'t be undone.</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_moments_title">
-        <item quantity="one">Delete this moment?</item>
-        <item quantity="other">Delete %1$d moments?</item>
-    </plurals>
 </resources>

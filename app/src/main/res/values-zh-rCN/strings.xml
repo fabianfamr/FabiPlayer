@@ -308,8 +308,6 @@
     <string name="backup_progress_validated_section">已验证 %1$s</string>
     <string name="backup_section_artist_images_desc">来自 Deezer 的缓存歌手图片链接。</string>
     <string name="backup_section_artist_images_label">歌手图片</string>
-    <string name="backup_section_audio_bookmarks_desc">保存在歌曲和有声书中的时间戳。</string>
-    <string name="backup_section_audio_bookmarks_label">音频书签</string>
     <string name="backup_section_engagement_stats_desc">每首歌曲的播放次数和收听时长。</string>
     <string name="backup_section_engagement_stats_label">互动统计</string>
     <string name="backup_section_equalizer_desc">您的自定义均衡器预设和音频配置文件。</string>

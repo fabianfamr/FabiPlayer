@@ -21,10 +21,6 @@
     <string name="mini_player_loading_audio">جاري تحميل الصوت…</string>
     <string name="cd_shuffle">تشغيل عشوائي</string>
     <string name="cd_playback_position">موضع التشغيل</string>
-    <string name="add_bookmark_title">حفظ إشارة مرجعية</string>
-    <string name="add_bookmark_saved_point">نقطة التشغيل المحفوظة</string>
-    <string name="add_bookmark_use_lyric_line">استخدام سطر من الكلمات</string>
-    <string name="add_bookmark_default_name">إشارة مرجعية @ %1$s</string>
     <string name="song_info_open_source">فتح المصدر</string>
     <string name="song_info_open_source_failed">لم يتمكن أي تطبيق من فتح هذا الرابط</string>
 </resources>

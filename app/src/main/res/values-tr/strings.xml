@@ -288,8 +288,6 @@
     <string name="backup_progress_validated_section">Doğrulandı: %1$s</string>
     <string name="backup_section_artist_images_desc">Deezer\'dan önbelleğe alınmış sanatçı görsel URL\'leri.</string>
     <string name="backup_section_artist_images_label">Sanatçı Görselleri</string>
-    <string name="backup_section_audio_bookmarks_desc">Şarkılar ve sesli kitaplardaki kayıtlı zaman damgaları.</string>
-    <string name="backup_section_audio_bookmarks_label">Ses Yer İşaretleri</string>
     <string name="backup_section_engagement_stats_desc">Parça başına çalma sayısı ve dinleme süresi.</string>
     <string name="backup_section_engagement_stats_label">Dinleme İstatistikleri</string>
     <string name="backup_section_equalizer_desc">Özel ekolayzer ön ayarlarınız ve ses profilleriniz.</string>

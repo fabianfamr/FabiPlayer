@@ -283,8 +283,6 @@
     <string name="backup_progress_validated_section">%1$s validiert</string>
     <string name="backup_section_artist_images_desc">Zwischengespeicherte Künstlerbild-URLs von Deezer.</string>
     <string name="backup_section_artist_images_label">Künstlerbilder</string>
-    <string name="backup_section_audio_bookmarks_desc">Gespeicherte Zeitstempel in Titeln und Hörbüchern.</string>
-    <string name="backup_section_audio_bookmarks_label">Audio-Lesezeichen</string>
     <string name="backup_section_engagement_stats_desc">Wiedergabezahl und Hördauer pro Titel.</string>
     <string name="backup_section_engagement_stats_label">Nutzungsstatistiken</string>
     <string name="backup_section_equalizer_desc">Deine benutzerdefinierten Equalizer-Voreinstellungen und Audioprofile.</string>

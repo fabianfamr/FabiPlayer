@@ -363,8 +363,6 @@
     <string name="backup_section_artist_images_desc">URLs en caché de imágenes de artistas de Deezer.</string>
     <string name="backup_section_equalizer_label">Ecualizador</string>
     <string name="backup_section_equalizer_desc">Tus preajustes de ecualizador y perfiles de audio personalizados.</string>
-    <string name="backup_section_audio_bookmarks_label">Marcadores de audio</string>
-    <string name="backup_section_audio_bookmarks_desc">Marcas de tiempo guardadas en canciones y audiolibros.</string>
 
     <string name="backup_progress_backup_complete">Copia de seguridad completada</string>
     <string name="backup_progress_backup_created">Tu copia de seguridad de FabiPlayer se ha creado correctamente.</string>

@@ -287,10 +287,6 @@ class MusicServiceWorkflowTest {
                 stringIds,
             )
             sqlite.execSQL(
-                "DELETE FROM audio_bookmarks WHERE song_id IN ($stringPlaceholders)",
-                stringIds,
-            )
-            sqlite.execSQL(
                 "DELETE FROM offline_tracks WHERE song_id IN ($stringPlaceholders)",
                 stringIds,
             )

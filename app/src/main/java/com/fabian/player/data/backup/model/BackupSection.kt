@@ -102,15 +102,6 @@ enum class BackupSection(
         descriptionRes = R.string.backup_section_equalizer_desc,
         iconRes = R.drawable.rounded_surround_sound_24,
         sinceVersion = 3
-    ),
-    AUDIO_BOOKMARKS(
-        key = "audio_bookmarks",
-        label = "Audio Bookmarks",
-        description = "Saved timestamps inside songs and audiobooks.",
-        labelRes = R.string.backup_section_audio_bookmarks_label,
-        descriptionRes = R.string.backup_section_audio_bookmarks_desc,
-        iconRes = R.drawable.round_bookmark_24,
-        sinceVersion = 4
     );
 
     companion object {

@@ -21,10 +21,6 @@
     <string name="mini_player_loading_audio">Memuat audio…</string>
     <string name="cd_shuffle">Acak</string>
     <string name="cd_playback_position">Posisi pemutaran</string>
-    <string name="add_bookmark_title">Simpan bookmark</string>
-    <string name="add_bookmark_saved_point">Titik pemutaran tersimpan</string>
-    <string name="add_bookmark_use_lyric_line">Gunakan baris lirik</string>
-    <string name="add_bookmark_default_name">Bookmark @ %1$s</string>
     <string name="song_info_open_source">Buka sumber</string>
     <string name="song_info_open_source_failed">Tidak ada aplikasi yang dapat membuka tautan ini</string>
 </resources>

@@ -133,7 +133,6 @@ class PlayerSheetSemanticsTest {
         val formatted = listOf(
             R.string.cd_player_sheet_collapsed,
             R.string.cd_player_sheet_expanded,
-            R.string.add_bookmark_default_name,
         ).map(LocaleStringResources::nameOf)
 
         localeFolders().forEach { folder ->
@@ -224,7 +223,6 @@ class PlayerSheetSemanticsTest {
             "PlayerNavigationRail.kt",
             "player/BottomToggleRow.kt",
             "player/FullPlayerContent.kt",
-            "player/AddBookmarkDialog.kt",
             "subcomps/PlayerSeekBar.kt",
             "external/ExternalPlayerOverlay.kt",
         )
@@ -239,10 +237,6 @@ class PlayerSheetSemanticsTest {
             R.string.mini_player_loading_audio,
             R.string.cd_shuffle,
             R.string.cd_playback_position,
-            R.string.add_bookmark_title,
-            R.string.add_bookmark_saved_point,
-            R.string.add_bookmark_use_lyric_line,
-            R.string.add_bookmark_default_name,
         )
     }
 }

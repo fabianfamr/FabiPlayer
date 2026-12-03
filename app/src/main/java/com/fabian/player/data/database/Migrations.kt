@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.database
+package com.fabian.player.data.database
 
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -197,5 +197,12 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
         db.execSQL(
             "CREATE INDEX `index_playlist_songs_song_id` ON `playlist_songs` (`song_id`)"
         )
+    }
+}
+
+/** v6 -> v7: remove obsolete audio_bookmarks table. */
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS `audio_bookmarks`")
     }
 }

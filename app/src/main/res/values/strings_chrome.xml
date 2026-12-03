@@ -23,8 +23,4 @@
     <string name="mini_player_loading_audio">Loading audio…</string>
     <string name="cd_shuffle">Shuffle</string>
     <string name="cd_playback_position">Playback position</string>
-    <string name="add_bookmark_title">Save bookmark</string>
-    <string name="add_bookmark_saved_point">Saved playback point</string>
-    <string name="add_bookmark_use_lyric_line">Use lyric line</string>
-    <string name="add_bookmark_default_name">Bookmark @ %1$s</string>
 </resources>

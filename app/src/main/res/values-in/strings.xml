@@ -283,8 +283,6 @@
     <string name="backup_progress_validated_section">%1$s tervalidasi</string>
     <string name="backup_section_artist_images_desc">URL gambar artis yang di-cache dari Deezer.</string>
     <string name="backup_section_artist_images_label">Gambar Artis</string>
-    <string name="backup_section_audio_bookmarks_desc">Penanda waktu tersimpan di dalam lagu dan buku audio.</string>
-    <string name="backup_section_audio_bookmarks_label">Penanda Audio</string>
     <string name="backup_section_engagement_stats_desc">Jumlah pemutaran dan durasi mendengarkan per lagu.</string>
     <string name="backup_section_engagement_stats_label">Statistik Interaksi</string>
     <string name="backup_section_equalizer_desc">Preset ekualiser dan profil audio kustom Anda.</string>

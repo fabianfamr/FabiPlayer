@@ -288,8 +288,6 @@
     <string name="backup_progress_validated_section">Проверено: %1$s</string>
     <string name="backup_section_artist_images_desc">Кэшированные URL изображений исполнителей из Deezer.</string>
     <string name="backup_section_artist_images_label">Фото исполнителей</string>
-    <string name="backup_section_audio_bookmarks_desc">Сохранённые временные метки в треках и аудиокнигах.</string>
-    <string name="backup_section_audio_bookmarks_label">Аудиозакладки</string>
     <string name="backup_section_engagement_stats_desc">Количество воспроизведений и время прослушивания по трекам.</string>
     <string name="backup_section_engagement_stats_label">Статистика активности</string>
     <string name="backup_section_equalizer_desc">Ваши пользовательские пресеты эквалайзера и аудиопрофили.</string>

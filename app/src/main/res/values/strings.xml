@@ -422,8 +422,6 @@
     <string name="backup_section_artist_images_desc">Cached artist image URLs from Deezer.</string>
     <string name="backup_section_equalizer_label">Equalizer</string>
     <string name="backup_section_equalizer_desc">Your custom equalizer presets and audio profiles.</string>
-    <string name="backup_section_audio_bookmarks_label">Audio Bookmarks</string>
-    <string name="backup_section_audio_bookmarks_desc">Saved timestamps inside songs and audiobooks.</string>
     <string name="about_maintainer_role">Maintainer</string>
     <string name="about_maintainer_detail">Fork author and maintainer of FabiPlayer.</string>
 

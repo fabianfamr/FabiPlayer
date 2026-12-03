@@ -1,17 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">Chyba: chýba identifikátor žánru</string>
-    <string name="audio_bookmarks_back_to_top">Späť nahor</string>
-    <string name="audio_bookmarks_clear_filter">Vymazať filter</string>
-    <string name="audio_bookmarks_name_label">Názov záložky</string>
-    <string name="audio_bookmarks_actions">Možnosti záložky</string>
-    <string name="audio_bookmarks_title">Záložky</string>
-    <string name="audio_bookmarks_cd_open">Zvukové záložky</string>
-    <string name="audio_bookmarks_cd_add">Uložiť záložku</string>
-    <string name="audio_bookmarks_selected_count">Počet vybraných položiek: %1$d</string>
-    <string name="audio_bookmarks_cd_selected">Vybrané</string>
-    <string name="audio_bookmarks_cd_delete_selected">Odstrániť vybrané</string>
-    <string name="audio_bookmarks_delete_moments_message">Vybrané uložené pozície sa natrvalo odstránia. Túto akciu nemožno vrátiť späť.</string>
     <string name="easter_egg_thank_you">Ďakujeme, že používate FabiPlayer!</string>
     <string name="word_delimiter_section_title">Aktuálne slovné oddeľovače</string>
     <string name="word_delimiter_section_subtitle">Tieto slová oddeľujú mená interpretov, ak sú obklopené medzerami. Na veľkosti písmen nezáleží. Ťuknutím oddeľovač odstránite.</string>
@@ -269,24 +258,6 @@
     <string name="cd_genre_illustration">Ilustrácia žánru</string>
     <string name="dash_last_synced_format">Naposledy synchronizované: %1$s</string>
 
-    <plurals name="audio_bookmarks_delete_folders_title">
-        <item quantity="one">Odstrániť tento priečinok?</item>
-        <item quantity="few">Odstrániť %1$d priečinky?</item>
-        <item quantity="many">Odstrániť %1$d priečinka?</item>
-        <item quantity="other">Odstrániť %1$d priečinkov?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_message">
-        <item quantity="one">%1$d uložená pozícia sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
-        <item quantity="few">%1$d uložené pozície sa natrvalo odstránia. Túto akciu nemožno vrátiť späť.</item>
-        <item quantity="many">%1$d uloženej pozície sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
-        <item quantity="other">%1$d uložených pozícií sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_moments_title">
-        <item quantity="one">Odstrániť túto pozíciu?</item>
-        <item quantity="few">Odstrániť %1$d pozície?</item>
-        <item quantity="many">Odstrániť %1$d pozície?</item>
-        <item quantity="other">Odstrániť %1$d pozícií?</item>
-    </plurals>
     <string name="dash_jellyfin_sync_favorites_title">Synchronizovať obľúbené</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Obojsmerná synchronizácia obľúbených skladieb s Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Obľúbené synchronizované s Jellyfin</string>
@@ -295,40 +266,8 @@
     <string name="home_recently_added_play_cd">Prehrať nedávno pridané skladby</string>
     <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="album_detail_meta_line">%1$s · %2$s</string>
-    <string name="audio_bookmarks_cd_close_actions">Zavrieť akcie záložiek</string>
-    <string name="audio_bookmarks_cd_open_actions">Otvoriť akcie záložiek</string>
-    <string name="audio_bookmarks_cd_sort_az">Zoradiť záložky podľa abecedy</string>
-    <string name="audio_bookmarks_cd_sort_most_moments">Zoradiť záložky podľa najviac momentov</string>
-    <string name="audio_bookmarks_cd_sort_recent">Zoradiť záložky podľa nedávnych momentov</string>
-    <string name="audio_bookmarks_clear_search">Vymazať vyhľadávanie záložiek</string>
-    <string name="audio_bookmarks_copy_cue">Kopírovať značku</string>
-    <string name="audio_bookmarks_cue_copied">Značka skopírovaná</string>
-    <string name="audio_bookmarks_cue_format">Značka %1$s</string>
-    <string name="audio_bookmarks_cue_label">Značka záložky</string>
-    <string name="audio_bookmarks_delete_bookmark">Odstrániť záložku</string>
-    <string name="audio_bookmarks_empty_search_subtitle">Skúste hľadať podľa skladby, interpreta, albumu, značky alebo štítku.</string>
-    <string name="audio_bookmarks_empty_search_title">Nenašli sa žiadne priečinky záložiek</string>
-    <string name="audio_bookmarks_empty_subtitle">Uložené momenty sa tu zobrazia zoskupené podľa skladby.</string>
-    <string name="audio_bookmarks_empty_title">Zatiaľ žiadne zvukové záložky</string>
-    <string name="audio_bookmarks_file_not_found">Zvukový súbor sa nenašiel</string>
-    <string name="audio_bookmarks_folder_empty_subtitle">Záložky pre túto skladbu mohli byť odstránené.</string>
-    <string name="audio_bookmarks_folder_empty_title">V tomto priečinku nie sú žiadne momenty</string>
-    <string name="audio_bookmarks_rename_subtitle">Upravte popisok tejto uloženej značky.</string>
-    <string name="audio_bookmarks_rename_title">Premenovať záložku</string>
-    <string name="audio_bookmarks_saved_moments">Uložené momenty</string>
-    <string name="audio_bookmarks_search_hint">Hľadať v záložkách</string>
-    <string name="audio_bookmarks_sort_az">A–Z</string>
-    <string name="audio_bookmarks_sort_most_moments">Najviac momentov</string>
-    <string name="audio_bookmarks_sort_recent">Nedávne</string>
-    <string name="audio_bookmarks_unknown_audio">Neznámy zvuk</string>
     <string name="detail_hero_duration_hours">%1$d h %2$d min</string>
     <string name="detail_hero_duration_minutes">%1$d min</string>
     <string name="screen_subsonic_dashboard_title">Subsonic</string>
     <string name="setup_beta_symbol">β</string>
-    <plurals name="audio_bookmarks_moments_count">
-        <item quantity="one">1 moment</item>
-        <item quantity="few">%1$d momenty</item>
-        <item quantity="many">%1$d momentu</item>
-        <item quantity="other">%1$d momentov</item>
-    </plurals>
 </resources>

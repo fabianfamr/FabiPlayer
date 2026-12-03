@@ -1,4 +1,4 @@
-﻿package com.fabian.player.di
+package com.fabian.player.di
 
 import android.content.Context
 import androidx.annotation.OptIn
@@ -19,12 +19,12 @@ import com.fabian.player.data.database.FavoritesDao
 import com.fabian.player.data.database.LyricsDao
 import com.fabian.player.data.database.LocalPlaylistDao
 import com.fabian.player.data.database.ListenBrainzDao
-import com.fabian.player.data.database.AudioBookmarkDao
 import com.fabian.player.data.database.MIGRATION_1_2
 import com.fabian.player.data.database.MIGRATION_2_3
 import com.fabian.player.data.database.MIGRATION_3_4
 import com.fabian.player.data.database.MIGRATION_4_5
 import com.fabian.player.data.database.MIGRATION_5_6
+import com.fabian.player.data.database.MIGRATION_6_7
 import com.fabian.player.data.database.MusicDao
 import com.fabian.player.data.database.OfflineTrackDao
 import com.fabian.player.data.database.FabiPlayerDatabase
@@ -37,8 +37,6 @@ import com.fabian.player.data.media.SongMetadataEditor
 import com.fabian.player.data.network.deezer.DeezerApiService
 import com.fabian.player.data.network.lyrics.LrcLibApiService
 import com.fabian.player.data.repository.ArtistImageRepository
-import com.fabian.player.data.repository.AudioBookmarkRepository
-import com.fabian.player.data.repository.AudioBookmarkRepositoryImpl
 import com.fabian.player.data.repository.LyricsRepository
 import com.fabian.player.data.repository.LyricsRepositoryImpl
 import com.fabian.player.data.repository.MediaStoreSongRepository
@@ -146,6 +144,7 @@ object AppModule {
                 MIGRATION_3_4,
                 MIGRATION_4_5,
                 MIGRATION_5_6,
+                MIGRATION_6_7,
             )
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 
@@ -220,12 +219,6 @@ object AppModule {
     @Provides
     fun provideListenBrainzDao(database: FabiPlayerDatabase): ListenBrainzDao {
         return database.listenBrainzDao()
-    }
-
-    @Singleton
-    @Provides
-    fun provideAudioBookmarkDao(database: FabiPlayerDatabase): AudioBookmarkDao {
-        return database.audioBookmarkDao()
     }
 
     @Singleton
@@ -341,14 +334,6 @@ object AppModule {
         transitionRepositoryImpl: TransitionRepositoryImpl
     ): TransitionRepository {
         return transitionRepositoryImpl
-    }
-
-    @Provides
-    @Singleton
-    fun provideAudioBookmarkRepository(
-        audioBookmarkRepositoryImpl: AudioBookmarkRepositoryImpl
-    ): AudioBookmarkRepository {
-        return audioBookmarkRepositoryImpl
     }
 
     @Singleton

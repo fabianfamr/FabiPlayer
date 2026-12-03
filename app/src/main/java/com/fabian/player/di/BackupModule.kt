@@ -1,11 +1,10 @@
-﻿package com.fabian.player.di
+package com.fabian.player.di
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.fabian.player.data.backup.format.BackupFormatDetector
 import com.fabian.player.data.backup.model.BackupSection
 import com.fabian.player.data.backup.module.ArtistImagesModuleHandler
-import com.fabian.player.data.backup.module.AudioBookmarksModuleHandler
 import com.fabian.player.data.backup.module.BackupModuleHandler
 import com.fabian.player.data.backup.module.EngagementStatsModuleHandler
 import com.fabian.player.data.backup.module.EqualizerModuleHandler
@@ -56,8 +55,7 @@ object BackupModule {
         playbackHistoryHandler: PlaybackHistoryModuleHandler,
         quickFillHandler: QuickFillModuleHandler,
         artistImagesHandler: ArtistImagesModuleHandler,
-        equalizerHandler: EqualizerModuleHandler,
-        audioBookmarksHandler: AudioBookmarksModuleHandler
+        equalizerHandler: EqualizerModuleHandler
     ): Map<BackupSection, BackupModuleHandler> {
         return mapOf(
             BackupSection.PLAYLISTS to playlistsHandler,
@@ -70,8 +68,7 @@ object BackupModule {
             BackupSection.PLAYBACK_HISTORY to playbackHistoryHandler,
             BackupSection.QUICK_FILL to quickFillHandler,
             BackupSection.ARTIST_IMAGES to artistImagesHandler,
-            BackupSection.EQUALIZER to equalizerHandler,
-            BackupSection.AUDIO_BOOKMARKS to audioBookmarksHandler
+            BackupSection.EQUALIZER to equalizerHandler
         )
     }
 }

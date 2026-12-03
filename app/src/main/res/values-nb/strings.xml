@@ -283,8 +283,6 @@
     <string name="backup_progress_validated_section">%1$s validert</string>
     <string name="backup_section_artist_images_desc">Bufrede artistbilde-URL-er fra Deezer.</string>
     <string name="backup_section_artist_images_label">Artistbilder</string>
-    <string name="backup_section_audio_bookmarks_desc">Lagrede tidsstempler i sanger og lydbøker.</string>
-    <string name="backup_section_audio_bookmarks_label">Lydbokmerker</string>
     <string name="backup_section_engagement_stats_desc">Avspillingstall og lyttetid per sang.</string>
     <string name="backup_section_engagement_stats_label">Engasjementsstatistikk</string>
     <string name="backup_section_equalizer_desc">Dine egendefinerte equalizer-forhåndsinnstillinger og lydprofiler.</string>

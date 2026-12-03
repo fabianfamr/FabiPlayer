@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.backup.module
+package com.fabian.player.data.backup.module
 
 import com.fabian.player.data.database.MusicDao
 import com.fabian.player.data.database.SongSummary
@@ -17,7 +17,7 @@ data class BackupSongMetadata(
 
 /**
  * Song ids are MediaStore ids: they differ between devices and can even be reused for another
- * song after a rescan. Sections that store song ids (playlists, transition rules, bookmarks)
+ * song after a rescan. Sections that store song ids (playlists, transition rules)
  * export [BackupSongMetadata] next to them, and resolve them against the current library on
  * restore.
  */

@@ -283,8 +283,6 @@
     <string name="backup_progress_validated_section">%1$s 검증됨</string>
     <string name="backup_section_artist_images_desc">Deezer에서 캐시된 아티스트 이미지 URL.</string>
     <string name="backup_section_artist_images_label">아티스트 이미지</string>
-    <string name="backup_section_audio_bookmarks_desc">노래와 오디오북에 저장된 타임스탬프.</string>
-    <string name="backup_section_audio_bookmarks_label">오디오 북마크</string>
     <string name="backup_section_engagement_stats_desc">곡별 재생 횟수 및 감상 시간.</string>
     <string name="backup_section_engagement_stats_label">감상 통계</string>
     <string name="backup_section_equalizer_desc">사용자 지정 이퀄라이저 프리셋 및 오디오 프로필.</string>

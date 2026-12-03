@@ -43,29 +43,6 @@
     <string name="action_share">Paylaş</string>
     <string name="album_cover_for">%1$s kapağı</string>
     <string name="album_detail_meta_line">%1$s · %2$s</string>
-    <string name="audio_bookmarks_cd_add">Yer imi kaydet</string>
-    <string name="audio_bookmarks_selected_count">%1$d seçildi</string>
-    <string name="audio_bookmarks_cd_selected">Seçildi</string>
-    <string name="audio_bookmarks_cd_delete_selected">Seçilenleri sil</string>
-    <plurals name="audio_bookmarks_delete_folders_title">
-        <item quantity="one">%1$d klasör silinsin mi?</item>
-        <item quantity="other">%1$d klasör silinsin mi?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_message">
-        <item quantity="one">%1$d kayıtlı an kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
-        <item quantity="other">%1$d kayıtlı an kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_moments_title">
-        <item quantity="one">%1$d an silinsin mi?</item>
-        <item quantity="other">%1$d an silinsin mi?</item>
-    </plurals>
-    <string name="audio_bookmarks_delete_moments_message">Seçilen kayıtlı anlar kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</string>
-    <string name="audio_bookmarks_cd_open">Ses yer imleri</string>
-    <string name="audio_bookmarks_back_to_top">Başa dön</string>
-    <string name="audio_bookmarks_clear_filter">Filtreyi temizle</string>
-    <string name="audio_bookmarks_name_label">Yer imi adı</string>
-    <string name="audio_bookmarks_actions">Yer imi işlemleri</string>
-    <string name="audio_bookmarks_title">Yer İmleri</string>
     <string name="browse_by_genre">Türe göre göz at</string>
     <string name="cd_about_open_link">%1$s bağlantısını aç</string>
     <string name="cd_add_path_delimiter">Sınırlayıcı ekle</string>
@@ -292,34 +269,4 @@
     <string name="dash_jellyfin_sync_favorites_failed">Favoriler Jellyfin ile eşitlenemedi</string>
     <string name="home_recently_added_title">Son eklenenler</string>
     <string name="home_recently_added_play_cd">Son eklenen şarkıları çal</string>
-    <string name="audio_bookmarks_cd_close_actions">Yer işareti işlemlerini kapat</string>
-    <string name="audio_bookmarks_cd_open_actions">Yer işareti işlemlerini aç</string>
-    <string name="audio_bookmarks_cd_sort_az">Yer işaretlerini alfabetik sırala</string>
-    <string name="audio_bookmarks_cd_sort_most_moments">Yer işaretlerini en çok ana göre sırala</string>
-    <string name="audio_bookmarks_cd_sort_recent">Yer işaretlerini son anlara göre sırala</string>
-    <string name="audio_bookmarks_clear_search">Yer işareti aramasını temizle</string>
-    <string name="audio_bookmarks_copy_cue">İşareti kopyala</string>
-    <string name="audio_bookmarks_cue_copied">İşaret kopyalandı</string>
-    <string name="audio_bookmarks_cue_format">İşaret %1$s</string>
-    <string name="audio_bookmarks_cue_label">Yer işareti noktası</string>
-    <string name="audio_bookmarks_delete_bookmark">Yer işaretini sil</string>
-    <string name="audio_bookmarks_empty_search_subtitle">Şarkı, sanatçı, albüm, işaret veya yer işareti etiketine göre aramayı deneyin.</string>
-    <string name="audio_bookmarks_empty_search_title">Yer işareti klasörü bulunamadı</string>
-    <string name="audio_bookmarks_empty_subtitle">Kaydedilen anlar burada parçaya göre gruplanmış olarak görünecektir.</string>
-    <string name="audio_bookmarks_empty_title">Henüz ses yer işareti yok</string>
-    <string name="audio_bookmarks_file_not_found">Ses dosyası bulunamadı</string>
-    <string name="audio_bookmarks_folder_empty_subtitle">Bu parçanın yer işaretleri silinmiş olabilir.</string>
-    <string name="audio_bookmarks_folder_empty_title">Bu klasörde an yok</string>
-    <string name="audio_bookmarks_rename_subtitle">Bu kayıtlı işaretin etiketini güncelleyin.</string>
-    <string name="audio_bookmarks_rename_title">Yer işaretini yeniden adlandır</string>
-    <string name="audio_bookmarks_saved_moments">Kaydedilen anlar</string>
-    <string name="audio_bookmarks_search_hint">Yer işaretlerinde ara</string>
-    <string name="audio_bookmarks_sort_az">A-Z</string>
-    <string name="audio_bookmarks_sort_most_moments">En çok an</string>
-    <string name="audio_bookmarks_sort_recent">Son</string>
-    <string name="audio_bookmarks_unknown_audio">Bilinmeyen ses</string>
-    <plurals name="audio_bookmarks_moments_count">
-        <item quantity="one">1 an</item>
-        <item quantity="other">%1$d an</item>
-    </plurals>
 </resources>

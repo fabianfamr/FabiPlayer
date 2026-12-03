@@ -41,29 +41,6 @@
     <string name="action_share">Teilen</string>
     <string name="album_cover_for">Cover von %1$s</string>
     <string name="album_detail_meta_line">%1$s · %2$s</string>
-    <string name="audio_bookmarks_cd_add">Lesezeichen speichern</string>
-    <string name="audio_bookmarks_selected_count">%1$d ausgewählt</string>
-    <string name="audio_bookmarks_cd_selected">Ausgewählt</string>
-    <string name="audio_bookmarks_cd_delete_selected">Ausgewählte löschen</string>
-    <plurals name="audio_bookmarks_delete_folders_title">
-        <item quantity="one">%1$d Ordner löschen?</item>
-        <item quantity="other">%1$d Ordner löschen?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_message">
-        <item quantity="one">%1$d gespeichertes Lesezeichen wird dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.</item>
-        <item quantity="other">%1$d gespeicherte Lesezeichen werden dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_moments_title">
-        <item quantity="one">%1$d Lesezeichen löschen?</item>
-        <item quantity="other">%1$d Lesezeichen löschen?</item>
-    </plurals>
-    <string name="audio_bookmarks_delete_moments_message">Die ausgewählten Lesezeichen werden dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.</string>
-    <string name="audio_bookmarks_cd_open">Audio-Lesezeichen</string>
-    <string name="audio_bookmarks_back_to_top">Nach oben</string>
-    <string name="audio_bookmarks_clear_filter">Filter löschen</string>
-    <string name="audio_bookmarks_name_label">Name des Lesezeichens</string>
-    <string name="audio_bookmarks_actions">Lesezeichen-Aktionen</string>
-    <string name="audio_bookmarks_title">Lesezeichen</string>
     <string name="browse_by_genre">Nach Genre stöbern</string>
     <string name="cd_about_open_link">%1$s öffnen</string>
     <string name="cd_add_path_delimiter">Trennzeichen hinzufügen</string>
@@ -287,34 +264,4 @@
     <string name="dash_jellyfin_sync_favorites_failed">Favoriten konnten nicht mit Jellyfin synchronisiert werden</string>
     <string name="home_recently_added_title">Kürzlich hinzugefügt</string>
     <string name="home_recently_added_play_cd">Kürzlich hinzugefügte Titel wiedergeben</string>
-    <string name="audio_bookmarks_cd_close_actions">Lesezeichen-Aktionen schließen</string>
-    <string name="audio_bookmarks_cd_open_actions">Lesezeichen-Aktionen öffnen</string>
-    <string name="audio_bookmarks_cd_sort_az">Lesezeichen alphabetisch sortieren</string>
-    <string name="audio_bookmarks_cd_sort_most_moments">Lesezeichen nach meisten Momenten sortieren</string>
-    <string name="audio_bookmarks_cd_sort_recent">Lesezeichen nach letzten Momenten sortieren</string>
-    <string name="audio_bookmarks_clear_search">Lesezeichensuche leeren</string>
-    <string name="audio_bookmarks_copy_cue">Cue kopieren</string>
-    <string name="audio_bookmarks_cue_copied">Cue kopiert</string>
-    <string name="audio_bookmarks_cue_format">Cue %1$s</string>
-    <string name="audio_bookmarks_cue_label">Lesezeichen-Cue</string>
-    <string name="audio_bookmarks_delete_bookmark">Lesezeichen löschen</string>
-    <string name="audio_bookmarks_empty_search_subtitle">Versuche eine Suche nach Titel, Künstler, Album, Cue oder Tag.</string>
-    <string name="audio_bookmarks_empty_search_title">Keine Lesezeichen-Ordner gefunden</string>
-    <string name="audio_bookmarks_empty_subtitle">Gespeicherte Momente erscheinen hier nach Titel gruppiert.</string>
-    <string name="audio_bookmarks_empty_title">Noch keine Audio-Lesezeichen</string>
-    <string name="audio_bookmarks_file_not_found">Audiodatei nicht gefunden</string>
-    <string name="audio_bookmarks_folder_empty_subtitle">Lesezeichen für diesen Titel wurden möglicherweise gelöscht.</string>
-    <string name="audio_bookmarks_folder_empty_title">Keine Momente in diesem Ordner</string>
-    <string name="audio_bookmarks_rename_subtitle">Bezeichnung für diesen gespeicherten Cue aktualisieren.</string>
-    <string name="audio_bookmarks_rename_title">Lesezeichen umbenennen</string>
-    <string name="audio_bookmarks_saved_moments">Gespeicherte Momente</string>
-    <string name="audio_bookmarks_search_hint">Lesezeichen durchsuchen</string>
-    <string name="audio_bookmarks_sort_az">A–Z</string>
-    <string name="audio_bookmarks_sort_most_moments">Meiste Momente</string>
-    <string name="audio_bookmarks_sort_recent">Aktuell</string>
-    <string name="audio_bookmarks_unknown_audio">Unbekanntes Audio</string>
-    <plurals name="audio_bookmarks_moments_count">
-        <item quantity="one">1 Moment</item>
-        <item quantity="other">%1$d Momente</item>
-    </plurals>
 </resources>

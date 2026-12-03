@@ -24,10 +24,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         JellyfinSongEntity::class,
         JellyfinPlaylistEntity::class,
         ListenBrainzPendingListenEntity::class,
-        AudioBookmarkEntity::class,
         OfflineTrackEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 abstract class FabiPlayerDatabase : RoomDatabase() {
@@ -42,7 +41,6 @@ abstract class FabiPlayerDatabase : RoomDatabase() {
     abstract fun navidromeDao(): NavidromeDao
     abstract fun jellyfinDao(): JellyfinDao
     abstract fun listenBrainzDao(): ListenBrainzDao
-    abstract fun audioBookmarkDao(): AudioBookmarkDao
     abstract fun offlineTrackDao(): OfflineTrackDao
 
     companion object {

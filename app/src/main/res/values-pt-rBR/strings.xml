@@ -399,8 +399,6 @@
     <string name="backup_section_artist_images_desc">URLs em cache de imagens de artistas da Deezer.</string>
     <string name="backup_section_equalizer_label">Equalizador</string>
     <string name="backup_section_equalizer_desc">Suas predefinições personalizadas de equalizador e perfis de áudio.</string>
-    <string name="backup_section_audio_bookmarks_label">Marcadores de áudio</string>
-    <string name="backup_section_audio_bookmarks_desc">Marcações de tempo salvas em músicas e audiolivros.</string>
     <plurals name="accounts_synced_playlists_count">
         <item quantity="one">1 playlist sincronizada</item>
         <item quantity="other">%1$d playlists sincronizadas</item>

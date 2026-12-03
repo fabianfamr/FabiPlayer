@@ -34,8 +34,6 @@ import androidx.navigation.navArgument
 import com.fabian.player.data.preferences.LaunchTab
 import com.fabian.player.data.preferences.UserPreferencesRepository
 import com.fabian.player.presentation.screens.AlbumDetailScreen
-import com.fabian.player.presentation.screens.AudioBookmarkFolderScreen
-import com.fabian.player.presentation.screens.AudioBookmarksScreen
 import com.fabian.player.presentation.screens.UpdatesScreen
 import com.fabian.player.presentation.model.SettingsCategory
 import com.fabian.player.presentation.screens.AccountsScreen
@@ -702,33 +700,6 @@ fun AppNavigation(
                     )
                 }
             }
-            // AudioBookmarks route removed: feature not used visibly; kept for backup/restore only.
-            // composable(
-            //     Screen.AudioBookmarks.route,
-            //     enterTransition = { enterTransition() },
-            //     exitTransition = { exitTransition() },
-            //     popEnterTransition = { popEnterTransition() },
-            //     popExitTransition = { popExitTransition() },
-            // ) {
-            //     AudioBookmarksScreen(
-            //         navController = navController,
-            //         playerViewModel = playerViewModel
-            //     )
-            // }
-            // composable(
-            //     Screen.AudioBookmarkFolder.route,
-            //     arguments = listOf(navArgument("songId") { type = NavType.StringType }),
-            //     enterTransition = { enterTransition() },
-            //     exitTransition = { exitTransition() },
-            //     popEnterTransition = { popEnterTransition() },
-            //     popExitTransition = { popExitTransition() },
-            // ) { backStackEntry ->
-            //     AudioBookmarkFolderScreen(
-            //         songId = backStackEntry.arguments?.getString("songId").orEmpty(),
-            //         navController = navController,
-            //         playerViewModel = playerViewModel
-            //     )
-            // }
         }
     }
 }

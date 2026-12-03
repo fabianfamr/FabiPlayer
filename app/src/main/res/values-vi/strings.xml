@@ -288,8 +288,6 @@
     <string name="backup_progress_validated_section">Đã xác thực %1$s</string>
     <string name="backup_section_artist_images_desc">URL ảnh nghệ sĩ đã lưu đệm từ Deezer.</string>
     <string name="backup_section_artist_images_label">Ảnh nghệ sĩ</string>
-    <string name="backup_section_audio_bookmarks_desc">Dấu thời gian đã lưu trong bài hát và sách nói.</string>
-    <string name="backup_section_audio_bookmarks_label">Dấu trang âm thanh</string>
     <string name="backup_section_engagement_stats_desc">Số lượt phát và thời lượng nghe theo từng bài hát.</string>
     <string name="backup_section_engagement_stats_label">Thống kê nghe nhạc</string>
     <string name="backup_section_equalizer_desc">Các cấu hình bộ cân bằng âm thanh và hồ sơ tùy chỉnh của bạn.</string>

@@ -21,8 +21,4 @@
     <string name="mini_player_loading_audio">Načítava sa zvuk…</string>
     <string name="cd_shuffle">Náhodné prehrávanie</string>
     <string name="cd_playback_position">Pozícia prehrávania</string>
-    <string name="add_bookmark_title">Uložiť záložku</string>
-    <string name="add_bookmark_saved_point">Uložená pozícia prehrávania</string>
-    <string name="add_bookmark_use_lyric_line">Použiť riadok textu skladby</string>
-    <string name="add_bookmark_default_name">Záložka na pozícii %1$s</string>
 </resources>

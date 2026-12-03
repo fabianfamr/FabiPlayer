@@ -283,8 +283,6 @@
     <string name="backup_progress_validated_section">تم التحقق من %1$s</string>
     <string name="backup_section_artist_images_desc">روابط صور الفنانين المخزنة مؤقتًا من Deezer.</string>
     <string name="backup_section_artist_images_label">صور الفنانين</string>
-    <string name="backup_section_audio_bookmarks_desc">الطوابع الزمنية المحفوظة داخل الأغاني والكتب الصوتية.</string>
-    <string name="backup_section_audio_bookmarks_label">الإشارات الصوتية</string>
     <string name="backup_section_engagement_stats_desc">عدد مرات التشغيل ومدة الاستماع لكل أغنية.</string>
     <string name="backup_section_engagement_stats_label">إحصائيات التفاعل</string>
     <string name="backup_section_equalizer_desc">إعدادات المعادل المخصصة وملفات الصوت الخاصة بك.</string>

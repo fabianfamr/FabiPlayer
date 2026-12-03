@@ -1,43 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">Erro: ID do gênero ausente</string>
-    <string name="audio_bookmarks_back_to_top">Voltar ao topo</string>
-    <string name="audio_bookmarks_clear_filter">Limpar filtro</string>
-    <string name="audio_bookmarks_name_label">Nome do marcador</string>
-    <string name="audio_bookmarks_actions">Ações de marcadores</string>
-    <string name="audio_bookmarks_title">Marcadores</string>
-    <string name="audio_bookmarks_cd_open">Marcadores de áudio</string>
-    <string name="audio_bookmarks_cd_add">Salvar marcador</string>
-    <string name="audio_bookmarks_selected_count">%1$d selecionado(s)</string>
-    <string name="audio_bookmarks_cd_selected">Selecionado</string>
-    <string name="audio_bookmarks_cd_delete_selected">Excluir selecionados</string>
-    <string name="audio_bookmarks_delete_moments_message">Os momentos salvos selecionados serão removidos permanentemente. Isso não pode ser desfeito.</string>
-    <string name="audio_bookmarks_search_hint">Pesquisar marcadores</string>
-    <string name="audio_bookmarks_clear_search">Limpar pesquisa de marcadores</string>
-    <string name="audio_bookmarks_cd_open_actions">Abrir ações de marcadores</string>
-    <string name="audio_bookmarks_cd_close_actions">Fechar ações de marcadores</string>
-    <string name="audio_bookmarks_sort_most_moments">Mais momentos</string>
-    <string name="audio_bookmarks_sort_recent">Recentes</string>
-    <string name="audio_bookmarks_sort_az">A-Z</string>
-    <string name="audio_bookmarks_cd_sort_most_moments">Ordenar marcadores por mais momentos</string>
-    <string name="audio_bookmarks_cd_sort_recent">Ordenar marcadores por momentos recentes</string>
-    <string name="audio_bookmarks_cd_sort_az">Ordenar marcadores em ordem alfabética</string>
-    <string name="audio_bookmarks_saved_moments">Momentos salvos</string>
-    <string name="audio_bookmarks_empty_title">Nenhum áudio marcado ainda</string>
-    <string name="audio_bookmarks_empty_subtitle">Os momentos salvos aparecerão aqui agrupados por faixa.</string>
-    <string name="audio_bookmarks_empty_search_title">Nenhuma pasta de marcadores encontrada</string>
-    <string name="audio_bookmarks_empty_search_subtitle">Tente pesquisar por música, artista, álbum, marcação ou tag.</string>
-    <string name="audio_bookmarks_folder_empty_title">Nenhum momento nesta pasta</string>
-    <string name="audio_bookmarks_folder_empty_subtitle">Os marcadores desta faixa podem ter sido excluídos.</string>
-    <string name="audio_bookmarks_file_not_found">Arquivo de áudio não encontrado</string>
-    <string name="audio_bookmarks_cue_format">Ponto %1$s</string>
-    <string name="audio_bookmarks_copy_cue">Copiar ponto</string>
-    <string name="audio_bookmarks_cue_copied">Ponto copiado</string>
-    <string name="audio_bookmarks_cue_label">Ponto do marcador</string>
-    <string name="audio_bookmarks_delete_bookmark">Excluir marcador</string>
-    <string name="audio_bookmarks_rename_title">Renomear marcador</string>
-    <string name="audio_bookmarks_rename_subtitle">Atualize o rótulo deste ponto salvo.</string>
-    <string name="audio_bookmarks_unknown_audio">Áudio desconhecido</string>
     <string name="easter_egg_thank_you">Obrigado por usar o FabiPlayer!</string>
     <string name="word_delimiter_section_title">Delimitadores de palavra atuais</string>
     <string name="word_delimiter_section_subtitle">Essas palavras-chave separam nomes de artistas quando cercadas por espaços. Não diferencia maiúsculas de minúsculas. Toque para remover.</string>
@@ -309,22 +272,6 @@ Mix</string>
     <string name="cd_toggle_grid_list">Alternar visualização em grade/lista</string>
     <string name="cd_genre_illustration">Ilustração do gênero</string>
     <string name="dash_last_synced_format">Última sincronização: %1$s</string>
-    <plurals name="audio_bookmarks_delete_folders_title">
-        <item quantity="one">Excluir esta pasta?</item>
-        <item quantity="other">Excluir %1$d pastas?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_folders_message">
-        <item quantity="one">%1$d momento salvo será removido permanentemente. Isso não pode ser desfeito.</item>
-        <item quantity="other">%1$d momentos salvos serão removidos permanentemente. Isso não pode ser desfeito.</item>
-    </plurals>
-    <plurals name="audio_bookmarks_delete_moments_title">
-        <item quantity="one">Excluir este momento?</item>
-        <item quantity="other">Excluir %1$d momentos?</item>
-    </plurals>
-    <plurals name="audio_bookmarks_moments_count">
-        <item quantity="one">1 momento</item>
-        <item quantity="other">%1$d momentos</item>
-    </plurals>
     <string name="tab_library">Library</string>
     <string name="dash_jellyfin_sync_favorites_title">Sync favourites</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Two-way sync liked songs with Jellyfin favourites</string>
