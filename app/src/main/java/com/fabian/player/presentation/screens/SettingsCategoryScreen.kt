@@ -841,7 +841,7 @@ fun SettingsCategoryScreen(
                                             steps = 5,
                                             onValueChange = { themeTransitionDraft = it },
                                             onValueChangeFinished = {
-                                                settingsViewModel.setGlobalNowPlayingThemeTransitionMs(themeTransitionDraft.toInt())
+                                                settingsViewModel.setGlobalNowPlayingThemeTransitionMs(themeTransitionDraft.roundToInt())
                                             },
                                             valueText = { value ->
                                                 String.format(java.util.Locale.US, "%.1fs", value / 1000f)

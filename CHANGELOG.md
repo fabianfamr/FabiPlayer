@@ -2,6 +2,13 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.10] - 2026-12-03
+
+### Fixed
+- **Lyrics Settings section dividers:** Fixed subsection layout stacking in *Lyrics Settings* so section titles and dividers appear cleanly above each card group.
+- **Player Theme vs. global now-playing colors:** Selecting *System Dynamic* under *Settings → Appearance → Now Playing → Player Theme* now uses the actual system dynamic palette instead of being overridden when *Use now playing colors across the app* is enabled, and now applies consistently across player toggles, embedded queue, artist picker, and audio output sheets.
+- **Color transition consistency:** Light/Dark and Default/AMOLED theme switches now apply immediately instead of waiting for color-transition delays, system bar icon contrast tracks the animated surface color, and the transition duration slider rounds cleanly to exact step milliseconds.
+
 ## [0.9.9] - 2026-12-03
 
 ### Changed

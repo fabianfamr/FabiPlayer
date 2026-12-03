@@ -64,6 +64,13 @@ data class ChangelogVersion(
 @Composable
 private fun changelogVersions(): List<ChangelogVersion> = listOf(
     ChangelogVersion(
+        version = "0.9.10",
+        date = "2026-12-03",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v0910_fixes)
+        )
+    ),
+    ChangelogVersion(
         version = "0.9.9",
         date = "2026-12-03",
         sections = listOf(

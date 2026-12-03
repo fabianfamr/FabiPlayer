@@ -325,8 +325,8 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(
                     initialValue = com.fabian.player.data.preferences.GlobalThemeTransitionMode.GRADUAL
                 )
-            val activePlayerColorSchemePair by playerViewModel
-                .activePlayerColorSchemePair
+            val currentAlbumArtColorSchemePair by playerViewModel
+                .currentAlbumArtColorSchemePair
                 .collectAsStateWithLifecycle()
             val themedAlbumArtUri by playerViewModel
                 .currentThemedAlbumArtUri
@@ -338,7 +338,7 @@ class MainActivity : ComponentActivity() {
             val currentSongArtworkUri = stablePlayerState.currentSong?.albumArtUriString
             val isPendingAlbumArtExtraction =
                 !currentSongArtworkUri.isNullOrBlank() && currentSongArtworkUri != themedAlbumArtUri
-            val currentSongScheme = activePlayerColorSchemePair.takeIf {
+            val currentSongScheme = currentAlbumArtColorSchemePair.takeIf {
                 !currentSongArtworkUri.isNullOrBlank() && currentSongArtworkUri == themedAlbumArtUri
             }
             var lastValidNowPlayingSongId by remember { mutableStateOf<String?>(null) }

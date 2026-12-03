@@ -644,6 +644,13 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.10 -->
+    <string-array name="presentation_batch_g_changelog_v0910_fixes">
+        <item>Restored section headers and visual divisions between groups in Lyrics Settings.</item>
+        <item>Fixed Player Theme so choosing System Dynamic is respected across the floating player, toggle controls, queue, and player sheets even when app-wide now-playing colors are active.</item>
+        <item>Made Light/Dark and Default/AMOLED switches apply immediately without waiting on song color transition delays, synchronized system bar contrast with the active transition, and rounded transition duration slider values cleanly.</item>
+    </string-array>
+
     <!-- 0.9.9 -->
     <string-array name="presentation_batch_g_changelog_v099_improvements">
         <item>Expanded the horizontal Your Mix hero and collage to 10 shapes on tablets and wide screens so the Home view fills space in balanced proportions.</item>

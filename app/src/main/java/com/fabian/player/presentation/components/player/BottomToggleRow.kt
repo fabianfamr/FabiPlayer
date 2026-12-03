@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components.player
+package com.fabian.player.presentation.components.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -25,15 +25,15 @@ fun BottomToggleRow(
     onShuffleToggle: () -> Unit,
     onRepeatToggle: () -> Unit,
     onFavoriteToggle: () -> Unit,
-    activeColorMain: Color = MaterialTheme.colorScheme.primary,
-    activeColorSecondary: Color = MaterialTheme.colorScheme.secondary,
-    activeColorTertiary: Color = MaterialTheme.colorScheme.tertiary,
-    onActiveColorMain: Color = MaterialTheme.colorScheme.onPrimary,
-    onActiveColorSecondary: Color = MaterialTheme.colorScheme.onSecondary,
-    onActiveColorTertiary: Color = MaterialTheme.colorScheme.onTertiary,
-    inactiveColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
-    inactiveContentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer
+    activeColorMain: Color = LocalMaterialTheme.current.primary,
+    activeColorSecondary: Color = LocalMaterialTheme.current.secondary,
+    activeColorTertiary: Color = LocalMaterialTheme.current.tertiary,
+    onActiveColorMain: Color = LocalMaterialTheme.current.onPrimary,
+    onActiveColorSecondary: Color = LocalMaterialTheme.current.onSecondary,
+    onActiveColorTertiary: Color = LocalMaterialTheme.current.onTertiary,
+    inactiveColor: Color = LocalMaterialTheme.current.surfaceContainerHighest,
+    inactiveContentColor: Color = LocalMaterialTheme.current.onSurfaceVariant,
+    containerColor: Color = LocalMaterialTheme.current.surfaceContainer
 ) {
     val isFavorite = isFavoriteProvider()
     val rowCorners = 60.dp

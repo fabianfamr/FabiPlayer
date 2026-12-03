@@ -906,24 +906,30 @@ fun FullPlayerContent(
                 ) { targetPane ->
                     when (targetPane) {
                         FoldableRightPane.QUEUE -> {
-                            EmbeddedQueuePane(
-                                queue = currentPlaybackQueue,
-                                currentQueueSourceName = currentQueueSourceName,
-                                currentSongId = song.id,
-                                currentMediaItemIndex = currentMediaItemIndex,
-                                isPlaying = isPlayingProvider(),
-                                onPlaySong = onAlbumSongSelected,
-                                onRemoveSong = { playerViewModel.removeSongFromQueue(it) },
-                                onReorder = { from, to -> playerViewModel.reorderQueueItem(from, to) },
-                                onSongInfoClick = onSongInfoClick,
-                                onClose = { foldableRightPane = null },
-                                isShuffleOn = isShuffleEnabled,
-                                repeatMode = repeatMode,
-                                onToggleShuffle = onShuffleToggle,
-                                onToggleRepeat = onRepeatToggle,
-                                playerViewModel = playerViewModel,
-                                modifier = rightPaneModifier
-                            )
+                            MaterialTheme(
+                                colorScheme = LocalMaterialTheme.current,
+                                typography = MaterialTheme.typography,
+                                shapes = MaterialTheme.shapes
+                            ) {
+                                EmbeddedQueuePane(
+                                    queue = currentPlaybackQueue,
+                                    currentQueueSourceName = currentQueueSourceName,
+                                    currentSongId = song.id,
+                                    currentMediaItemIndex = currentMediaItemIndex,
+                                    isPlaying = isPlayingProvider(),
+                                    onPlaySong = onAlbumSongSelected,
+                                    onRemoveSong = { playerViewModel.removeSongFromQueue(it) },
+                                    onReorder = { from, to -> playerViewModel.reorderQueueItem(from, to) },
+                                    onSongInfoClick = onSongInfoClick,
+                                    onClose = { foldableRightPane = null },
+                                    isShuffleOn = isShuffleEnabled,
+                                    repeatMode = repeatMode,
+                                    onToggleShuffle = onShuffleToggle,
+                                    onToggleRepeat = onRepeatToggle,
+                                    playerViewModel = playerViewModel,
+                                    modifier = rightPaneModifier
+                                )
+                            }
                         }
                         FoldableRightPane.LYRICS -> {
                             EmbeddedLyricsPane(
@@ -1062,23 +1068,35 @@ fun FullPlayerContent(
 
     val artistPickerSheetState = rememberModalSheetState(skipPartiallyExpanded = true)
     if (showArtistPicker && currentSongArtists.isNotEmpty()) {
-        PlayerArtistPickerBottomSheet(
-            song = song,
-            artists = currentSongArtists,
-            sheetState = artistPickerSheetState,
-            onDismiss = { showArtistPicker = false },
-            onArtistClick = { artist ->
-                playerViewModel.triggerArtistNavigationFromPlayer(artist.id)
-                showArtistPicker = false
-            }
-        )
+        MaterialTheme(
+            colorScheme = LocalMaterialTheme.current,
+            typography = MaterialTheme.typography,
+            shapes = MaterialTheme.shapes
+        ) {
+            PlayerArtistPickerBottomSheet(
+                song = song,
+                artists = currentSongArtists,
+                sheetState = artistPickerSheetState,
+                onDismiss = { showArtistPicker = false },
+                onArtistClick = { artist ->
+                    playerViewModel.triggerArtistNavigationFromPlayer(artist.id)
+                    showArtistPicker = false
+                }
+            )
+        }
     }
 
     if (showAudioOutputSheet) {
-        AudioOutputBottomSheet(
-            sheetState = rememberModalSheetState(skipPartiallyExpanded = true),
-            onDismiss = { showAudioOutputSheet = false }
-        )
+        MaterialTheme(
+            colorScheme = LocalMaterialTheme.current,
+            typography = MaterialTheme.typography,
+            shapes = MaterialTheme.shapes
+        ) {
+            AudioOutputBottomSheet(
+                sheetState = rememberModalSheetState(skipPartiallyExpanded = true),
+                onDismiss = { showAudioOutputSheet = false }
+            )
+        }
     }
 }
 

@@ -215,8 +215,10 @@ fun LyricsSettingsScreen(
             )
         ) {
             item(key = "lyrics_readability") {
-                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
-                    LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_readability_section)) {
+                LyricsSettingsSubsection(
+                    title = stringResource(R.string.setcat_lyrics_readability_section),
+                    modifier = Modifier.widthIn(max = 760.dp)
+                ) {
                     LyricsSliderItem(
                         title = stringResource(R.string.setcat_lyrics_font_size_title),
                         subtitle = stringResource(R.string.setcat_lyrics_font_size_subtitle),
@@ -321,12 +323,13 @@ fun LyricsSettingsScreen(
                         )
                     }
                 }
-                }
             }
 
             item(key = "lyrics_ai_translation") {
-                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
-                    LyricsSettingsSubsection(title = stringResource(R.string.setcat_lyrics_translation_section)) {
+                LyricsSettingsSubsection(
+                    title = stringResource(R.string.setcat_lyrics_translation_section),
+                    modifier = Modifier.widthIn(max = 760.dp)
+                ) {
                     SwitchSettingItem(
                         title = stringResource(R.string.lyrics_auto_translate_title),
                         subtitle = stringResource(R.string.lyrics_auto_translate_subtitle),
@@ -417,15 +420,14 @@ fun LyricsSettingsScreen(
                         modifier = Modifier.settingHighlight("item_lyrics_translate_all", highlightKey)
                     )
                 }
-                }
             }
 
             item(key = "lyrics_management") {
-                Box(modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
-                    LyricsSettingsSubsection(
-                        title = stringResource(R.string.setcat_lyrics_management),
-                        addBottomSpace = false
-                    ) {
+                LyricsSettingsSubsection(
+                    title = stringResource(R.string.setcat_lyrics_management),
+                    addBottomSpace = false,
+                    modifier = Modifier.widthIn(max = 760.dp)
+                ) {
                     ThemeSelectorItem(
                         label = stringResource(R.string.setcat_lyrics_source_priority_label),
                         description = stringResource(R.string.setcat_lyrics_source_priority_desc),
@@ -488,7 +490,6 @@ fun LyricsSettingsScreen(
                         onClick = { showClearLyricsDialog = true },
                         modifier = Modifier.settingHighlight("item_lyrics_reset_imported", highlightKey)
                     )
-                }
                 }
             }
         }
@@ -744,25 +745,28 @@ private fun ResetLyricsActionCard(
 @Composable
 private fun LyricsSettingsSubsection(
     title: String,
+    modifier: Modifier = Modifier,
     addBottomSpace: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 4.dp)
-    )
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp)),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        content()
-    }
-    if (addBottomSpace) {
-        Spacer(modifier = Modifier.height(10.dp))
+    Column(modifier = modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 4.dp)
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(24.dp)),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            content()
+        }
+        if (addBottomSpace) {
+            Spacer(modifier = Modifier.height(10.dp))
+        }
     }
 }
 

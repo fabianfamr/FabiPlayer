@@ -641,6 +641,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.10 -->
+    <string-array name="presentation_batch_g_changelog_v0910_fixes">
+        <item>Se restauraron los encabezados y las divisiones visuales entre grupos en los ajustes de letras.</item>
+        <item>Se corrigió la opción Tema del reproductor para que Dinámico del sistema se respete en todo el reproductor flotante, sus controles e interfaces relacionadas aunque esté activo Usar los colores de la reproducción actual en toda la app.</item>
+        <item>Se aseguró que los cambios entre tema claro/oscuro y predeterminado/AMOLED se apliquen al instante sin esperar el retardo de transición de colores, se sincronizó el contraste de las barras del sistema y se corrigió el redondeo del deslizador de duración.</item>
+    </string-array>
+
     <!-- 0.9.9 -->
     <string-array name="presentation_batch_g_changelog_v099_improvements">
         <item>Se reequilibró el encabezado de Tu Mix y se amplió su collage a 10 figuras en pantallas grandes y tabletas para aprovechar mejor el espacio horizontal del inicio.</item>

@@ -47,6 +47,7 @@ import kotlinx.coroutines.delay
 
 val LocalFabiPlayerDarkTheme = staticCompositionLocalOf { false }
 val LocalFabiPlayerAmoledTheme = staticCompositionLocalOf { false }
+val LocalBaseColorScheme = staticCompositionLocalOf { DarkColorScheme }
 val LocalShowScrollbar = staticCompositionLocalOf { true }
 internal val LocalUseSystemFont = staticCompositionLocalOf { false }
 
@@ -187,33 +188,46 @@ fun FabiPlayerTheme(
 ) {
     val context = LocalContext.current
     val isAmoled = isAmoledThemePreset(themePreset)
-    val targetColorScheme = remember(context, isAmoled, darkTheme, colorSchemePairOverride) {
+    val baseSystemColorScheme = remember(context, isAmoled, darkTheme) {
         when {
-            isAmoled -> getAmoledColorScheme(context, colorSchemePairOverride)
-            colorSchemePairOverride == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            isAmoled -> getAmoledColorScheme(context, null)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 try {
                     if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
                 } catch (e: Exception) {
                     if (darkTheme) DarkColorScheme else LightColorScheme
                 }
             }
-            colorSchemePairOverride != null -> {
-                if (darkTheme) colorSchemePairOverride.dark else colorSchemePairOverride.light
-            }
             darkTheme -> DarkColorScheme
             else -> LightColorScheme
         }
+    }
+    val targetColorScheme = remember(baseSystemColorScheme, isAmoled, darkTheme, colorSchemePairOverride) {
+        when {
+            colorSchemePairOverride == null -> baseSystemColorScheme
+            isAmoled -> colorSchemePairOverride.dark.withAmoledSurfaces()
+            darkTheme -> colorSchemePairOverride.dark
+            else -> colorSchemePairOverride.light
+        }
+    }
+    var previousDarkTheme by remember { mutableStateOf(darkTheme) }
+    var previousIsAmoled by remember { mutableStateOf(isAmoled) }
+    val isStructuralThemeChange = previousDarkTheme != darkTheme || previousIsAmoled != isAmoled
+    LaunchedEffect(darkTheme, isAmoled) {
+        previousDarkTheme = darkTheme
+        previousIsAmoled = isAmoled
     }
     val finalColorScheme = rememberSmoothColorScheme(
         target = targetColorScheme,
         durationMs = themeTransitionDurationMs,
         minStepIntervalMs = GLOBAL_THEME_MIN_STEP_INTERVAL_MS,
-        transitionMode = themeTransitionMode
+        transitionMode = themeTransitionMode,
+        snapImmediately = isStructuralThemeChange
     )
 
     FabiPlayerStatusBarStyle(
-        color = targetColorScheme.background,
-        navigationColor = targetColorScheme.background
+        color = finalColorScheme.background,
+        navigationColor = finalColorScheme.background
     )
 
     val systemDensity = LocalDensity.current
@@ -235,7 +249,8 @@ fun FabiPlayerTheme(
         LocalDensity provides interfaceDensity,
         LocalUseSystemFont provides interfaceAppearance.useSystemFont,
         LocalFabiPlayerDarkTheme provides (darkTheme || isAmoled),
-        LocalFabiPlayerAmoledTheme provides isAmoled
+        LocalFabiPlayerAmoledTheme provides isAmoled,
+        LocalBaseColorScheme provides baseSystemColorScheme
     ) {
         MaterialTheme(
             colorScheme = finalColorScheme,

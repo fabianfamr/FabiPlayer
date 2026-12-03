@@ -100,6 +100,7 @@ import com.fabian.player.presentation.viewmodel.PendingDeleteConfirmation
 import com.fabian.player.presentation.viewmodel.PlayerSheetState
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.presentation.viewmodel.StablePlayerState
+import com.fabian.player.ui.theme.LocalBaseColorScheme
 import com.fabian.player.ui.theme.LocalFabiPlayerAmoledTheme
 import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
 import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
@@ -581,7 +582,7 @@ fun UnifiedPlayerSheetV2(
         currentSong = currentSong,
         themedAlbumArtUri = themedAlbumArtUri,
         preparingSongId = preparingSongId,
-        systemColorScheme = MaterialTheme.colorScheme,
+        systemColorScheme = LocalBaseColorScheme.current,
         isAmoledTheme = LocalFabiPlayerAmoledTheme.current
     )
     val albumColorScheme = sheetThemeState.albumColorScheme

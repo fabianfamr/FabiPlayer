@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.viewmodel
+package com.fabian.player.presentation.viewmodel
 
 import android.net.Uri
 import android.content.ComponentCallbacks2
@@ -72,13 +72,9 @@ class ThemeStateHolder @Inject constructor(
         scope.launch {
             combine(
                 playerThemePreference,
-                themePreferencesRepository.globalNowPlayingThemeEnabledFlow,
                 _currentAlbumArtColorSchemePair
-            ) { playerPref, useNowPlayingColorsAppWide, albumScheme ->
-                if (
-                    playerPref == com.fabian.player.data.preferences.ThemePreference.ALBUM_ART ||
-                    useNowPlayingColorsAppWide
-                ) {
+            ) { playerPref, albumScheme ->
+                if (playerPref == com.fabian.player.data.preferences.ThemePreference.ALBUM_ART) {
                     albumScheme
                 } else {
                     null
