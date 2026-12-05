@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -61,7 +62,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -76,8 +76,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
-import androidx.window.core.layout.WindowSizeClass
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
@@ -90,7 +88,7 @@ import com.fabian.player.data.model.Song
 import com.fabian.player.data.preferences.CollagePattern
 import com.fabian.player.presentation.components.AlbumArtCollage
 import com.fabian.player.presentation.components.BetaInfoBottomSheet
-import com.fabian.player.presentation.components.ChangelogBottomSheet
+import com.fabian.player.presentation.components.ChangelogDialog
 import com.fabian.player.presentation.components.DailyMixSection
 import com.fabian.player.presentation.components.HomeGradientTopBar
 import com.fabian.player.presentation.components.MiniPlayerHeight
@@ -273,12 +271,30 @@ fun HomeScreen(
     val useNavigationRail = rememberUseNavigationRail()
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
 
-    var showChangelogBottomSheet by remember { mutableStateOf(false) }
+    var showChangelogDialog by rememberSaveable { mutableStateOf(false) }
     var showBetaInfoBottomSheet by remember { mutableStateOf(false) }
     var showStreamingProviderSheet by remember { mutableStateOf(false) }
     var songForOptions by remember { mutableStateOf<HomeSongOptions?>(null) }
-    val sheetState = rememberModalSheetState()
     val betaSheetState = rememberModalSheetState()
+
+    val basePattern = settingsUiState.collagePattern
+    val isAutoRotate = settingsUiState.collageAutoRotate
+    val patterns = remember { CollagePattern.entries }
+    var patternRotationIndex by rememberSaveable { mutableIntStateOf(-1) }
+    var hasAdvancedPatternInComposition by remember { mutableStateOf(false) }
+    LaunchedEffect(isAutoRotate) {
+        if (isAutoRotate && !hasAdvancedPatternInComposition) {
+            patternRotationIndex++
+            hasAdvancedPatternInComposition = true
+        }
+    }
+    val activePattern = remember(isAutoRotate, basePattern, patternRotationIndex, patterns) {
+        if (isAutoRotate) {
+            patterns[patternRotationIndex.coerceAtLeast(0) % patterns.size]
+        } else {
+            basePattern
+        }
+    }
 
     val homeStatsOverviewState by statsViewModel.homeOverviewState.collectAsStateWithLifecycle()
     val recapHomeCard by recapEntryViewModel.homeCard.collectAsStateWithLifecycle()
@@ -362,7 +378,7 @@ fun HomeScreen(
                         navController.navigateSafely(Screen.Settings.route)
                     },
                     onMoreOptionsClick = {
-                        showChangelogBottomSheet = true
+                        showChangelogDialog = true
                     },
                     onBetaClick = {
                         showBetaInfoBottomSheet = true
@@ -374,286 +390,190 @@ fun HomeScreen(
                 )
             }
         ) { innerPadding ->
-            LazyColumn(
-                state = listState,
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-                contentPadding = PaddingValues(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = paddingValuesParent.calculateBottomPadding()
-                            + 38.dp + bottomPadding
-                ),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                    .background(MaterialTheme.colorScheme.background)
             ) {
-                if (yourMixSongs.isEmpty()) {
-                    item(
-                        key = "your_mix_placeholder",
-                        contentType = "your_mix_placeholder"
-                    ) {
-                        if (shouldShowYourMixLoadingPlaceholder) {
-                            YourMixLoadingPlaceholder()
-                        } else {
-                            YourMixEmptyPlaceholder(
-                                onRefresh = {
-                                    homePlaceholderRefreshGeneration++
-                                    settingsViewModel.refreshLibrary()
-                                    playerViewModel.forceUpdateDailyMix()
-                                }
-                            )
-                        }
-                    }
-                } else if (useNavigationRail) {
-                    item(
-                        key = "your_mix_hero_wide",
-                        contentType = "your_mix_hero_wide"
-                    ) {
-                        val basePattern = settingsUiState.collagePattern
-                        val isAutoRotate = settingsUiState.collageAutoRotate
-                        val patterns = remember { CollagePattern.entries }
+                val availableWidth = maxWidth
+                val useWideHero = availableWidth >= 600.dp || useNavigationRail
+                val useCompactWideHero = availableWidth < 740.dp
 
-                        val activePattern = if (isAutoRotate) {
-                            var rotationIndex by rememberSaveable { mutableIntStateOf(-1) }
-                            LaunchedEffect(Unit) { rotationIndex++ }
-                            remember(rotationIndex) {
-                                patterns[rotationIndex.coerceAtLeast(0) % patterns.size]
-                            }
-                        } else {
-                            basePattern
-                        }
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = paddingValuesParent.calculateBottomPadding()
+                                + 38.dp + bottomPadding
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    if (yourMixSongs.isEmpty()) {
+                        item(
+                            key = "your_mix_placeholder",
+                            contentType = "your_mix_placeholder"
                         ) {
-                            Box(modifier = Modifier.weight(0.32f).widthIn(min = 240.dp)) {
-                                YourMixHeader(
-                                    song = yourMixSubtitle,
-                                    isShuffleEnabled = isShuffleEnabled,
-                                    modifier = Modifier.widthIn(max = 310.dp),
-                                    onPlayShuffled = {
-                                        playerViewModel.shuffleAllSongs(queueName = yourMixQueueName)
+                            if (shouldShowYourMixLoadingPlaceholder) {
+                                YourMixLoadingPlaceholder()
+                            } else {
+                                YourMixEmptyPlaceholder(
+                                    onRefresh = {
+                                        homePlaceholderRefreshGeneration++
+                                        settingsViewModel.refreshLibrary()
+                                        playerViewModel.forceUpdateDailyMix()
                                     }
                                 )
                             }
-                            Box(modifier = Modifier.weight(0.68f)) {
-                                AlbumArtCollage(
+                        }
+                    } else {
+                        item(
+                            key = "your_mix_hero",
+                            contentType = "your_mix_hero"
+                        ) {
+                            if (useWideHero) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(if (useCompactWideHero) 0.40f else 0.34f)
+                                            .widthIn(min = 216.dp)
+                                    ) {
+                                        YourMixHeader(
+                                            song = yourMixSubtitle,
+                                            isShuffleEnabled = isShuffleEnabled,
+                                            compactWide = useCompactWideHero,
+                                            modifier = Modifier.widthIn(max = 310.dp),
+                                            onPlayShuffled = {
+                                                playerViewModel.shuffleAllSongs(queueName = yourMixQueueName)
+                                            }
+                                        )
+                                    }
+                                    Box(
+                                        modifier = Modifier.weight(if (useCompactWideHero) 0.60f else 0.66f)
+                                    ) {
+                                        AlbumArtCollage(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            songs = yourMixSongs,
+                                            padding = 8.dp,
+                                            height = if (useCompactWideHero) 280.dp else 300.dp,
+                                            pattern = activePattern,
+                                            onSongLongClick = { song ->
+                                                songForOptions = HomeSongOptions(
+                                                    song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
+                                                )
+                                            },
+                                            onSongClick = { song ->
+                                                if (usesFallbackHomeMix) {
+                                                    playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
+                                                } else {
+                                                    playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            } else {
+                                Column(
                                     modifier = Modifier.fillMaxWidth(),
-                                    songs = yourMixSongs,
-                                    padding = 8.dp,
-                                    height = 310.dp,
-                                    pattern = activePattern,
-                                    onSongLongClick = { song ->
-                                        songForOptions = HomeSongOptions(
-                                            song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
-                                        )
-                                    },
-                                    onSongClick = { song ->
-                                        if (usesFallbackHomeMix) {
-                                            playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
-                                        } else {
-                                            playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
-                                        }
-                                    }
-                                )
-                            }
-                        }
-                    }
-                } else {
-                    item(
-                        key = "your_mix_header",
-                        contentType = "your_mix_header"
-                    ) {
-                        YourMixHeader(
-                            song = yourMixSubtitle,
-                            isShuffleEnabled = isShuffleEnabled,
-                            onPlayShuffled = {
-                                playerViewModel.shuffleAllSongs(queueName = yourMixQueueName)
-                            }
-                        )
-                    }
-                    item(
-                        key = "album_art_collage",
-                        contentType = "album_art_collage"
-                    ) {
-                        val basePattern = settingsUiState.collagePattern
-                        val isAutoRotate = settingsUiState.collageAutoRotate
-                        val patterns = remember { CollagePattern.entries }
-
-                        val activePattern = if (isAutoRotate) {
-                            var rotationIndex by rememberSaveable { mutableIntStateOf(-1) }
-                            LaunchedEffect(Unit) { rotationIndex++ }
-                            remember(rotationIndex) {
-                                patterns[rotationIndex.coerceAtLeast(0) % patterns.size]
-                            }
-                        } else {
-                            basePattern
-                        }
-
-                        val isWidePortraitScreen = LocalConfiguration.current.screenWidthDp >= 600
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AlbumArtCollage(
-                                modifier = Modifier
-                                    .then(
-                                        if (isWidePortraitScreen) {
-                                            Modifier.widthIn(max = 520.dp)
-                                        } else {
-                                            Modifier
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    YourMixHeader(
+                                        song = yourMixSubtitle,
+                                        isShuffleEnabled = isShuffleEnabled,
+                                        compactStacked = true,
+                                        onPlayShuffled = {
+                                            playerViewModel.shuffleAllSongs(queueName = yourMixQueueName)
                                         }
                                     )
-                                    .fillMaxWidth(),
-                                songs = yourMixSongs,
-                                padding = 14.dp,
-                                height = if (isWidePortraitScreen) 380.dp else 400.dp,
-                                pattern = activePattern,
-                                onSongLongClick = { song ->
-                                    songForOptions = HomeSongOptions(
-                                        song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
+                                    AlbumArtCollage(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        songs = yourMixSongs,
+                                        padding = 12.dp,
+                                        height = 310.dp,
+                                        pattern = activePattern,
+                                        onSongLongClick = { song ->
+                                            songForOptions = HomeSongOptions(
+                                                song, yourMixSongs, yourMixQueueName, playFromLibrary = usesFallbackHomeMix
+                                            )
+                                        },
+                                        onSongClick = { song ->
+                                            if (usesFallbackHomeMix) {
+                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
+                                            } else {
+                                                playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                            }
+                                        }
                                     )
-                                },
-                                onSongClick = { song ->
-                                    if (usesFallbackHomeMix) {
-                                        playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
-                                    } else {
-                                        playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
-                                    }
                                 }
-                            )
-                        }
-                    }
-                }
-
-                // Seasonal: December to mid-January, until dismissed for that year.
-                recapHomeCard?.let { entry ->
-                    item(
-                        key = "recap_home_card",
-                        contentType = "recap_home_card"
-                    ) {
-                        RecapHomeCard(
-                            entry = entry,
-                            onOpen = { navController.navigateSafely(Screen.Recap.createRoute(entry.year)) },
-                            onDismiss = { recapEntryViewModel.dismissHomeCard(entry.year) },
-                            modifier = Modifier.animateItem()
-                        )
-                    }
-                }
-
-                if (useNavigationRail && dailyMixSongs.isNotEmpty()) {
-                    if (recentlyPlayedSongs.size >= RecentlyPlayedSectionMinSongsToShow) {
-                        item(
-                            key = "recently_played_section",
-                            contentType = "recently_played_section"
-                        ) {
-                            RecentlyPlayedSection(
-                                songs = remember(recentlyPlayedSongs) { recentlyPlayedSongs.toImmutableList() },
-                                onSongClick = { song ->
-                                    if (recentlyPlayedQueue.isNotEmpty()) {
-                                        playerViewModel.playSongs(
-                                            songsToPlay = recentlyPlayedQueue,
-                                            startSong = song,
-                                            queueName = recentlyPlayedQueueName
-                                        )
-                                    }
-                                },
-                                onSongLongClick = { song ->
-                                    songForOptions = HomeSongOptions(song, recentlyPlayedQueue, recentlyPlayedQueueName)
-                                },
-                                onOpenAllClick = {
-                                    navController.navigateSafely(Screen.RecentlyPlayed.route)
-                                },
-                                themeStateHolder = playerViewModel.themeStateHolder,
-                                currentSongId = currentSong?.id,
-                                contentPadding = PaddingValues(start = 8.dp, end = 24.dp)
-                            )
-                        }
-                    }
-
-                    item(
-                        key = "foldable_dashboard_row",
-                        contentType = "foldable_dashboard_row"
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Box(modifier = Modifier.weight(1f)) {
-                                DailyMixSection(
-                                    songs = dailyMixSongs,
-                                    onClickOpen = {
-                                        navController.navigateSafely(Screen.DailyMixScreen.route)
-                                    },
-                                    onNavigateToAlbum = { song ->
-                                        navController.navigateSafelyReplacing(
-                                            route = Screen.AlbumDetail.createRoute(song.albumId),
-                                            patternToPop = Screen.AlbumDetail.route
-                                        )
-                                    },
-                                    onNavigateToArtist = { song ->
-                                        navController.navigateSafelyReplacing(
-                                            route = Screen.ArtistDetail.createRoute(song.artistId),
-                                            patternToPop = Screen.ArtistDetail.route
-                                        )
-                                    },
-                                    onNavigateToGenre = { song ->
-                                        song.genre?.let {
-                                            navController.navigateSafely(Screen.GenreDetail.createRoute(java.net.URLEncoder.encode(it, "UTF-8")))
-                                        }
-                                    },
-                                    playerViewModel = playerViewModel,
-                                    topSpacing = 0.dp
-                                )
-                            }
-                            Box(modifier = Modifier.weight(1f)) {
-                                StatsOverviewCard(
-                                    state = homeStatsOverviewState,
-                                    onClick = { navController.navigateSafely(Screen.Stats.route) }
-                                )
                             }
                         }
                     }
 
-                    if (homeMixPreviewSongs.isNotEmpty()) {
+                    // Seasonal: December to mid-January, until dismissed for that year.
+                    recapHomeCard?.let { entry ->
                         item(
-                            key = "recently_added_section",
-                            contentType = "recently_added_section"
+                            key = "recap_home_card",
+                            contentType = "recap_home_card"
                         ) {
-                            RecentlyAddedSection(
-                                songs = homeMixPreviewSongs,
-                                onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(
-                                        song = song,
-                                        contextSongs = homeMixPreviewSongs,
-                                        queueName = recentlyAddedQueueName
-                                    )
-                                },
-                                onSongLongClick = { song ->
-                                    songForOptions = HomeSongOptions(
-                                        song = song,
-                                        queueSongs = homeMixPreviewSongs,
-                                        queueName = recentlyAddedQueueName
-                                    )
-                                },
-                                onPlayAllClick = {
-                                    homeMixPreviewSongs.firstOrNull()?.let { firstSong ->
-                                        playerViewModel.showAndPlaySong(
-                                            song = firstSong,
-                                            contextSongs = homeMixPreviewSongs,
-                                            queueName = recentlyAddedQueueName
-                                        )
-                                    }
-                                },
-                                currentSongId = currentSong?.id,
-                                contentPadding = PaddingValues(start = 16.dp, end = 24.dp)
+                            RecapHomeCard(
+                                entry = entry,
+                                onOpen = { navController.navigateSafely(Screen.Recap.createRoute(entry.year)) },
+                                onDismiss = { recapEntryViewModel.dismissHomeCard(entry.year) },
+                                modifier = Modifier.animateItem()
                             )
                         }
                     }
-                } else {
-                    if (dailyMixSongs.isNotEmpty()) {
+
+                    if (useNavigationRail && dailyMixSongs.isNotEmpty()) {
+                        item(
+                            key = "foldable_dashboard_row",
+                            contentType = "foldable_dashboard_row"
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Box(modifier = Modifier.weight(1f)) {
+                                    DailyMixSection(
+                                        songs = dailyMixSongs,
+                                        onClickOpen = {
+                                            navController.navigateSafely(Screen.DailyMixScreen.route)
+                                        },
+                                        onNavigateToAlbum = { song ->
+                                            navController.navigateSafelyReplacing(
+                                                route = Screen.AlbumDetail.createRoute(song.albumId),
+                                                patternToPop = Screen.AlbumDetail.route
+                                            )
+                                        },
+                                        onNavigateToArtist = { song ->
+                                            navController.navigateSafelyReplacing(
+                                                route = Screen.ArtistDetail.createRoute(song.artistId),
+                                                patternToPop = Screen.ArtistDetail.route
+                                            )
+                                        },
+                                        onNavigateToGenre = { song ->
+                                            song.genre?.let {
+                                                navController.navigateSafely(Screen.GenreDetail.createRoute(java.net.URLEncoder.encode(it, "UTF-8")))
+                                            }
+                                        },
+                                        playerViewModel = playerViewModel,
+                                        topSpacing = 0.dp
+                                    )
+                                }
+                                Box(modifier = Modifier.weight(1f)) {
+                                    StatsOverviewCard(
+                                        state = homeStatsOverviewState,
+                                        onClick = { navController.navigateSafely(Screen.Stats.route) }
+                                    )
+                                }
+                            }
+                        }
+                    } else if (dailyMixSongs.isNotEmpty()) {
                         item(
                             key = "daily_mix_section",
                             contentType = "daily_mix_section"
@@ -680,7 +600,8 @@ fun HomeScreen(
                                         navController.navigateSafely(Screen.GenreDetail.createRoute(java.net.URLEncoder.encode(it, "UTF-8")))
                                     }
                                 },
-                                playerViewModel = playerViewModel
+                                playerViewModel = playerViewModel,
+                                topSpacing = 0.dp
                             )
                         }
                     }
@@ -750,15 +671,17 @@ fun HomeScreen(
                         }
                     }
 
-                    // Always shown, even before any listening history, so Stats stays reachable.
-                    item(
-                        key = "listening_stats_preview",
-                        contentType = "listening_stats_preview"
-                    ) {
-                        StatsOverviewCard(
-                            state = homeStatsOverviewState,
-                            onClick = { navController.navigateSafely(Screen.Stats.route) }
-                        )
+                    if (!useNavigationRail || dailyMixSongs.isEmpty()) {
+                        // Always shown, even before any listening history, so Stats stays reachable.
+                        item(
+                            key = "listening_stats_preview",
+                            contentType = "listening_stats_preview"
+                        ) {
+                            StatsOverviewCard(
+                                state = homeStatsOverviewState,
+                                onClick = { navController.navigateSafely(Screen.Stats.route) }
+                            )
+                        }
                     }
                 }
             }
@@ -782,13 +705,10 @@ fun HomeScreen(
             )
         }
     }
-    if (showChangelogBottomSheet) {
-        ModalBottomSheet(
-            onDismissRequest = { showChangelogBottomSheet = false },
-            sheetState = sheetState
-        ) {
-            ChangelogBottomSheet()
-        }
+    if (showChangelogDialog) {
+        ChangelogDialog(
+            onDismissRequest = { showChangelogDialog = false }
+        )
     }
     if (showBetaInfoBottomSheet) {
         ModalBottomSheet(
@@ -944,24 +864,50 @@ private fun YourMixEmptyPlaceholder(
 fun YourMixHeader(
     song: String,
     isShuffleEnabled: Boolean = false,
+    compactStacked: Boolean = false,
+    compactWide: Boolean = false,
     modifier: Modifier = Modifier,
     onPlayShuffled: () -> Unit
 ) {
     val buttonCorners = 68.dp
     val colors = MaterialTheme.colorScheme
 
-    val titleStyle = rememberYourMixTitleStyle()
+    val titleStyle = rememberYourMixTitleStyle().let { base ->
+        if (compactWide) base.copy(fontSize = 54.sp, lineHeight = 52.sp) else base
+    }
 
-    Box(
-        modifier = modifier
+    val containerModifier = when {
+        compactStacked -> modifier
+            .fillMaxWidth()
+            .heightIn(min = 152.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+        compactWide -> modifier
+            .fillMaxWidth()
+            .height(236.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+        else -> modifier
             .fillMaxWidth()
             .height(256.dp)
-            .padding(16.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    }
+
+    Box(
+        modifier = containerModifier
     ) {
         Column(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(top = 48.dp, start = 12.dp)
+                .then(
+                    if (compactStacked) {
+                        Modifier.padding(top = 8.dp, start = 12.dp, end = 112.dp, bottom = 12.dp)
+                    } else {
+                        Modifier.padding(
+                            top = if (compactWide) 16.dp else 24.dp,
+                            start = 12.dp,
+                            bottom = 76.dp
+                        )
+                    }
+                )
         ) {
             Text(
                 text = stringResource(R.string.home_your_mix_title),

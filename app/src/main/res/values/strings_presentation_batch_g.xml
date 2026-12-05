@@ -249,6 +249,10 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string name="presentation_batch_g_genre_sort_title_opt">Title</string>
     <string name="presentation_batch_g_cd_selected">Selected</string>
     <string name="presentation_batch_g_changelog_title">Changelog</string>
+    <string name="presentation_batch_g_changelog_whats_new_title">What\'s New</string>
+    <string name="presentation_batch_g_changelog_view_full">View full changelog</string>
+    <string name="presentation_batch_g_changelog_back">Back</string>
+    <string name="presentation_batch_g_changelog_close">Close</string>
     <string name="presentation_batch_g_changelog_view_github">View on GitHub</string>
     <string name="presentation_batch_g_presets_saved_title">Saved Presets</string>
     <string name="presentation_batch_g_presets_empty">No custom presets saved yet.</string>
@@ -642,6 +646,12 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
         <item>Enabled horizontal (landscape) screen rotation across the application.</item>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+    </string-array>
+
+    <!-- 0.9.11 -->
+    <string-array name="presentation_batch_g_changelog_v0911_improvements">
+        <item>Updated the changelog dialog to open with the current version\'s release notes, including a button at the end to view the complete version history.</item>
+        <item>Adjusted the Home screen\'s Your Mix header and album collage proportions across vertical and horizontal orientations on phones and tablets, removing excessive empty space and keeping rotation transitions consistent.</item>
     </string-array>
 
     <!-- 0.9.10 -->

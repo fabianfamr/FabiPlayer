@@ -201,6 +201,10 @@
     <string name="presentation_batch_g_changelog_sec_under_the_hood">Detalles técnicos</string>
     <string name="presentation_batch_g_changelog_sec_whats_new">Novedades</string>
     <string name="presentation_batch_g_changelog_title">Registro de cambios</string>
+    <string name="presentation_batch_g_changelog_whats_new_title">Novedades</string>
+    <string name="presentation_batch_g_changelog_view_full">Ver el historial completo de cambios</string>
+    <string name="presentation_batch_g_changelog_back">Atrás</string>
+    <string name="presentation_batch_g_changelog_close">Cerrar</string>
     <string name="presentation_batch_g_changelog_view_github">Ver en GitHub</string>
     <string name="presentation_batch_g_daily_mix_based_on_history">Basado en el historial</string>
     <string name="presentation_batch_g_daily_mix_heading">MIX DIARIO</string>
@@ -639,6 +643,12 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v091_improvements">
         <item>Se habilitó la rotación horizontal de la pantalla en toda la aplicación.</item>
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
+    </string-array>
+
+    <!-- 0.9.11 -->
+    <string-array name="presentation_batch_g_changelog_v0911_improvements">
+        <item>Se actualizó el registro de cambios para mostrar inicialmente las novedades de la versión actual, con un botón al final para consultar el historial completo de versiones.</item>
+        <item>Se ajustaron las proporciones del encabezado de Tu Mix y del collage de carátulas en la pantalla de Inicio en orientación vertical y horizontal, eliminando el exceso de espacio vacío en tabletas y teléfonos y manteniendo transiciones estables al girar.</item>
     </string-array>
 
     <!-- 0.9.10 -->

@@ -2,6 +2,12 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.11] - 2026-12-04
+
+### Changed
+- **Current-version changelog ("What's New"):** Opening the changelog now displays a centered dialog focused on the current version's release notes, with a button at the end to open the complete version history and Back/Close navigation controls.
+- **Balanced Home layout across orientations:** Unified the Home hero layout across vertical and horizontal orientations, placed *Tu Mix* side by side with the collage on wide portrait tablets, tightened vertical phone hero spacing, and computed collage layouts synchronously so rotating does not flash empty or leave excessive vertical gaps.
+
 ## [0.9.10] - 2026-12-03
 
 ### Fixed

@@ -3,36 +3,46 @@ package com.fabian.player.presentation.components
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MediumExtendedFloatingActionButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -43,12 +53,12 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
+import com.fabian.player.BuildConfig
 import com.fabian.player.R
-import com.fabian.player.presentation.components.subcomps.SineWaveLine
-import com.fabian.player.ui.theme.ExpTitleTypography
 import com.fabian.player.ui.theme.RoundedSans
-import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 data class ChangelogSection(
     @StringRes val titleRes: Int,
@@ -63,6 +73,13 @@ data class ChangelogVersion(
 
 @Composable
 private fun changelogVersions(): List<ChangelogVersion> = listOf(
+    ChangelogVersion(
+        version = "0.9.11",
+        date = "2026-12-04",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_improvements, R.array.presentation_batch_g_changelog_v0911_improvements)
+        )
+    ),
     ChangelogVersion(
         version = "0.9.10",
         date = "2026-12-03",
@@ -282,105 +299,203 @@ private fun changelogVersions(): List<ChangelogVersion> = listOf(
     )
 )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun ChangelogBottomSheet(
+fun ChangelogDialog(
+    onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val changelogUrl = "https://github.com/fabianfamr/FabiPlayer"
     val changelog = changelogVersions()
+    val currentVersionEntry = remember(changelog) {
+        changelog.firstOrNull { it.version == BuildConfig.VERSION_NAME } ?: changelog.first()
+    }
+    var showFullChangelog by rememberSaveable { mutableStateOf(false) }
 
-    val fabCornerRadius = 16.dp
+    Dialog(
+        onDismissRequest = {
+            if (showFullChangelog) {
+                showFullChangelog = false
+            } else {
+                onDismissRequest()
+            }
+        },
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        BackHandler(enabled = showFullChangelog) {
+            showFullChangelog = false
+        }
 
-    Box(modifier = modifier.fillMaxWidth()) {
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 0.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = stringResource(R.string.presentation_batch_g_changelog_title),
-                fontFamily = RoundedSans,
-                style = ExpTitleTypography.displaySmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            SineWaveLine(
-                modifier = Modifier
+            val dialogMaxHeight = minOf(maxHeight, 680.dp)
+            Surface(
+                modifier = modifier
                     .fillMaxWidth()
-                    .align(Alignment.CenterHorizontally)
-                    .height(32.dp)
-                    .padding(horizontal = 8.dp)
-                    .padding(bottom = 4.dp),
-                animate = true,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
-                alpha = 0.95f,
-                strokeWidth = 4.dp,
-                amplitude = 4.dp,
-                waves = 7.6f,
-                phase = 0f
-            )
-
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp),
-                contentPadding = PaddingValues(bottom = 120.dp)
+                    .widthIn(max = 500.dp)
+                    .heightIn(max = dialogMaxHeight),
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                tonalElevation = 6.dp
             ) {
-                items(changelog, key = { it.version }) { version ->
-                    ChangelogVersionItem(version = version)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 24.dp, end = 24.dp, top = 22.dp, bottom = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.fabiplayer_base_monochrome),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(26.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = stringResource(
+                                if (showFullChangelog) {
+                                    R.string.presentation_batch_g_changelog_title
+                                } else {
+                                    R.string.presentation_batch_g_changelog_whats_new_title
+                                }
+                            ),
+                            fontFamily = RoundedSans,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    if (showFullChangelog) {
+                        LazyColumn(
+                            modifier = Modifier
+                                .weight(1f, fill = false)
+                                .fillMaxWidth(),
+                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp),
+                            verticalArrangement = Arrangement.spacedBy(22.dp)
+                        ) {
+                            items(changelog, key = { it.version }) { version ->
+                                ChangelogVersionItem(version = version)
+                            }
+                            item(key = "changelog_github_link") {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    TextButton(
+                                        onClick = { openUrl(context, changelogUrl) },
+                                        modifier = Modifier
+                                            .minimumInteractiveComponentSize()
+                                            .testTag("changelog_github_button")
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.github),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(text = stringResource(R.string.presentation_batch_g_changelog_view_github))
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier
+                                .weight(1f, fill = false)
+                                .fillMaxWidth(),
+                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            item(key = "current_version_header") {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    VersionBadge(versionNumber = currentVersionEntry.version)
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    Text(
+                                        text = currentVersionEntry.date,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            items(
+                                items = currentVersionEntry.sections,
+                                key = { it.itemsRes }
+                            ) { section ->
+                                ChangelogCategory(section = section)
+                            }
+                            item(key = "view_full_changelog") {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 4.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    TextButton(
+                                        onClick = { showFullChangelog = true },
+                                        modifier = Modifier
+                                            .minimumInteractiveComponentSize()
+                                            .testTag("view_full_changelog_button")
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.presentation_batch_g_changelog_view_full),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (showFullChangelog) {
+                            TextButton(
+                                onClick = { showFullChangelog = false },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("changelog_back_button")
+                            ) {
+                                Text(text = stringResource(R.string.presentation_batch_g_changelog_back))
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                        }
+                        Button(
+                            onClick = onDismissRequest,
+                            shape = CircleShape,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("changelog_close_button")
+                        ) {
+                            Text(text = stringResource(R.string.presentation_batch_g_changelog_close))
+                        }
+                    }
                 }
             }
         }
-
-        MediumExtendedFloatingActionButton(
-            onClick = { openUrl(context, changelogUrl) },
-            shape = AbsoluteSmoothCornerShape(
-                cornerRadiusBR = fabCornerRadius,
-                smoothnessAsPercentBR = 60,
-                cornerRadiusBL = fabCornerRadius,
-                smoothnessAsPercentBL = 60,
-                cornerRadiusTR = fabCornerRadius,
-                smoothnessAsPercentTR = 60,
-                cornerRadiusTL = fabCornerRadius,
-                smoothnessAsPercentTL = 60
-            ),
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-            icon = {
-                Icon(
-                    painter = painterResource(id = R.drawable.github),
-                    contentDescription = null
-                )
-            },
-            text = { Text(text = stringResource(R.string.presentation_batch_g_changelog_view_github)) },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(horizontal = 24.dp, vertical = 24.dp)
-        )
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(30.dp)
-                .background(
-                    brush = Brush.verticalGradient(
-                        listOf(
-                            Color.Transparent,
-                            MaterialTheme.colorScheme.surfaceContainerLow
-                        )
-                    )
-                )
-        ) {
-
-        }
     }
+}
+
+@Composable
+fun ChangelogBottomSheet(
+    modifier: Modifier = Modifier,
+    onDismissRequest: () -> Unit = {}
+) {
+    ChangelogDialog(
+        onDismissRequest = onDismissRequest,
+        modifier = modifier
+    )
 }
 
 @Composable

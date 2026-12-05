@@ -8,8 +8,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +27,6 @@ import com.fabian.player.data.preferences.CollagePattern
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 @Stable
 data class Config(
@@ -89,17 +86,9 @@ fun AlbumArtCollage(
     ) {
         val boxMaxWidth = maxWidth
         val boxMaxHeight = maxHeight
-        val shapeConfigs by produceState<List<Config>>(
-            initialValue = emptyList(),
-            songsToShow,
-            boxMaxWidth,
-            boxMaxHeight,
-            pattern
-        ) {
-            value = withContext(Dispatchers.Default) {
-                val min = minOf(300.dp, height)
-                buildCollageConfigs(pattern, min, boxMaxWidth, boxMaxHeight)
-            }
+        val shapeConfigs = remember(boxMaxWidth, boxMaxHeight, pattern, height) {
+            val min = minOf(300.dp, height, boxMaxWidth)
+            buildCollageConfigs(pattern, min, boxMaxWidth, boxMaxHeight)
         }
 
         if (shapeConfigs.isNotEmpty()) {
