@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -217,15 +216,15 @@ fun UnifiedPlayerSheetV2(
     val miniPlayerSwipeToSkip = playerConfig.miniPlayerSwipeToSkip
 
     val density = LocalDensity.current
-    val configuration = LocalConfiguration.current
+    val fallbackWindowWidthDp = com.fabian.player.presentation.utils.rememberWindowWidthDp()
     val scope = rememberCoroutineScope()
 
     val offsetAnimatable = remember { Animatable(0f) }
-    val screenWidthPx = remember(containerWidth, configuration, density) {
+    val screenWidthPx = remember(containerWidth, fallbackWindowWidthDp, density) {
         if (containerWidth != Dp.Unspecified && containerWidth > 0.dp) {
             with(density) { containerWidth.toPx() }
         } else {
-            with(density) { configuration.screenWidthDp.dp.toPx() }
+            with(density) { fallbackWindowWidthDp.toPx() }
         }
     }
     val dismissThresholdPx = remember(screenWidthPx) { screenWidthPx * 0.4f }
@@ -264,8 +263,8 @@ fun UnifiedPlayerSheetV2(
         if (offsetAnimatable.value != 0f) offsetAnimatable.snapTo(0f)
     }
 
-    val screenHeightPx = remember(configuration, density) {
-        with(density) { configuration.screenHeightDp.dp.toPx() }
+    val screenHeightPx = remember(containerHeight, density) {
+        with(density) { containerHeight.toPx() }
     }
     val miniPlayerContentHeightPx = remember { with(density) { MiniPlayerHeight.toPx() } }
 
@@ -424,7 +423,7 @@ fun UnifiedPlayerSheetV2(
         windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val isCompactHeight =
         !windowSizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp.dp
+    val screenWidthDp = fallbackWindowWidthDp
     val canFitTwoPanes = screenWidthDp >= 660.dp
     val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && canFitTwoPanes
 

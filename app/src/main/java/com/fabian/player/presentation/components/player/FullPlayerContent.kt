@@ -2,7 +2,6 @@ package com.fabian.player.presentation.components.player
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.Configuration
 import android.net.Uri
 import com.fabian.player.data.model.Lyrics
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -91,10 +90,10 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import com.fabian.player.presentation.utils.rememberWindowWidthDp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -334,20 +333,18 @@ fun FullPlayerContent(
     val placeholderColor = playerOnBaseColor.copy(alpha = 0.1f)
     val placeholderOnColor = playerOnBaseColor.copy(alpha = 0.2f)
 
-    val isLandscape =
-        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val isHorizontalLayout = rememberIsLandscapeOrWideLayout()
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isMediumOrExpandedWidth =
         windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val isCompactHeight =
         !windowSizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp.dp
+    val screenWidthDp = rememberWindowWidthDp()
     val canFitTwoPanes = screenWidthDp >= 580.dp
 
     val isFoldableTwoPane = isHorizontalLayout && isMediumOrExpandedWidth && !isCompactHeight && screenWidthDp >= 600.dp
     val isCompactLandscapeTwoPane = isHorizontalLayout && isCompactHeight && canFitTwoPanes
-    val isCompactLandscape = isLandscape && isCompactHeight
+    val isCompactLandscape = isHorizontalLayout && isCompactHeight
     val supportsEmbeddedRightPane = isFoldableTwoPane || isCompactLandscapeTwoPane
     val useTwoPaneLayout = supportsEmbeddedRightPane || isCompactLandscape
 

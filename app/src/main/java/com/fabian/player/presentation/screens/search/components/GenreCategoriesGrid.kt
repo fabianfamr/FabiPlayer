@@ -59,6 +59,7 @@ import com.fabian.player.presentation.components.SmartImage
 import com.fabian.player.presentation.components.getNavigationBarHeight
 import com.fabian.player.presentation.components.resolveNavBarOccupiedHeight
 import com.fabian.player.presentation.utils.rememberIsLandscapeOrWideLayout
+import com.fabian.player.presentation.utils.rememberUseNavigationRail
 import com.fabian.player.presentation.utils.GenreIconProvider
 import com.fabian.player.presentation.viewmodel.PlayerViewModel
 import com.fabian.player.ui.theme.LocalFabiPlayerDarkTheme
@@ -113,6 +114,7 @@ fun GenreCategoriesGrid(
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isHorizontalLayout = rememberIsLandscapeOrWideLayout()
+    val useNavigationRail = rememberUseNavigationRail()
     val isMediumWidth = isHorizontalLayout && windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val isExpandedWidth = isHorizontalLayout && windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
     val genreColumns = when {
@@ -141,7 +143,7 @@ fun GenreCategoriesGrid(
             )),
         contentPadding = contentPadding ?: PaddingValues(
             top = 8.dp,
-            bottom = 28.dp + resolveNavBarOccupiedHeight(systemNavBarHeight, navBarCompactMode, isMediumWidth) + MiniPlayerHeight
+            bottom = 28.dp + resolveNavBarOccupiedHeight(systemNavBarHeight, navBarCompactMode, useNavigationRail) + MiniPlayerHeight
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)

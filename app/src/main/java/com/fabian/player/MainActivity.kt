@@ -1151,6 +1151,9 @@ class MainActivity : ComponentActivity() {
                             val onSearchIconDoubleTap = remember(playerViewModel) {
                                 { playerViewModel.onSearchNavIconDoubleTapped() }
                             }
+                            val fallbackComponentHeightPx = remember(navBarHeight, bottomBarPadding, density) {
+                                with(density) { (navBarHeight + bottomBarPadding).toPx() }
+                            }
 
                             Surface(
                                 modifier = Modifier
@@ -1173,7 +1176,12 @@ class MainActivity : ComponentActivity() {
                                         }
                                         val routeHide = (1f - navBarVisibilityProgressState.value).coerceIn(0f, 1f)
                                         val hideFraction = maxOf(expansionHide, routeHide)
-                                        translationY = (componentHeightPx + shadowOverflowPx + bottomBarPaddingPx) * hideFraction
+                                        val effectiveHeightPx = if (componentHeightPx > 0) {
+                                            componentHeightPx.toFloat()
+                                        } else {
+                                            fallbackComponentHeightPx
+                                        }
+                                        translationY = (effectiveHeightPx + shadowOverflowPx + bottomBarPaddingPx) * hideFraction
                                         alpha = 1f
                                     }
                                     .height(navBarHeight)

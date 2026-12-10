@@ -645,6 +645,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.12 -->
+    <string-array name="presentation_batch_g_changelog_v0912_fixes">
+        <item>Se unificó la detección de la barra inferior y de la barra lateral usando las dimensiones reales de la ventana para que las tabletas en vertical mantengan siempre la barra inferior en Inicio, Buscar y Biblioteca sin cambiar de diseño al navegar.</item>
+        <item>Se alinearon el reproductor flotante, las vistas de dos columnas y la cuadrícula de géneros con la misma medición de ventana para que los giros de pantalla respondan de forma uniforme.</item>
+        <item>Se añadió una altura de respaldo en el primer trazado para que la barra inferior se oculte correctamente antes de su primera medición.</item>
+    </string-array>
+
     <!-- 0.9.11 -->
     <string-array name="presentation_batch_g_changelog_v0911_improvements">
         <item>Se actualizó el registro de cambios para mostrar inicialmente las novedades de la versión actual, con un botón al final para consultar el historial completo de versiones.</item>

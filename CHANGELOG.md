@@ -2,6 +2,13 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.12] - 2026-12-10
+
+### Fixed
+- **Consistent navigation bar and side rail behavior:** Switched adaptive layout and navigation rail checks to use live window bounds (`LocalWindowInfo`) instead of `LocalConfiguration.current`, ensuring vertical tablets keep the bottom navigation bar consistently across Home, Search, and Library without switching layouts between tabs.
+- **Aligned adaptive player and genre grid breakpoints:** Updated the full player, floating player sheet, and genre grid spacing to share the same live window size detection across orientation changes.
+- **Initial bottom bar hide transition:** Added a fallback measured height for the floating bottom navigation bar so its hide offset is accurate on the very first frame.
+
 ## [0.9.11] - 2026-12-04
 
 ### Changed

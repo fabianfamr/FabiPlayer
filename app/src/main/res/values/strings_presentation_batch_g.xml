@@ -648,6 +648,13 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.12 -->
+    <string-array name="presentation_batch_g_changelog_v0912_fixes">
+        <item>Unified navigation bar and side rail detection using live window dimensions so vertical tablets consistently keep the bottom navigation bar across Home, Search, and Library without switching layouts while browsing.</item>
+        <item>Aligned the floating player, two-pane player views, and genre grid spacing with the same live window size checks so orientation changes apply evenly across screens.</item>
+        <item>Added a fallback bar height on initial layout so the bottom navigation bar hides cleanly before its first measurement pass.</item>
+    </string-array>
+
     <!-- 0.9.11 -->
     <string-array name="presentation_batch_g_changelog_v0911_improvements">
         <item>Updated the changelog dialog to open with the current version\'s release notes, including a button at the end to view the complete version history.</item>
