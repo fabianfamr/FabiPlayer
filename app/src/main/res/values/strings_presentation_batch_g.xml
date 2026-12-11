@@ -648,6 +648,11 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.13 -->
+    <string-array name="presentation_batch_g_changelog_v0913_fixes">
+        <item>Updated the playback queue overlay to reset its height directly from live window dimensions when rotating or resizing the screen, resolving a release build error.</item>
+    </string-array>
+
     <!-- 0.9.12 -->
     <string-array name="presentation_batch_g_changelog_v0912_fixes">
         <item>Unified navigation bar and side rail detection using live window dimensions so vertical tablets consistently keep the bottom navigation bar across Home, Search, and Library without switching layouts while browsing.</item>

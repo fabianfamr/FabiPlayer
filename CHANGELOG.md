@@ -2,6 +2,11 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.13] - 2026-12-11
+
+### Fixed
+- **Queue sheet layout reset & compilation fix:** Switched the queue overlay reset key in `UnifiedPlayerSheetV2` to use live window dimensions (`screenWidthPx` and `screenHeightPx`), fixing the release build failure and ensuring the queue sheet recalculates height accurately after screen rotation.
+
 ## [0.9.12] - 2026-12-10
 
 ### Fixed
